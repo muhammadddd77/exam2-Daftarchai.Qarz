@@ -10,28 +10,23 @@ export interface User {
 
 export interface Folder {
   id: string
-  user_id: string
   name: string
   color: string | null
   created_at: string
-  updated_at: string
 }
 
 export interface Contact {
   id: string
-  user_id: string
   folder_id: string | null
   name: string
   phone: string | null
   email: string | null
   note: string | null
   created_at: string
-  updated_at: string
 }
 
 export interface Debt {
   id: string
-  user_id: string
   contact_id: string
   direction: DebtDirection
   amount: number
@@ -40,26 +35,18 @@ export interface Debt {
   due_date: string | null
   status: DebtStatus
   created_at: string
-  updated_at: string
 }
 
 export interface Payment {
   id: string
   debt_id: string
-  user_id: string
   amount: number
   note: string | null
   paid_at: string
-  created_at: string
 }
 
 export interface AuthResponse {
   user: User
-  accessToken: string
-  refreshToken: string
-}
-
-export interface TokensResponse {
   accessToken: string
   refreshToken: string
 }
