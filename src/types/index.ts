@@ -1,5 +1,5 @@
-export type DebtDirection = 'they_owe_me' | 'i_owe_them'
-export type DebtStatus = 'pending' | 'partial' | 'paid'
+export type DebtDirection = "they_owe_me" | "i_owe_them"
+export type DebtStatus = "pending" | "partial" | "paid"
 
 export interface User {
   id: string

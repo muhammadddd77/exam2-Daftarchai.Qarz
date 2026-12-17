@@ -1,65 +1,47 @@
-import axios from 'axios'
-import type { InternalAxiosRequestConfig } from 'axios'
-import { getAccessToken, getRefreshToken, saveTokens, clearTokens } from './tokens'
+import axios from "axios"
+import { saveTokens, clearTokens } from "./tokens"
 
-const API_URL = import.meta.env.VITE_API_URL
+export const api = "http://localhost:4000/api"
 
-export const api = axios.create({
-  baseURL: API_URL,
+export const axiosRequest = axios.create({
+  baseURL: api,
 })
 
-api.interceptors.request.use((config) => {
-  const token = getAccessToken()
+axiosRequest.interceptors.request.use((config) => {
+  const token = localStorage.getItem("access_token")
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`
+    config.headers.Authorization = "Bearer " + token
   }
-
   return config
 })
 
-let refreshPromise: Promise<string> | null = null
-
-async function refreshTokens() {
-  const response = await axios.post(`${API_URL}/auth/refresh`, {
-    refreshToken: getRefreshToken(),
-  })
-
-  saveTokens(response.data.accessToken, response.data.refreshToken)
-  return response.data.accessToken as string
+async function RefreshFn() {
+  const refreshToken = localStorage.getItem("refresh_token")
+  const { data } = await axios.post(api + "/auth/refresh", { refreshToken: refreshToken })
+  saveTokens(data.accessToken, data.refreshToken)
+  return data.accessToken
 }
 
-type MyRequest = InternalAxiosRequestConfig & { _retry?: boolean }
-
-api.interceptors.response.use(
+axiosRequest.interceptors.response.use(
   (response) => {
     return response
   },
   async (error) => {
-    const request = error.config as MyRequest
+    const request = error.config
 
-    if (error.response?.status !== 401) {
-      return Promise.reject(error)
-    }
-
-    if (request._retry || request.url?.startsWith('/auth/')) {
-      return Promise.reject(error)
-    }
-    request._retry = true
-
-    try {
-      if (refreshPromise === null) {
-        refreshPromise = refreshTokens()
+    if (error.response?.status === 401 && !request.retry && !request.url.startsWith("/auth/")) {
+      request.retry = true
+      try {
+        const newToken = await RefreshFn()
+        request.headers.Authorization = "Bearer " + newToken
+        return axiosRequest(request)
+      } catch (err) {
+        console.log(err)
+        clearTokens()
+        window.location.href = "/login"
       }
-      const newToken = await refreshPromise
-      refreshPromise = null
-
-      request.headers.Authorization = `Bearer ${newToken}`
-      return api(request)
-    } catch (refreshError) {
-      refreshPromise = null
-      clearTokens()
-      window.location.href = '/login'
-      return Promise.reject(refreshError)
     }
+
+    return Promise.reject(error)
   },
 )
