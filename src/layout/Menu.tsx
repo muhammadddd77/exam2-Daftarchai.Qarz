@@ -1,4 +1,4 @@
-import { Archive, Banknote, Folder, LayoutDashboard, Users } from "lucide-react";
+import { Archive, Banknote, Folder, LayoutDashboard, Settings, UserRound, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
@@ -21,6 +21,8 @@ export default function Menu({ open, onClose }: { open: boolean; onClose: () => 
       <NavLink to="/archive" title={t("Архив")} className="menu-link"><Archive /> <span>{t("Архив")}</span></NavLink>
       <NavLink to="/contacts" title={t("Контакты")} className="menu-link"><Users /> <span>{t("Контакты")}</span></NavLink>
       <NavLink to="/folders" title={t("Папки")} className="menu-link"><Folder /> <span>{t("Папки")}</span></NavLink>
+      <NavLink to="/users" title={t("Пользователи")} className="menu-link"><UserRound /> <span>{t("Пользователи")}</span></NavLink>
+      <NavLink to="/settings" title={t("Настройки")} className="menu-link"><Settings /> <span>{t("Настройки")}</span></NavLink>
 
       <NavLink to="/profile" title={t("Профиль")} className="mt-auto flex items-center gap-3 border-t border-slate-200 pt-4">
         <p className="avatar">{user?.name[0]}</p>

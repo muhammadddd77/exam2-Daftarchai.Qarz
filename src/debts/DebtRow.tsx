@@ -32,11 +32,11 @@ export default function DebtRow({ debt }: { debt: Debt }) {
           <p className="truncate text-sm text-slate-500">{showDate(debt.created_at)} {debt.description}</p>
         </div>
       </div>
-      <p className={theyOwe ? "font-semibold text-green-600" : "font-semibold text-red-500"}>
+      <p className={"text-right font-semibold md:text-left " + (theyOwe ? "text-green-600" : "text-red-500")}>
         {theyOwe ? "+" : "−"}{showMoney(debt.amount)}
       </p>
       <p className="text-slate-500">{showDate(debt.due_date)}</p>
-      <p><span className={"rounded-full px-3 py-1 text-sm font-medium whitespace-nowrap " + color}>{t(status)}</span></p>
+      <p className="text-right md:text-left"><span className={"rounded-full px-3 py-1 text-sm font-medium whitespace-nowrap " + color}>{t(status)}</span></p>
     </Link>
   );
 }

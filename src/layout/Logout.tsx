@@ -1,0 +1,18 @@
+import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { clearTokens } from "../api/axios";
+import { logout } from "../api/user";
+
+export default function Logout() {
+  const { t } = useTranslation();
+
+  const mutation = useMutation({
+    mutationFn: logout,
+    onSettled: () => {
+      clearTokens();
+      window.location.href = "/login";
+    },
+  });
+
+  return <button type="button" onClick={() => mutation.mutate()} className="text-red-600">{t("Выйти")}</button>;
+}

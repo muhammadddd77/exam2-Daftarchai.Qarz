@@ -21,7 +21,7 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
     return { name, theyOwe, iOwe };
   });
 
-  const max = Math.max(1, ...months.map((month) => Math.max(month.theyOwe, month.iOwe)));
+  const max = Math.max(4, ...months.map((month) => Math.max(month.theyOwe, month.iOwe)));
 
   return (
     <div className="card min-w-0">
@@ -42,8 +42,8 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
         ))}
         {months.map((month) => (
           <div key={month.name} className="relative flex flex-1 items-end justify-center gap-0.5">
-            <div style={{ height: (month.theyOwe / max) * 100 + "%" }} title={showMoney(month.theyOwe)} className="w-2 rounded-t bg-green-600 md:w-3"></div>
-            <div style={{ height: (month.iOwe / max) * 100 + "%" }} title={showMoney(month.iOwe)} className="w-2 rounded-t bg-red-500 md:w-3"></div>
+            <div style={{ height: (month.theyOwe / max) * 100 + "%" }} title={showMoney(month.theyOwe)} className="w-1.5 rounded-t bg-green-600 md:w-3"></div>
+            <div style={{ height: (month.iOwe / max) * 100 + "%" }} title={showMoney(month.iOwe)} className="w-1.5 rounded-t bg-red-500 md:w-3"></div>
           </div>
         ))}
       </div>

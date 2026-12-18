@@ -10,6 +10,8 @@ import Archive from "./archive/Archive";
 import Contacts from "./contacts/Contacts";
 import Folders from "./folders/Folders";
 import Profile from "./profile/Profile";
+import Settings from "./settings/Settings";
+import Users from "./users/Users";
 
 export default function App() {
   return (
@@ -25,7 +27,9 @@ export default function App() {
           <Route path="/archive" element={<Archive />} />
           <Route path="/contacts" element={<Contacts />} />
           <Route path="/folders" element={<Folders />} />
+          <Route path="/users" element={<Users />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Route>
 

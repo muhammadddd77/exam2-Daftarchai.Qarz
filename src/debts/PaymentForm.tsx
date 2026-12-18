@@ -2,19 +2,22 @@ import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { postPayment } from "../api/debts";
-import { showMoney } from "../lib/format";
+import { inputDate, showMoney } from "../lib/format";
+
+type PaymentFormData = { amount: number; note: string; paid_at: string };
 
 export default function PaymentForm({ id, left, onSave }: { id: string; left: number; onSave?: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { register, handleSubmit, reset } = useForm<{ amount: number }>();
+  const { register, handleSubmit, reset } = useForm<PaymentFormData>();
+  const today = inputDate(new Date().toISOString());
 
   const mutation = useMutation({
-    mutationFn: (form: object) => postPayment(id, form),
+    mutationFn: (form: PaymentFormData) => postPayment(id, { ...form, paid_at: form.paid_at || undefined }),
     onSuccess: () => {
       queryClient.invalidateQueries();
       reset();
-      onSave?.();
+      if (onSave) onSave();
     },
   });
 
@@ -24,6 +27,14 @@ export default function PaymentForm({ id, left, onSave }: { id: string; left: nu
       <label>
         {t("Сумма платежа")}, TJS
         <input {...register("amount", { valueAsNumber: true })} type="number" step="0.01" min="0.01" max={left.toFixed(2)} required />
+      </label>
+      <label>
+        {t("Дата платежа")}
+        <input {...register("paid_at")} type="date" max={today} />
+      </label>
+      <label>
+        {t("Заметка")}
+        <input {...register("note")} maxLength={500} />
       </label>
       {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
       <button disabled={mutation.isPending} className="button">{t("Добавить платёж")}</button>

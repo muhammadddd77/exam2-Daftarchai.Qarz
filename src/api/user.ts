@@ -1,4 +1,4 @@
-import axios from "axios"
+import axios from "axios";
 import { api, axiosRequest, saveTokens } from "./axios";
 
 export async function login(user: object) {
@@ -16,10 +16,10 @@ export async function logout() {
 }
 
 export async function getUser() {
-  const { data } = await axiosRequest.get("/users/me")
-  return data
+  const { data } = await axiosRequest.get("/users/me");
+  return data;
 }
 
 export async function patchUser(user: object) {
-  await axiosRequest.patch("/users/me", user)
+  await axiosRequest.patch("/users/me", user);
 }

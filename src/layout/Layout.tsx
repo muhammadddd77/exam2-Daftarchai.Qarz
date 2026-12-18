@@ -4,12 +4,12 @@ import Header from "./Header";
 import Menu from "./Menu";
 
 export default function Layout() {
-  const isPhone = window.innerWidth < 768;
-  const [open, setOpen] = useState(!isPhone);
+  const isSmall = window.innerWidth < 1024;
+  const [open, setOpen] = useState(!isSmall);
 
   return (
     <div className="flex">
-      <Menu open={open} onClose={() => setOpen(open && !isPhone)} />
+      <Menu open={open} onClose={() => setOpen(open && !isSmall)} />
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <Header onMenu={() => setOpen(!open)} />

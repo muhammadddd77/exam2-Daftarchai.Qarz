@@ -13,8 +13,10 @@ export default function Payments({ id, payments, left }: { id: string; payments:
 
       {payments.length === 0 && <p>{t("Платежей пока нет")}</p>}
       {payments.map((payment) => (
-        <p key={payment.id} className="flex justify-between">
-          {showDate(payment.paid_at)} <b>{showMoney(payment.amount)}</b>
+        <p key={payment.id} className="flex justify-between gap-3">
+          {showDate(payment.paid_at)}
+          <span className="min-w-0 flex-1 truncate text-slate-500">{payment.note}</span>
+          <b>{showMoney(payment.amount)}</b>
         </p>
       ))}
     </div>

@@ -10,9 +10,9 @@ export async function postFolder(folder: object) {
 }
 
 export async function patchFolder(id: string, folder: object) {
-  await axiosRequest.patch("/folders/" + id, folder)
+  await axiosRequest.patch("/folders/" + id, folder);
 }
 
 export async function deleteFolder(id: string) {
-  await axiosRequest.delete("/folders/" + id)
+  await axiosRequest.delete("/folders/" + id);
 }

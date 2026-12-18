@@ -14,6 +14,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
     defaultValues: {
       name: contact?.name || "",
       phone: contact?.phone || "",
+      email: contact?.email || "",
       note: contact?.note || "",
       folder_id: contact?.folder_id || "",
     },
@@ -29,7 +30,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
 
   return (
     <div className="modal">
-      <form onSubmit={handleSubmit((form) => mutation.mutate({ ...form, folder_id: form.folder_id || undefined }))} className="modal-form">
+      <form onSubmit={handleSubmit((form) => mutation.mutate({ ...form, email: form.email || undefined, folder_id: form.folder_id || undefined }))} className="modal-form">
         <h2 className="title">{t("Контакт")}</h2>
         <label>
           {t("Имя")}
@@ -38,6 +39,10 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
         <label>
           {t("Телефон")}
           <input {...register("phone")} maxLength={40} />
+        </label>
+        <label>
+          Email
+          <input {...register("email")} type="email" required={!!contact?.email} />
         </label>
         {folders && (
           <label>

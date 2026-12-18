@@ -5,6 +5,7 @@ import { getUser } from "../api/user";
 import Balance from "../debts/Balance";
 import DebtRow from "../debts/DebtRow";
 import type { Debt, Summary, User } from "../types";
+import Counts from "./Counts";
 import DebtRatio from "./DebtRatio";
 import MonthChart from "./MonthChart";
 
@@ -23,6 +24,7 @@ export default function Dashboard() {
     <div className="grid gap-4">
       <h1 className="title">{t("Добро пожаловать")}, {user?.name}!</h1>
       <Balance />
+      <Counts summary={summary} />
 
       <div className="grid items-start gap-4 xl:grid-cols-[1fr_20rem]">
         <MonthChart debts={debts} />

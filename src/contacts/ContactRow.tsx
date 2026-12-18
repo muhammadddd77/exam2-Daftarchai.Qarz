@@ -25,12 +25,15 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
 
   return (
     <div className="row contact-row">
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
         <p className="avatar bg-page text-slate-500">{contact.name[0]}</p>
-        <p className="truncate font-medium">{contact.name}</p>
+        <div className="min-w-0">
+          <p className="truncate font-medium">{contact.name}</p>
+          <p className="truncate text-sm text-slate-500">{contact.email}</p>
+        </div>
       </div>
       <p className="truncate">{contact.phone || "—"}</p>
-      <p className={total < 0 ? "font-semibold text-red-500" : "font-semibold text-green-600"}>{showMoney(total)}</p>
+      <p className={"text-right font-semibold md:text-left " + (total < 0 ? "text-red-500" : "text-green-600")}>{showMoney(total)}</p>
       <p className="truncate">{contact.note || "—"}</p>
       <div className="flex justify-end">
         <button onClick={() => setOpen(true)} title={t("Изменить")} className="icon-button"><Pencil /></button>
