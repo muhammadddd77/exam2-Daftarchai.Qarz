@@ -116,5 +116,15 @@
   "Действия": "Actions",
   "Редактировать": "Edit",
   "Редактировать долг": "Edit debt",
-  "Тип": "Type"
+  "Тип": "Type",
+  "Данные не найдены": "No data found",
+  "Индекс здоровья": "Health index",
+  "Долги без просрочки": "Debts not overdue",
+  "Топ контактов": "Top contacts",
+  "Последние платежи": "Recent payments",
+  "Нет последних платежей": "No recent payments",
+  "Прогресс": "Progress",
+  "В архиве пусто": "The archive is empty",
+  "Редактировать контакт": "Edit contact",
+  "Редактировать папку": "Edit folder"
 }

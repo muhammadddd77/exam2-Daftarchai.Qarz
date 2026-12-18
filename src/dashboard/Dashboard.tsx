@@ -2,12 +2,16 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getDebts, getSummary } from "../api/debts";
 import { getUser } from "../api/user";
-import Balance from "../debts/Balance";
 import DebtRow from "../debts/DebtRow";
 import type { Debt, Summary, User } from "../types";
 import Counts from "./Counts";
 import DebtRatio from "./DebtRatio";
+import FolderTotals from "./FolderTotals";
+import HealthIndex from "./HealthIndex";
+import LastPayments from "./LastPayments";
 import MonthChart from "./MonthChart";
+import TopContacts from "./TopContacts";
+import Totals from "./Totals";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -18,18 +22,24 @@ export default function Dashboard() {
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
   if (!debts || !summary) return <p>{t("Загрузка")}</p>;
 
+  const active = debts.filter((debt) => debt.status !== "paid");
   const soon = debts.filter((debt) => summary.upcoming_due.find((item) => item.id === debt.id));
 
   return (
     <div className="grid gap-4">
       <h1 className="title">{t("Добро пожаловать")}, {user?.name}!</h1>
-      <Balance />
-      <Counts summary={summary} />
+      <Totals summary={summary} />
 
-      <div className="grid items-start gap-4 xl:grid-cols-[1fr_20rem]">
-        <MonthChart debts={debts} />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="sm:col-span-2"><MonthChart debts={debts} /></div>
         <DebtRatio theyOwe={summary.outstanding.they_owe_me} iOwe={summary.outstanding.i_owe_them} />
+        <FolderTotals debts={active} />
+        <TopContacts debts={active} />
+        <HealthIndex debts={active} />
       </div>
+
+      <LastPayments />
+      <Counts summary={summary} />
 
       <div className="card">
         <h2 className="subtitle">{t("Ближайшие сроки")}</h2>

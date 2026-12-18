@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getContacts } from "../api/contacts";
 import { getDebts } from "../api/debts";
 import { getFolders } from "../api/folders";
+import Empty from "../layout/Empty";
 import type { Contact, Debt, Folder } from "../types";
 import ContactForm from "./ContactForm";
 import ContactRow from "./ContactRow";
@@ -31,24 +32,25 @@ export default function Contacts() {
       </div>
 
       <div className="card">
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
+        <div className="mb-5 grid gap-3 md:grid-cols-[3fr_1fr]">
           <label className="search">
             <Search />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
           </label>
-          <select value={folderId} onChange={(e) => setFolderId(e.target.value)} title={t("Папка")}>
+          <select value={folderId} onChange={(e) => setFolderId(e.target.value)} title={t("Папка")} className="mt-0">
             <option value="">{t("Все папки")}</option>
             {folders?.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
           </select>
         </div>
 
-        <div className="row contact-row mt-3 hidden text-sm text-slate-500 md:grid">
+        <div className="row contact-row head">
           <p>{t("Имя")}</p>
           <p>{t("Телефон")}</p>
           <p>{t("Чистый итог")}</p>
           <p>{t("Заметка")}</p>
+          <p className="text-right">{t("Действия")}</p>
         </div>
-        {list?.length === 0 && <p className="mt-4">{t("Контактов нет")}</p>}
+        {list?.length === 0 && <Empty icon={Users} text={t("Контактов нет")} />}
         {list?.map((contact) => <ContactRow key={contact.id} contact={contact} debts={debts.filter((debt) => debt.contact_id === contact.id)} />)}
       </div>
 

@@ -40,11 +40,11 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   return (
     <div className="modal">
       <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
-        <ModalTitle title={t("Контакт")} onClose={onClose} />
+        <ModalTitle title={contact ? t("Редактировать контакт") : t("Добавить контакт")} onClose={onClose} />
 
         <div className="card grid gap-4">
           <label>
-            {t("Имя")}
+            {t("Имя")} *
             <input {...register("name")} required maxLength={120} />
           </label>
           <label>
@@ -66,7 +66,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
           )}
           <label>
             {t("Заметка")}
-            <input {...register("note")} maxLength={1000} />
+            <textarea {...register("note")} rows={3} maxLength={1000} />
           </label>
         </div>
 

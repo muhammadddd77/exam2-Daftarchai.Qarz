@@ -12,7 +12,7 @@ export default function Archive() {
     <div className="grid gap-4">
       <h1 className="title">{t("Архив")}</h1>
       <div className="card">
-        {debts && <DebtList debts={debts.filter((debt) => debt.status === "paid")} />}
+        {debts && <DebtList archive debts={debts.filter((debt) => debt.status === "paid")} />}
       </div>
     </div>
   )

@@ -41,6 +41,8 @@ export type Payment = {
   paid_at: string;
 };
 
+export type LastPayment = Payment & { debt: Debt };
+
 export type Summary = {
   outstanding: { they_owe_me: number; i_owe_them: number; net_balance: number };
   counts: { pending: number; partial: number; paid: number; total: number };

@@ -29,11 +29,11 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
   return (
     <div className="modal">
       <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
-        <ModalTitle title={t("Папка")} onClose={onClose} />
+        <ModalTitle title={folder ? t("Редактировать папку") : t("Добавить папку")} onClose={onClose} />
 
         <div className="card grid gap-4">
           <label>
-            {t("Название")}
+            {t("Название")} *
             <input {...register("name")} required maxLength={120} />
           </label>
           <label>

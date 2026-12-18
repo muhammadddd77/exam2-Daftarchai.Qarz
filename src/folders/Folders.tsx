@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Folder as FolderIcon, Plus } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getDebts } from "../api/debts";
 import { getFolders } from "../api/folders";
+import Empty from "../layout/Empty";
 import type { Debt, Folder } from "../types";
 import FolderCard from "./FolderCard";
 import FolderForm from "./FolderForm";
@@ -21,8 +22,8 @@ export default function Folders() {
         <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить папку")}</button>
       </div>
 
-      {folders?.length === 0 && <p>{t("Папок пока нет")}</p>}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {folders?.length === 0 && <div className="card"><Empty icon={FolderIcon} text={t("Папок пока нет")} /></div>}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {folders?.map((folder) => <FolderCard key={folder.id} folder={folder} debts={debts.filter((debt) => debt.folder_id === folder.id)} />)}
       </div>
 

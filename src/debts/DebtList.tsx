@@ -1,19 +1,23 @@
 import { useState } from "react";
-import { Download, Search } from "lucide-react";
+import { Archive, Download, ReceiptText, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
+import ArchiveRow from "../archive/ArchiveRow";
+import Empty from "../layout/Empty";
 import { showDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import DebtRow from "./DebtRow";
 
-export default function DebtList({ debts }: { debts: Debt[] }) {
+export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: boolean }) {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [contactId, setContactId] = useState("");
-  const [folderId, setFolderId] = useState("");
   const [sort, setSort] = useState("new");
+  const [params, setParams] = useSearchParams();
+  const folderId = params.get("folder") || "";
   const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
 
@@ -54,7 +58,7 @@ export default function DebtList({ debts }: { debts: Debt[] }) {
           <option value="">{t("Все контакты")}</option>
           {contacts?.map((contact) => <option key={contact.id} value={contact.id}>{contact.name}</option>)}
         </select>
-        <select value={folderId} onChange={(e) => setFolderId(e.target.value)} title={t("Папка")}>
+        <select value={folderId} onChange={(e) => setParams({ folder: e.target.value })} title={t("Папка")}>
           <option value="">{t("Все папки")}</option>
           {folders?.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
         </select>
@@ -65,14 +69,26 @@ export default function DebtList({ debts }: { debts: Debt[] }) {
         </select>
       </div>
 
-      <div className="row hidden text-sm text-slate-500 md:grid">
-        <p>{t("Контакт")}</p>
-        <p>{t("Долг")}</p>
-        <p>{t("Срок возврата")}</p>
-        <p>{t("Статус")}</p>
-      </div>
-      {list.length === 0 && <p className="mt-4">{t("Долгов нет")}</p>}
-      {list.map((debt) => <DebtRow key={debt.id} debt={debt} />)}
+      {archive && (
+        <div className="row head">
+          <p>{t("Имя")}</p>
+          <p>{t("Сумма")}</p>
+          <p>{t("Прогресс")}</p>
+          <p>{t("Описание")}</p>
+        </div>
+      )}
+      {!archive && (
+        <div className="row hidden text-sm text-slate-500 md:grid">
+          <p>{t("Контакт")}</p>
+          <p>{t("Долг")}</p>
+          <p>{t("Срок возврата")}</p>
+          <p>{t("Статус")}</p>
+        </div>
+      )}
+
+      {list.length === 0 && archive && <Empty icon={Archive} text={t("В архиве пусто")} />}
+      {list.length === 0 && !archive && <Empty icon={ReceiptText} text={t("Долгов нет")} />}
+      {list.map((debt) => archive ? <ArchiveRow key={debt.id} debt={debt} /> : <DebtRow key={debt.id} debt={debt} />)}
     </>
   )
 }

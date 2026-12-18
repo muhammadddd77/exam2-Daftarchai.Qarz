@@ -13,7 +13,9 @@ import { inputDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import { debtSchema, type DebtFormData } from "./schema";
 
-export default function DebtForm({ debt, direction, onClose }: { debt?: Debt; direction?: string; onClose: () => void }) {
+type Props = { debt?: Debt; direction?: string; name?: string; onClose: () => void };
+
+export default function DebtForm({ debt, direction, name, onClose }: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -26,7 +28,7 @@ export default function DebtForm({ debt, direction, onClose }: { debt?: Debt; di
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(debtSchema),
     defaultValues: {
-      name: debt?.contact_name || "",
+      name: debt?.contact_name || name || "",
       direction: debt?.direction || direction || "they_owe_me",
       amount: debt?.amount,
       due_date: inputDate(debt?.due_date),

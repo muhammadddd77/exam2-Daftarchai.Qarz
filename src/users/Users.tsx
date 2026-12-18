@@ -18,11 +18,12 @@ export default function Users() {
       <h1 className="title">{t("Пользователи")}</h1>
 
       <div className="card">
-        <div className="row contact-row hidden text-sm text-slate-500 md:grid">
+        <div className="row contact-row head">
           <p>{t("Имя пользователя")}</p>
           <p>{t("Роль")}</p>
           <p>{t("Дата регистрации")}</p>
           <p>{t("Статус")}</p>
+          <p className="text-right">{t("Действия")}</p>
         </div>
 
         <div className="row contact-row">
