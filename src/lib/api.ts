@@ -15,7 +15,12 @@ axiosRequest.interceptors.request.use((config) => {
   return config
 })
 
-async function RefreshFn() {
+async function RefreshFn(oldToken: string) {
+  const token = localStorage.getItem("access_token")
+  if (token && "Bearer " + token !== oldToken) {
+    return token
+  }
+
   const refreshToken = localStorage.getItem("refresh_token")
   const { data } = await axios.post(api + "/auth/refresh", { refreshToken: refreshToken })
   saveTokens(data.accessToken, data.refreshToken)
@@ -32,7 +37,8 @@ axiosRequest.interceptors.response.use(
     if (error.response?.status === 401 && !request.retry && !request.url.startsWith("/auth/")) {
       request.retry = true
       try {
-        const newToken = await RefreshFn()
+        const oldToken = request.headers.Authorization
+        const newToken = await navigator.locks.request("refresh", () => RefreshFn(oldToken))
         request.headers.Authorization = "Bearer " + newToken
         return axiosRequest(request)
       } catch (err) {

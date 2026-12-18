@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Golos Text", sans-serif;
+  --color-ink: #2340b5;
+}
+
+@layer components {
+  .input {
+    @apply mt-1.5 w-full rounded-lg border border-slate-400 p-3 outline-none focus:border-ink focus:ring-3 focus:ring-ink/20;
+  }
+
+  .button {
+    @apply cursor-pointer rounded-lg bg-ink p-3 font-medium text-white hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60;
+  }
+
+  .icon-button {
+    @apply cursor-pointer rounded-lg p-2 text-slate-700 hover:bg-slate-100;
+  }
+
+  .dropdown {
+    @apply fixed inset-auto top-18 right-3 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-xl;
+  }
+}
