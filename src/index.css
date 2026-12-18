@@ -73,7 +73,7 @@
   }
 
   .card {
-    @apply rounded-2xl border border-slate-200 bg-card p-5;
+    @apply rounded-2xl border border-slate-200 bg-card p-5 shadow-sm transition-shadow hover:shadow-md;
   }
 
   .number {
@@ -124,6 +124,18 @@
 
   .icon-box svg {
     @apply size-5;
+  }
+
+  .header {
+    @apply sticky top-0 z-20 flex h-15 items-center gap-1 border-b border-slate-200 bg-card px-4 md:px-6;
+  }
+
+  .header .icon-button {
+    @apply grid size-11 place-items-center;
+  }
+
+  .header .avatar {
+    @apply size-10;
   }
 
   .icon-button {
@@ -246,31 +258,6 @@
     animation: arrow 0.5s ease-out 4 alternate-reverse;
   }
 
-  .bar {
-    @apply mx-auto block w-2 md:w-4;
-  }
-
-  .month {
-    @apply min-w-0 flex-1 rounded-none text-slate-500;
-  }
-
-  .month .bar {
-    @apply opacity-45 transition-opacity;
-  }
-
-  .month.active {
-    @apply font-medium text-main;
-  }
-
-  .month.active .bar {
-    @apply opacity-100;
-  }
-
-  .month > span:first-child,
-  .month > span:nth-child(2) {
-    @apply w-full;
-  }
-
   .amount {
     @apply flex items-center gap-1 font-semibold;
   }
@@ -387,7 +374,47 @@
   }
 
   .add-button {
-    @apply fixed right-4 bottom-4 z-20 grid justify-items-end gap-3 sm:hidden;
+    @apply fixed right-4 bottom-4 z-20 grid justify-items-end gap-3;
+  }
+
+  .calc-back {
+    @apply fixed inset-0 z-50 grid place-items-center bg-black/50 p-4;
+  }
+
+  .calculator {
+    @apply grid w-full max-w-sm gap-3 rounded-2xl bg-page p-4 shadow-xl;
+  }
+
+  .calc-screen {
+    @apply rounded-2xl bg-field p-4 text-right;
+  }
+
+  .calc-number {
+    @apply overflow-hidden text-4xl font-semibold tracking-tight text-ellipsis;
+  }
+
+  .calc-keys {
+    @apply grid grid-cols-4 gap-2;
+  }
+
+  .calc-open {
+    @apply absolute top-1/2 right-3 -translate-y-1/2 p-1 text-slate-500 hover:text-main;
+  }
+
+  .calc-open svg {
+    @apply size-6;
+  }
+
+  .calc-key {
+    @apply grid h-14 place-items-center rounded-xl border border-slate-200 bg-card text-xl font-medium transition hover:bg-slate-200 active:scale-95;
+  }
+
+  .calc-key svg {
+    @apply size-6;
+  }
+
+  .calc-key.sign {
+    @apply text-accent;
   }
 
   .add-item {
@@ -418,5 +445,48 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  main .card {
+    animation: appear 0.25s ease-out both;
+  }
+
+  .modal,
+  .calc-back {
+    animation: fade 0.15s ease-out;
+  }
+
+  .modal-form,
+  .calculator {
+    animation: appear 0.2s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { postPayment } from "../api/debts";
+import AmountCalc from "../layout/AmountCalc";
 import { inputDate, showMoney } from "../lib/format";
 
 type PaymentFormData = { amount: number; note: string; paid_at: string };
@@ -9,7 +10,7 @@ type PaymentFormData = { amount: number; note: string; paid_at: string };
 export default function PaymentForm({ id, left, onSave }: { id: string; left: number; onSave?: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { register, handleSubmit, reset } = useForm<PaymentFormData>();
+  const { register, handleSubmit, reset, setValue } = useForm<PaymentFormData>();
   const today = inputDate(new Date().toISOString());
 
   const mutation = useMutation({
@@ -26,7 +27,10 @@ export default function PaymentForm({ id, left, onSave }: { id: string; left: nu
       <p>{t("Осталось")}: <b>{showMoney(left)}</b></p>
       <label>
         {t("Сумма платежа")}, TJS
-        <input {...register("amount", { valueAsNumber: true })} type="number" step="0.01" min="0.01" max={left.toFixed(2)} required />
+        <div className="relative">
+          <input {...register("amount", { valueAsNumber: true })} type="number" step="0.01" min="0.01" max={left.toFixed(2)} required />
+          <AmountCalc onApply={(amount) => setValue("amount", amount)} />
+        </div>
       </label>
       <label>
         {t("Дата платежа")}

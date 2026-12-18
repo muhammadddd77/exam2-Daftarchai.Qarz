@@ -7,15 +7,16 @@ import { useTranslation } from "react-i18next";
 import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import FolderForm from "../folders/FolderForm";
+import AmountCalc from "../layout/AmountCalc";
 import ModalTitle from "../layout/ModalTitle";
 import { inputDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import { addDebt, editDebt } from "./saveDebt";
 import { debtSchema, type DebtFormData } from "./schema";
 
-type Props = { debt?: Debt; direction?: string; name?: string; onClose: () => void };
+type Props = { debt?: Debt; direction?: string; name?: string; amount?: number; onClose: () => void };
 
-export default function DebtForm({ debt, direction, name, onClose }: Props) {
+export default function DebtForm({ debt, direction, name, amount, onClose }: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -25,12 +26,12 @@ export default function DebtForm({ debt, direction, name, onClose }: Props) {
   let paid = 0;
   if (debt) paid = Number((debt.amount - debt.left).toFixed(2));
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm({
     resolver: zodResolver(debtSchema),
     defaultValues: {
       name: debt?.contact_name || name || "",
       direction: debt?.direction || direction || "they_owe_me",
-      amount: debt?.amount,
+      amount: debt?.amount || amount,
       due_date: inputDate(debt?.due_date),
       folder_id: debt?.folder_id || "",
       description: debt?.description || "",
@@ -77,7 +78,10 @@ export default function DebtForm({ debt, direction, name, onClose }: Props) {
         <div className="card grid gap-4">
           <label>
             {t("Сумма")}, TJS *
-            <input {...register("amount")} placeholder={t("Введите сумму")} type="number" step="0.01" min={paid || 0.01} />
+            <div className="relative">
+              <input {...register("amount")} placeholder={t("Введите сумму")} type="number" step="0.01" min={paid || 0.01} />
+              <AmountCalc onApply={(amount) => setValue("amount", amount)} />
+            </div>
           </label>
           <p className="error">{t(errors.amount?.message || "")}</p>
 

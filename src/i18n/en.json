@@ -5,9 +5,7 @@
   "Папки": "Folders",
   "Профиль": "Profile",
   "Язык": "Language",
-  "Всё сохранено": "Everything is saved",
   "Нет связи с сервером": "No connection to the server",
-  "Полный экран": "Full screen",
   "Уведомления": "Notifications",
   "Новых уведомлений нет": "No new notifications",
   "Просроченный долг": "Overdue debt",
@@ -148,5 +146,9 @@
   "Просрочено": "Overdue",
   "Остальные": "Others",
   "Вам никто не должен": "Nobody owes you",
-  "Вы никому не должны": "You don't owe anyone"
+  "Вы никому не должны": "You don't owe anyone",
+  "Калькулятор": "Calculator",
+  "Деление на ноль": "Division by zero",
+  "Сумма должна быть больше нуля": "Amount must be greater than zero",
+  "Применить": "Apply"
 }
