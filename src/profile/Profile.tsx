@@ -9,7 +9,7 @@ import type { User } from "../types";
 export default function Profile() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { data: user } = useQuery<User>({ queryKey: ["user"], queryFn: getUser });
+  const { data: user, isError } = useQuery<User>({ queryKey: ["user"], queryFn: getUser });
   const { register, handleSubmit } = useForm({ values: { name: user?.name || "" } });
 
   const mutation = useMutation({
@@ -17,6 +17,7 @@ export default function Profile() {
     onSuccess: () => queryClient.invalidateQueries(),
   });
 
+  if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
   if (!user) return <p>{t("Загрузка")}</p>;
 
   return (

@@ -19,7 +19,7 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
     return sum;
   }
 
-  let max = 10;
+  let max = 100;
   const months = [];
 
   for (let i = 0; i < 12; i++) {
@@ -32,8 +32,7 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
     months.push({ name, theyOwe, iOwe });
   }
 
-  const step = 10 ** (String(Math.round(max)).length - 1);
-  max = Math.ceil(max / step) * step;
+  max = Math.ceil(max / 100) * 100;
 
   return (
     <div className="card h-full">

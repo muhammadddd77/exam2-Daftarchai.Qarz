@@ -8,6 +8,7 @@ import Debts from "./debts/Debts";
 import DebtPage from "./debts/DebtPage";
 import Archive from "./archive/Archive";
 import Contacts from "./contacts/Contacts";
+import ContactPage from "./contacts/ContactPage";
 import Folders from "./folders/Folders";
 import Profile from "./profile/Profile";
 import Settings from "./settings/Settings";
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/debts/:id" element={<DebtPage />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/contacts/:id" element={<ContactPage />} />
           <Route path="/folders" element={<Folders />} />
           <Route path="/users" element={<Users />} />
           <Route path="/profile" element={<Profile />} />

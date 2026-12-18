@@ -43,10 +43,10 @@ export default function SidePanel() {
         </label>
         {list.length === 0 && <p className="mt-3">{t("Контактов нет")}</p>}
         {list.map((contact) => (
-          <div key={contact.id} className="mt-3 flex items-center gap-3">
+          <Link key={contact.id} to={"/contacts/" + contact.id} className="mt-3 flex items-center gap-3">
             <p className="avatar bg-page text-slate-500">{contact.name[0]}</p>
             <p className="truncate">{contact.name}</p>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

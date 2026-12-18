@@ -194,6 +194,8 @@
 - [x] Архив: таблица с прогрессом и описанием
 - [x] Контакты: три точки — добавить долг, редактировать, удалить
 - [x] Папки: три точки и стрелка к долгам папки
+- [x] Страница контакта `/contacts/:id`: данные, итог и его долги
+- [x] Ошибка «Нет связи с сервером» на всех страницах
 
 ---
 
@@ -318,6 +320,7 @@
 | Debts | `/debts` | авторизован |
 | Debt detail | `/debts/:id` | авторизован |
 | Contacts | `/contacts` | авторизован |
+| Contact detail | `/contacts/:id` | авторизован |
 | Folders | `/folders` | авторизован |
 | Archive | `/archive` | авторизован |
 | Profile | `/profile` | авторизован |
@@ -370,13 +373,14 @@ src/
     PaymentForm     поле «Сумма платежа»
     QuickPayment    окно «Быстрый платёж»
     IncreaseForm    увеличить сумму долга
+    saveDebt        добавить и изменить долг (запросы формы)
     DebtMenu        три точки в строке долга
     CloseDebt       окно «Закрыть долг»
     Balance         три карточки с суммами
     DebtRow         одна строка долга
     SidePanel       папки и контакты справа
     schema          проверка полей
-  contacts/     — контакты (Contacts — список, ContactRow — строка, ContactForm — форма)
+  contacts/     — контакты (Contacts — список, ContactRow — строка, ContactPage — один контакт, ContactForm — форма)
   folders/      — папки (Folders — список, FolderCard — карточка, FolderForm — форма)
   archive/      — архив
   profile/      — профиль: имя, email, дата регистрации, выход

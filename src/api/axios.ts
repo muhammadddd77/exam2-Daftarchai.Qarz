@@ -14,7 +14,7 @@ export function clearTokens() {
   localStorage.removeItem("refresh_token");
 }
 
-axiosRequest.interceptors.request.use((config) => {     
+axiosRequest.interceptors.request.use((config) => {
   config.headers.Authorization = "Bearer " + localStorage.getItem("access_token");
   return config;
 });

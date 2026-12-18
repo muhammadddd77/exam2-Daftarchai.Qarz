@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Banknote, SquarePen, Trash2 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { deleteContact } from "../api/contacts";
 import DebtForm from "../debts/DebtForm";
 import Actions from "../layout/Actions";
@@ -32,10 +33,10 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
 
   return (
     <div className="row contact-row">
-      <div className="col-span-2 min-w-0 md:col-span-1">
+      <Link to={"/contacts/" + contact.id} className="col-span-2 min-w-0 md:col-span-1">
         <p className="truncate font-medium">{contact.name}</p>
         <p className="truncate text-sm text-slate-500">{contact.email}</p>
-      </div>
+      </Link>
       <p className="truncate">{contact.phone || "—"}</p>
       <p className={"text-right font-semibold md:text-left " + color}>{showMoney(total)}</p>
       <p className="truncate">{contact.note || "—"}</p>

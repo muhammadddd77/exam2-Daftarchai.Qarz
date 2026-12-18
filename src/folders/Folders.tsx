@@ -12,8 +12,11 @@ import FolderForm from "./FolderForm";
 export default function Folders() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
+  const { data: folders, isError } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
   const { data: debts = [] } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
+
+  if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
+  if (!folders) return <p>{t("Загрузка")}</p>;
 
   return (
     <div className="grid gap-4">
@@ -22,9 +25,9 @@ export default function Folders() {
         <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить папку")}</button>
       </div>
 
-      {folders?.length === 0 && <div className="card"><Empty icon={FolderIcon} text={t("Папок пока нет")} /></div>}
+      {folders.length === 0 && <div className="card"><Empty icon={FolderIcon} text={t("Папок пока нет")} /></div>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        {folders?.map((folder) => <FolderCard key={folder.id} folder={folder} debts={debts.filter((debt) => debt.folder_id === folder.id)} />)}
+        {folders.map((folder) => <FolderCard key={folder.id} folder={folder} debts={debts.filter((debt) => debt.folder_id === folder.id)} />)}
       </div>
 
       {open && <FolderForm onClose={() => setOpen(false)} />}

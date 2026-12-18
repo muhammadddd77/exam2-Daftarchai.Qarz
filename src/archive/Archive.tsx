@@ -6,13 +6,16 @@ import type { Debt } from "../types";
 
 export default function Archive() {
   const { t } = useTranslation();
-  const { data: debts } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
+  const { data: debts, isError } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
+
+  if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
+  if (!debts) return <p>{t("Загрузка")}</p>;
 
   return (
     <div className="grid gap-4">
       <h1 className="title">{t("Архив")}</h1>
       <div className="card">
-        {debts && <DebtList archive debts={debts.filter((debt) => debt.status === "paid")} />}
+        <DebtList archive debts={debts.filter((debt) => debt.status === "paid")} />
       </div>
     </div>
   )

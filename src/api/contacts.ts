@@ -5,6 +5,11 @@ export async function getContacts() {
   return data;
 }
 
+export async function getContact(id: string) {
+  const { data } = await axiosRequest.get("/contacts/" + id);
+  return data;
+}
+
 export async function postContact(contact: object) {
   const { data } = await axiosRequest.post("/contacts", contact);
   return data;

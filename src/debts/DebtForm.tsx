@@ -4,13 +4,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { getContacts, patchContact, postContact } from "../api/contacts";
-import { patchDebt, postDebt } from "../api/debts";
+import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import FolderForm from "../folders/FolderForm";
 import ModalTitle from "../layout/ModalTitle";
 import { inputDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
+import { addDebt, editDebt } from "./saveDebt";
 import { debtSchema, type DebtFormData } from "./schema";
 
 type Props = { debt?: Debt; direction?: string; name?: string; onClose: () => void };
@@ -36,36 +36,6 @@ export default function DebtForm({ debt, direction, name, onClose }: Props) {
       description: debt?.description || "",
     },
   });
-
-  async function addDebt(form: DebtFormData) {
-    let contact = contacts.find((item) => item.name.toLowerCase() === form.name.toLowerCase());
-    if (!contact) contact = await postContact({ name: form.name });
-
-    await postDebt({
-      contact_id: contact?.id,
-      direction: form.direction,
-      amount: form.amount,
-      currency: "TJS",
-      due_date: form.due_date || undefined,
-      description: form.description,
-    });
-    if (contact && form.folder_id) await patchContact(contact.id, { folder_id: form.folder_id });
-  }
-
-  async function editDebt(debt: Debt, form: DebtFormData) {
-    let status = "pending";
-    if (paid > 0) status = "partial";
-    if (paid >= form.amount) status = "paid";
-
-    await patchDebt(debt.id, {
-      direction: form.direction,
-      amount: form.amount,
-      status: status,
-      due_date: form.due_date || undefined,
-      description: form.description,
-    });
-    if (form.folder_id) await patchContact(debt.contact_id, { folder_id: form.folder_id });
-  }
 
   async function save(form: DebtFormData) {
     if (debt) await editDebt(debt, form);

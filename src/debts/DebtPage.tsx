@@ -11,7 +11,7 @@ export default function DebtPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { data: debts } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
+  const { data: debts, isError } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   const mutation = useMutation({
     mutationFn: deleteDebt,
@@ -23,6 +23,7 @@ export default function DebtPage() {
   });
 
   const debt = debts?.find((item) => item.id === id);
+  if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
   if (!debts) return <p>{t("Загрузка")}</p>;
   if (!debt) return <p>{t("Долг не найден")}</p>;
 

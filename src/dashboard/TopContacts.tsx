@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import Empty from "../layout/Empty";
 import { getContacts } from "../api/contacts";
 import { showMoney, sumLeft } from "../lib/format";
@@ -23,11 +24,11 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
       <h2 className="subtitle">{t("Топ контактов")}</h2>
       {top.length === 0 && <Empty icon={Users} text={t("Данные не найдены")} />}
       {top.slice(0, 5).map((contact) => (
-        <div key={contact.id} className="mt-4 flex items-center gap-3">
+        <Link key={contact.id} to={"/contacts/" + contact.id} className="mt-4 flex items-center gap-3">
           <p className="avatar bg-page text-slate-500">{contact.name[0]}</p>
           <p className="flex-1 truncate">{contact.name}</p>
           <b className={contact.total > 0 ? "whitespace-nowrap text-green-600" : "whitespace-nowrap text-red-500"}>{showMoney(contact.total)}</b>
-        </div>
+        </Link>
       ))}
     </div>
   );

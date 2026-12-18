@@ -126,5 +126,6 @@
   "Прогресс": "Progress",
   "В архиве пусто": "The archive is empty",
   "Редактировать контакт": "Edit contact",
-  "Редактировать папку": "Edit folder"
+  "Редактировать папку": "Edit folder",
+  "Контакт не найден": "Contact not found"
 }

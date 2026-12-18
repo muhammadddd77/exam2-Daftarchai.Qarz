@@ -15,11 +15,14 @@ export default function Contacts() {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [folderId, setFolderId] = useState("");
-  const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
+  const { data: contacts, isError } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
   const { data: debts = [] } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
-  const list = contacts?.filter((contact) => {
+  if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
+  if (!contacts) return <p>{t("Загрузка")}</p>;
+
+  const list = contacts.filter((contact) => {
     if (folderId && contact.folder_id !== folderId) return false;
     return contact.name.toLowerCase().includes(search.toLowerCase());
   });
@@ -50,8 +53,8 @@ export default function Contacts() {
           <p>{t("Заметка")}</p>
           <p className="text-right">{t("Действия")}</p>
         </div>
-        {list?.length === 0 && <Empty icon={Users} text={t("Контактов нет")} />}
-        {list?.map((contact) => <ContactRow key={contact.id} contact={contact} debts={debts.filter((debt) => debt.contact_id === contact.id)} />)}
+        {list.length === 0 && <Empty icon={Users} text={t("Контактов нет")} />}
+        {list.map((contact) => <ContactRow key={contact.id} contact={contact} debts={debts.filter((debt) => debt.contact_id === contact.id)} />)}
       </div>
 
       {open && <ContactForm onClose={() => setOpen(false)} />}
