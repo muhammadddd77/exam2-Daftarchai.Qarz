@@ -17,7 +17,10 @@ export default function Login() {
   const mutation = useMutation({
     mutationFn: login,
     onSuccess: () => navigate("/"),
-    onError: (error: AxiosError) => setError(error.response ? "Неверный email или пароль" : "Сервер не отвечает"),
+    onError: (error: AxiosError) => {
+      if (error.response) setError("Неверный email или пароль");
+      else setError("Сервер не отвечает");
+    },
   });
 
   if (localStorage.getItem("access_token")) return <Navigate to="/" />;
@@ -47,5 +50,5 @@ export default function Login() {
         <button disabled={mutation.isPending} className="button">{t("Войти")}</button>
       </form>
     </div>
-  );
+  )
 }

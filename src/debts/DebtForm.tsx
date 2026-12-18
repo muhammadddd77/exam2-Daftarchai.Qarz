@@ -8,10 +8,13 @@ import { inputDate } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import { debtSchema, type DebtFormData } from "./schema";
 
-export default function DebtForm({ debt, paid = 0, onClose }: { debt?: Debt; paid?: number; onClose: () => void }) {
+export default function DebtForm({ debt, onClose }: { debt?: Debt; onClose: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
+  const { data: contacts = [] } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
+
+  let paid = 0;
+  if (debt) paid = Number((debt.amount - debt.left).toFixed(2));
 
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(debtSchema),
@@ -25,7 +28,7 @@ export default function DebtForm({ debt, paid = 0, onClose }: { debt?: Debt; pai
   });
 
   async function addDebt(form: DebtFormData) {
-    let contact = contacts?.find((item) => item.name.toLowerCase() === form.name.toLowerCase());
+    let contact = contacts.find((item) => item.name.toLowerCase() === form.name.toLowerCase());
     if (!contact) contact = await postContact({ name: form.name });
 
     await postDebt({ ...form, contact_id: contact?.id, currency: "TJS", due_date: form.due_date || undefined });
@@ -39,8 +42,13 @@ export default function DebtForm({ debt, paid = 0, onClose }: { debt?: Debt; pai
     await patchDebt(id, { ...form, status: status, due_date: form.due_date || undefined });
   }
 
+  async function save(form: DebtFormData) {
+    if (debt) await editDebt(debt.id, form);
+    else await addDebt(form);
+  }
+
   const mutation = useMutation({
-    mutationFn: (form: DebtFormData) => (debt ? editDebt(debt.id, form) : addDebt(form)),
+    mutationFn: save,
     onSuccess: onClose,
     onSettled: () => queryClient.invalidateQueries(),
   });
@@ -55,7 +63,7 @@ export default function DebtForm({ debt, paid = 0, onClose }: { debt?: Debt; pai
           <input {...register("name")} list="contacts" maxLength={120} readOnly={!!debt} />
         </label>
         <datalist id="contacts">
-          {contacts?.map((contact) => <option key={contact.id} value={contact.name} />)}
+          {contacts.map((contact) => <option key={contact.id} value={contact.name} />)}
         </datalist>
         <p className="error">{t(errors.name?.message || "")}</p>
 
@@ -85,7 +93,7 @@ export default function DebtForm({ debt, paid = 0, onClose }: { debt?: Debt; pai
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
-        <button type="button" onClick={onClose}>{t("Отмена")}</button>
+        <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
       </form>
     </div>
   );

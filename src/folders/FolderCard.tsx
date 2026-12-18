@@ -18,7 +18,7 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
     mutationFn: deleteFolder,
     onSuccess: () => queryClient.invalidateQueries(),
     onError: () => alert(t("Не удалось удалить")),
-  });
+  })
 
   function onDelete() {
     if (confirm(t("Удалить папку? Контакты останутся"))) mutation.mutate(folder.id);

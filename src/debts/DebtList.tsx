@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getContacts } from "../api/contacts";
@@ -17,33 +17,39 @@ export default function DebtList({ debts }: { debts: Debt[] }) {
   const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
 
-  const list = debts
-    .filter((debt) => debt.contact_name?.toLowerCase().includes(search.toLowerCase()))
-    .filter((debt) => contactId === "" || debt.contact_id === contactId)
-    .filter((debt) => folderId === "" || debt.folder_id === folderId);
+  const list = debts.filter((debt) => {
+    if (contactId && debt.contact_id !== contactId) return false;
+    if (folderId && debt.folder_id !== folderId) return false;
+    return debt.contact_name.toLowerCase().includes(search.toLowerCase());
+  });
 
   if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
   if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
 
   function download() {
-    const rows = list.map((debt) => {
-      const amount = debt.direction === "they_owe_me" ? debt.amount : -debt.amount;
-      return debt.contact_name + ";" + amount + ";" + showDate(debt.due_date);
-    });
+    let text = "\uFEFF";
+    for (const debt of list) {
+      let amount = debt.amount;
+      if (debt.direction === "i_owe_them") amount = -debt.amount;
+      text = text + debt.contact_name + ";" + amount + ";" + showDate(debt.due_date) + "\n";
+    }
+
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.join("\n")]));
+    link.href = URL.createObjectURL(new Blob([text]));
     link.download = "debts.csv";
     link.click();
   }
 
   return (
     <>
-      <div className="flex items-center gap-3">
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
-        <button onClick={download} title={t("Скачать")} className="icon-button"><Download /></button>
-      </div>
-
-      <div className="my-3 grid gap-3 sm:grid-cols-3">
+      <div className="filters">
+        <div className="flex gap-3 sm:col-span-3 2xl:col-span-1">
+          <label className="search">
+            <Search />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
+          </label>
+          <button onClick={download} title={t("Скачать")} className="button white px-3"><Download /></button>
+        </div>
         <select value={contactId} onChange={(e) => setContactId(e.target.value)} title={t("Контакт")}>
           <option value="">{t("Все контакты")}</option>
           {contacts?.map((contact) => <option key={contact.id} value={contact.id}>{contact.name}</option>)}
@@ -59,7 +65,7 @@ export default function DebtList({ debts }: { debts: Debt[] }) {
         </select>
       </div>
 
-      <div className="row hidden text-sm text-slate-500 md:grid">
+      <div className="row debt-row hidden text-sm text-slate-500 md:grid">
         <p>{t("Контакт")}</p>
         <p>{t("Долг")}</p>
         <p>{t("Срок возврата")}</p>
@@ -68,5 +74,5 @@ export default function DebtList({ debts }: { debts: Debt[] }) {
       {list.length === 0 && <p className="mt-4">{t("Долгов нет")}</p>}
       {list.map((debt) => <DebtRow key={debt.id} debt={debt} />)}
     </>
-  );
+  )
 }

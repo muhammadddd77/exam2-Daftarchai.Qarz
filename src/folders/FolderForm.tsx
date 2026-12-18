@@ -12,8 +12,13 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
     defaultValues: { name: folder?.name || "", color: folder?.color || "#ff9f0f" },
   });
 
+  async function save(form: object) {
+    if (folder) await patchFolder(folder.id, form);
+    else await postFolder(form);
+  }
+
   const mutation = useMutation({
-    mutationFn: (form: object) => (folder ? patchFolder(folder.id, form) : postFolder(form)),
+    mutationFn: save,
     onSuccess: () => {
       queryClient.invalidateQueries();
       onClose();
@@ -35,7 +40,7 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
-        <button type="button" onClick={onClose}>{t("Отмена")}</button>
+        <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
       </form>
     </div>
   );

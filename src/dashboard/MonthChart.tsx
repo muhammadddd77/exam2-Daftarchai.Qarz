@@ -8,20 +8,29 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
   const thisYear = new Date().getFullYear();
   const [year, setYear] = useState(thisYear);
 
-  const months = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((month) => {
-    let theyOwe = 0;
-    let iOwe = 0;
-    debts.forEach((debt) => {
+  function getSum(month: number, direction: string) {
+    let sum = 0;
+    for (const debt of debts) {
       const date = new Date(debt.created_at);
-      if (date.getFullYear() !== year || date.getMonth() !== month) return;
-      if (debt.direction === "they_owe_me") theyOwe = theyOwe + debt.amount;
-      else iOwe = iOwe + debt.amount;
-    });
-    const name = new Date(year, month).toLocaleDateString(i18n.language, { month: "short" }).slice(0, 3);
-    return { name, theyOwe, iOwe };
-  });
+      if (date.getFullYear() === year && date.getMonth() === month && debt.direction === direction) {
+        sum = sum + debt.amount;
+      }
+    }
+    return sum;
+  }
 
-  const max = Math.max(4, ...months.map((month) => Math.max(month.theyOwe, month.iOwe)));
+  let max = 4;
+  const months = [];
+
+  for (let i = 0; i < 12; i++) {
+    const name = new Date(year, i).toLocaleDateString(i18n.language, { month: "short" }).slice(0, 3);
+    const theyOwe = getSum(i, "they_owe_me");
+    const iOwe = getSum(i, "i_owe_them");
+
+    if (theyOwe > max) max = theyOwe;
+    if (iOwe > max) max = iOwe;
+    months.push({ name, theyOwe, iOwe });
+  }
 
   return (
     <div className="card min-w-0">

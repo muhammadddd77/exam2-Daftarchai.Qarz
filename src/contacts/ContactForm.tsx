@@ -5,6 +5,8 @@ import { patchContact, postContact } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import type { Contact, Folder } from "../types";
 
+type ContactFormData = { name: string; phone: string; email: string; note: string; folder_id: string };
+
 export default function ContactForm({ contact, onClose }: { contact?: Contact; onClose: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -20,17 +22,23 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
     },
   });
 
+  async function save(form: ContactFormData) {
+    const data = { ...form, email: form.email || undefined, folder_id: form.folder_id || undefined };
+    if (contact) await patchContact(contact.id, data);
+    else await postContact(data);
+  }
+
   const mutation = useMutation({
-    mutationFn: (form: object) => (contact ? patchContact(contact.id, form) : postContact(form)),
+    mutationFn: save,
     onSuccess: () => {
       queryClient.invalidateQueries();
-      onClose();
+      onClose()
     },
   });
 
   return (
     <div className="modal">
-      <form onSubmit={handleSubmit((form) => mutation.mutate({ ...form, email: form.email || undefined, folder_id: form.folder_id || undefined }))} className="modal-form">
+      <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
         <h2 className="title">{t("Контакт")}</h2>
         <label>
           {t("Имя")}
@@ -60,7 +68,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
-        <button type="button" onClick={onClose}>{t("Отмена")}</button>
+        <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
       </form>
     </div>
   )

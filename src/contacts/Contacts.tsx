@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getContacts } from "../api/contacts";
@@ -18,9 +18,10 @@ export default function Contacts() {
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
   const { data: debts = [] } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
-  const list = contacts
-    ?.filter((contact) => contact.name.toLowerCase().includes(search.toLowerCase()))
-    .filter((contact) => folderId === "" || contact.folder_id === folderId);
+  const list = contacts?.filter((contact) => {
+    if (folderId && contact.folder_id !== folderId) return false;
+    return contact.name.toLowerCase().includes(search.toLowerCase());
+  });
 
   return (
     <div className="grid gap-4">
@@ -31,7 +32,10 @@ export default function Contacts() {
 
       <div className="card">
         <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
+          <label className="search">
+            <Search />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
+          </label>
           <select value={folderId} onChange={(e) => setFolderId(e.target.value)} title={t("Папка")}>
             <option value="">{t("Все папки")}</option>
             {folders?.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
@@ -50,5 +54,5 @@ export default function Contacts() {
 
       {open && <ContactForm onClose={() => setOpen(false)} />}
     </div>
-  );
+  )
 }

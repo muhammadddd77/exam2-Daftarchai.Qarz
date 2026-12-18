@@ -17,7 +17,10 @@ export default function Register() {
   const mutation = useMutation({
     mutationFn: registerUser,
     onSuccess: () => navigate("/"),
-    onError: (error: AxiosError) => setError(error.response ? "Этот email уже зарегистрирован" : "Сервер не отвечает"),
+    onError: (error: AxiosError) => {
+      if (error.response) setError("Этот email уже зарегистрирован");
+      else setError("Сервер не отвечает");
+    },
   });
 
   if (localStorage.getItem("access_token")) return <Navigate to="/" />;
@@ -59,5 +62,5 @@ export default function Register() {
         <button disabled={mutation.isPending} className="button">{t("Создать аккаунт")}</button>
       </form>
     </div>
-  );
+  )
 }

@@ -10,19 +10,25 @@ export async function getSummary() {
 
 export async function getDebts() {
   const { data } = await axiosRequest.get("/debts");
-  const contacts = await getContacts();
+  const debts: Debt[] = data;
+  const contacts: Contact[] = await getContacts();
 
-  for (const debt of data as Debt[]) {
-    const contact = contacts.find((item: Contact) => item.id === debt.contact_id);
-    debt.contact_name = contact?.name;
-    debt.folder_id = contact?.folder_id;
+  for (const debt of debts) {
+    const contact = contacts.find((item) => item.id === debt.contact_id);
+    if (contact) {
+      debt.contact_name = contact.name;
+      debt.folder_id = contact.folder_id;
+    }
 
     debt.left = debt.amount;
     if (debt.status === "paid") debt.left = 0;
-    if (debt.status === "partial") debt.left = debt.amount - countPaid(await getPayments(debt.id));
+    if (debt.status === "partial") {
+      const payments = await getPayments(debt.id);
+      debt.left = Number((debt.amount - countPaid(payments)).toFixed(2));
+    }
   }
 
-  return data;
+  return debts;
 }
 
 export async function postDebt(debt: object) {

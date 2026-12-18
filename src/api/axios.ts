@@ -14,15 +14,14 @@ export function clearTokens() {
   localStorage.removeItem("refresh_token");
 }
 
-axiosRequest.interceptors.request.use((config) => {
+axiosRequest.interceptors.request.use((config) => {     
   config.headers.Authorization = "Bearer " + localStorage.getItem("access_token");
   return config;
 });
 
-async function refresh(oldToken: string) {
-  const token = localStorage.getItem("access_token");
-  if (token && "Bearer " + token !== oldToken) return;
+let refreshing: Promise<void> | null = null;
 
+async function refresh() {
   const refreshToken = localStorage.getItem("refresh_token");
   const { data } = await axios.post(api + "/auth/refresh", { refreshToken });
   saveTokens(data.accessToken, data.refreshToken);
@@ -33,15 +32,17 @@ axiosRequest.interceptors.response.use(
   async (error) => {
     if (error.response?.status !== 401) throw error;
 
-    const request = error.config;
     try {
-      await navigator.locks.request("refresh", () => refresh(request.headers.Authorization));
+      if (!refreshing) refreshing = refresh();
+      await refreshing;
+      refreshing = null;
     } catch {
       clearTokens();
       window.location.href = "/login";
       throw error;
     }
 
+    const request = error.config;
     request.headers.Authorization = "Bearer " + localStorage.getItem("access_token");
     return axios(request);
   },

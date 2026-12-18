@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CircleDollarSign } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getDebts } from "../api/debts";
@@ -25,7 +26,7 @@ export default function Debts() {
         <div className="card">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="title">{t("Активные долги")}</h1>
-            <button onClick={() => setOpen(true)} className="button">{t("Быстрый платёж")}</button>
+            <button onClick={() => setOpen(true)} className="button"><CircleDollarSign /> {t("Быстрый платёж")}</button>
           </div>
 
           <div className="my-4 flex flex-wrap gap-2">

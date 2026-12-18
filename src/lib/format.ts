@@ -1,26 +1,33 @@
+import i18n from "i18next";
 import type { Debt, Payment } from "../types";
 
 export function countPaid(payments: Payment[]) {
   let paid = 0;
-  payments.forEach((payment) => (paid = paid + payment.amount));
+  for (const payment of payments) {
+    paid = paid + payment.amount;
+  }
   return Number(paid.toFixed(2));
 }
 
 export function sumLeft(debts: Debt[], direction: string) {
   let sum = 0;
-  debts.forEach((debt) => {
+  for (const debt of debts) {
     if (debt.direction === direction) sum = sum + debt.left;
-  });
+  }
   return sum;
 }
 
+export function showNumber(amount: number) {
+  return amount.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+}
+
 export function showMoney(amount: number) {
-  return amount.toLocaleString("ru-RU", { maximumFractionDigits: 2 }) + " TJS";
+  return showNumber(amount) + " TJS";
 }
 
 export function showDate(date: string | null) {
   if (!date) return "—";
-  return new Date(date).toLocaleDateString("ru-RU");
+  return new Date(date).toLocaleDateString(i18n.language, { day: "numeric", month: "short", year: "numeric" });
 }
 
 export function inputDate(date?: string | null) {

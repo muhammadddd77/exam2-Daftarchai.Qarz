@@ -9,7 +9,6 @@
   "Нет связи с сервером": "No connection to the server",
   "Полный экран": "Full screen",
   "Уведомления": "Notifications",
-  "Отметить все как прочитанные": "Mark all as read",
   "Новых уведомлений нет": "No new notifications",
   "Просроченный долг": "Overdue debt",
   "Мой профиль": "My profile",
@@ -108,5 +107,8 @@
   "Не оплачены": "Unpaid",
   "Оплачены частично": "Partly paid",
   "Оплачены": "Paid",
-  "Дата платежа": "Payment date"
+  "Дата платежа": "Payment date",
+  "Платёж": "Payment",
+  "Увеличение": "Increase",
+  "Увеличить долг": "Increase debt"
 }

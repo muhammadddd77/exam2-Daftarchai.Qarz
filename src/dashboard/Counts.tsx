@@ -12,5 +12,5 @@ export default function Counts({ summary }: { summary: Summary }) {
       <p className="text-slate-500">{t("Оплачены")} <b className="block text-2xl text-main">{summary.counts.paid}</b></p>
       <p className="text-slate-500">{t("Контакты")} <b className="block text-2xl text-main">{summary.contacts_count}</b></p>
     </div>
-  );
+  )
 }
