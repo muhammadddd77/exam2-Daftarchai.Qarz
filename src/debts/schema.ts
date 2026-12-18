@@ -5,6 +5,7 @@ export const debtSchema = z.object({
   direction: z.string(),
   amount: z.coerce.number().min(0.01, "Введите сумму"),
   due_date: z.string(),
+  folder_id: z.string(),
   description: z.string(),
 });
 

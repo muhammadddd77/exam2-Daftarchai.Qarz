@@ -14,9 +14,7 @@
   "Мой профиль": "My profile",
   "Выйти": "Log out",
   "Добавить долг": "Add debt",
-  "Новый долг": "New debt",
   "Имя человека": "Person's name",
-  "Кто должен": "Who owes",
   "Мне должны": "They owe me",
   "Я должен": "I owe them",
   "Сумма": "Amount",
@@ -77,7 +75,6 @@
   "Добавить платёж": "Add payment",
   "Платежи": "Payments",
   "Платежей пока нет": "No payments yet",
-  "Изменить долг": "Edit debt",
   "Удалить долг": "Delete debt",
   "Соотношение долгов": "Debt ratio",
   "Активные долги": "Active debts",
@@ -110,5 +107,14 @@
   "Дата платежа": "Payment date",
   "Платёж": "Payment",
   "Увеличение": "Increase",
-  "Увеличить долг": "Increase debt"
+  "Увеличить долг": "Increase debt",
+  "Закрыть": "Close",
+  "Добавить": "Add",
+  "Закрыть долг": "Close debt",
+  "Вы уверены, что хотите закрыть этот долг?": "Are you sure you want to close this debt?",
+  "Отметить как закрытый": "Mark as closed",
+  "Действия": "Actions",
+  "Редактировать": "Edit",
+  "Редактировать долг": "Edit debt",
+  "Тип": "Type"
 }

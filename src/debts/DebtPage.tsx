@@ -1,10 +1,8 @@
-import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { deleteDebt, getDebts } from "../api/debts";
 import type { Debt } from "../types";
-import DebtForm from "./DebtForm";
 import DebtRow from "./DebtRow";
 import Payments from "./Payments";
 
@@ -13,7 +11,6 @@ export default function DebtPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [open, setOpen] = useState(false);
   const { data: debts } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   const mutation = useMutation({
@@ -42,12 +39,7 @@ export default function DebtPage() {
 
       <Payments debt={debt} />
 
-      <div className="flex gap-6">
-        <button onClick={() => setOpen(true)} className="link">{t("Изменить долг")}</button>
-        <button onClick={onDelete} className="text-red-600">{t("Удалить долг")}</button>
-      </div>
-
-      {open && <DebtForm debt={debt} onClose={() => setOpen(false)} />}
+      <button onClick={onDelete} className="mr-auto text-red-600">{t("Удалить долг")}</button>
     </div>
   );
 }

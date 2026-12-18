@@ -65,7 +65,7 @@ export default function DebtList({ debts }: { debts: Debt[] }) {
         </select>
       </div>
 
-      <div className="row debt-row hidden text-sm text-slate-500 md:grid">
+      <div className="row hidden text-sm text-slate-500 md:grid">
         <p>{t("Контакт")}</p>
         <p>{t("Долг")}</p>
         <p>{t("Срок возврата")}</p>

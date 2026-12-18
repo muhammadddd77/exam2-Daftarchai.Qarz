@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { patchFolder, postFolder } from "../api/folders";
+import ModalTitle from "../layout/ModalTitle";
 import type { Folder } from "../types";
 
 export default function FolderForm({ folder, onClose }: { folder?: Folder; onClose: () => void }) {
@@ -28,19 +29,24 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
   return (
     <div className="modal">
       <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
-        <h2 className="title">{t("Папка")}</h2>
-        <label>
-          {t("Название")}
-          <input {...register("name")} required maxLength={120} />
-        </label>
-        <label>
-          {t("Цвет")}
-          <input {...register("color")} type="color" className="h-14" />
-        </label>
+        <ModalTitle title={t("Папка")} onClose={onClose} />
+
+        <div className="card grid gap-4">
+          <label>
+            {t("Название")}
+            <input {...register("name")} required maxLength={120} />
+          </label>
+          <label>
+            {t("Цвет")}
+            <input {...register("color")} type="color" className="h-14" />
+          </label>
+        </div>
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
-        <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
-        <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
+        <div className="modal-buttons">
+          <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
+          <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
+        </div>
       </form>
     </div>
   );

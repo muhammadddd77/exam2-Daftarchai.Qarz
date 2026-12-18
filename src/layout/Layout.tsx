@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Outlet } from "react-router";
+import AddButton from "./AddButton";
 import Header from "./Header";
 import Menu from "./Menu";
 
@@ -16,8 +17,10 @@ export default function Layout() {
         <main className="flex-1 p-4 md:p-8">
           <Outlet />
         </main>
-        <footer className="p-4 text-center text-sm text-slate-500">© 2026 Debt Tracker</footer>
+        <footer className="p-4 pb-24 text-center text-sm text-slate-500">© 2026 Debt Tracker</footer>
       </div>
+
+      <AddButton />
     </div>
   );
 }
