@@ -17,6 +17,16 @@ export function sumLeft(debts: Debt[], direction: string) {
   return sum;
 }
 
+export function sumMonth(debts: Debt[], month: Date, direction: string) {
+  let sum = 0;
+  for (const debt of debts) {
+    const date = new Date(debt.created_at);
+    const sameMonth = date.getFullYear() === month.getFullYear() && date.getMonth() === month.getMonth();
+    if (sameMonth && debt.direction === direction) sum = sum + debt.amount;
+  }
+  return sum;
+}
+
 export function showNumber(amount: number) {
   return amount.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
 }

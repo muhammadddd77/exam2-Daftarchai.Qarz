@@ -15,6 +15,11 @@ export async function logout() {
   await axiosRequest.post("/auth/logout", { refreshToken: localStorage.getItem("refresh_token") });
 }
 
+export async function getUsers() {
+  const { data } = await axiosRequest.get("/users");
+  return data;
+}
+
 export async function getUser() {
   const { data } = await axiosRequest.get("/users/me");
   return data;

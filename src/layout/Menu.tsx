@@ -1,4 +1,4 @@
-import { Archive, Banknote, Folder, LayoutDashboard, Settings, UserRound, Users } from "lucide-react";
+import { Archive, Banknote, ChevronRight, Folder, LayoutDashboard, Settings, UserRound, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
@@ -11,9 +11,9 @@ export default function Menu({ open, onClose }: { open: boolean; onClose: () => 
 
   return (
     <nav onClick={onClose} className={open ? "menu" : "menu small"}>
-      <div className="mb-6 flex items-center gap-3">
-        <img src="/logo.svg" alt="Debt Tracker" className="size-12" />
-        <span className="text-xl font-bold">Debt Tracker</span>
+      <div className="mb-5 flex items-center gap-3">
+        <img src="/logo.svg" alt="Debt Tracker" className="size-9" />
+        <span className="font-semibold">Debt Tracker</span>
       </div>
 
       <NavLink to="/debts" title={t("Долги")} className="menu-link"><Banknote /> <span>{t("Долги")}</span></NavLink>
@@ -24,9 +24,13 @@ export default function Menu({ open, onClose }: { open: boolean; onClose: () => 
       <NavLink to="/users" title={t("Пользователи")} className="menu-link"><UserRound /> <span>{t("Пользователи")}</span></NavLink>
       <NavLink to="/settings" title={t("Настройки")} className="menu-link"><Settings /> <span>{t("Настройки")}</span></NavLink>
 
-      <NavLink to="/profile" title={t("Профиль")} className="mt-auto flex items-center gap-3 border-t border-slate-200 pt-4">
+      <NavLink to="/profile" title={t("Профиль")} className="mt-auto flex items-center gap-3 rounded-none border-t border-slate-200 pt-3">
         <p className="avatar">{user?.name[0]}</p>
-        <span className="truncate font-medium">{user?.name}</span>
+        <span className="min-w-0 flex-1">
+          <p className="truncate font-medium">{user?.name}</p>
+          <p className="text-sm text-slate-500">{t("Владелец")}</p>
+        </span>
+        <span><ChevronRight /></span>
       </NavLink>
     </nav>
   );

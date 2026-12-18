@@ -24,7 +24,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   });
 
   async function save(form: ContactFormData) {
-    const data = { ...form, email: form.email || undefined, folder_id: form.folder_id || undefined };
+    const data = { ...form, email: form.email || undefined, folder_id: form.folder_id || null };
     if (contact) await patchContact(contact.id, data);
     else await postContact(data);
   }
@@ -33,7 +33,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
     mutationFn: save,
     onSuccess: () => {
       queryClient.invalidateQueries();
-      onClose()
+      onClose();
     },
   });
 
@@ -59,7 +59,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
             <label>
               {t("Папка")}
               <select {...register("folder_id")}>
-                {!contact?.folder_id && <option value="">{t("Без папки")}</option>}
+                <option value="">{t("Без папки")}</option>
                 {folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
               </select>
             </label>
@@ -77,5 +77,5 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
         </div>
       </form>
     </div>
-  )
+  );
 }

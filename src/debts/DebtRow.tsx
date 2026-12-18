@@ -10,7 +10,7 @@ export default function DebtRow({ debt }: { debt: Debt }) {
 
   let sign = "+";
   let amountColor = "text-green-600";
-  let circleColor = "#16a34a";
+  let circleColor = "var(--color-green-600)";
   let status = "Мне должны";
   let statusColor = "bg-green-100 text-green-700";
   let dateColor = "text-slate-500";
@@ -18,7 +18,7 @@ export default function DebtRow({ debt }: { debt: Debt }) {
   if (debt.direction === "i_owe_them") {
     sign = "−";
     amountColor = "text-red-500";
-    circleColor = "#ef4444";
+    circleColor = "var(--color-red-500)";
     status = "Я должен";
     statusColor = "bg-red-100 text-red-600";
   }
@@ -38,8 +38,8 @@ export default function DebtRow({ debt }: { debt: Debt }) {
   return (
     <div className="row">
       <Link to={"/debts/" + debt.id} className="flex min-w-0 items-center gap-3">
-        <div style={{ background: circle }} title={t("Осталось") + " " + showMoney(debt.left)} className="grid size-13 shrink-0 place-items-center rounded-full">
-          <p className="grid size-11 place-items-center rounded-full bg-card text-xs font-semibold">{percent}%</p>
+        <div style={{ background: circle }} title={t("Осталось") + " " + showMoney(debt.left)} className="grid size-11 shrink-0 place-items-center rounded-full">
+          <p className="grid size-9.5 place-items-center rounded-full bg-card text-[11px] font-medium">{percent}%</p>
         </div>
         <div className="min-w-0">
           <p className="truncate font-medium">{debt.contact_name}</p>
@@ -49,7 +49,7 @@ export default function DebtRow({ debt }: { debt: Debt }) {
       <p className={"text-right font-semibold md:text-left " + amountColor}>{sign}{showNumber(debt.amount)} <small>TJS</small></p>
       <p className={dateColor}>{showDate(debt.due_date)}</p>
       <div className="flex items-center justify-end gap-1 md:justify-between">
-        <span className={"rounded-full px-3 py-1 text-sm font-medium whitespace-nowrap " + statusColor}>{t(status)}</span>
+        <span className={"rounded-full px-2.5 py-0.5 text-sm whitespace-nowrap " + statusColor}>{t(status)}</span>
         <DebtMenu debt={debt} />
       </div>
     </div>

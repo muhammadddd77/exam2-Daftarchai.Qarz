@@ -1,30 +1,24 @@
-import { ChartPie } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ChartPie } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Empty from "../layout/Empty";
-import Circle from "./Circle";
+import { showNumber } from "../lib/format";
+import Gauge from "./Gauge";
 
 export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: number }) {
   const { t } = useTranslation();
   const all = theyOwe + iOwe;
-  const percent = Math.round((theyOwe / all) * 100);
 
   return (
-    <div className="card">
+    <div className="card flex flex-col">
       <h2 className="subtitle">{t("Соотношение долгов")}</h2>
       {all <= 0 && <Empty icon={ChartPie} text={t("Данные не найдены")} />}
       {all > 0 && (
         <>
-          <Circle percent={percent} color="stroke-green-600" background="stroke-red-500" text={t("Мне должны")} />
-          <p className="flex items-center gap-3">
-            <span className="size-3 rounded-full bg-green-600"></span>
-            <span className="flex-1 text-slate-500">{t("Мне должны")}</span>
-            <b>{percent}%</b>
-          </p>
-          <p className="mt-4 flex items-center gap-3">
-            <span className="size-3 rounded-full bg-red-500"></span>
-            <span className="flex-1 text-slate-500">{t("Я должен")}</span>
-            <b>{100 - percent}%</b>
-          </p>
+          <div className="my-auto">
+            <Gauge percent={Math.round((theyOwe / all) * 100)} text={t("Мне должны")} color="stroke-green-600" background="stroke-red-500" />
+          </div>
+          <div className="line"><ArrowDownLeft className="text-green-600" /> <p>{t("Мне должны")}</p> <b>{showNumber(theyOwe)}</b></div>
+          <div className="line"><ArrowUpRight className="text-red-500" /> <p>{t("Я должен")}</p> <b>{showNumber(iOwe)}</b></div>
         </>
       )}
     </div>

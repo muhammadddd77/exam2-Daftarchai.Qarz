@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import Empty from "../layout/Empty";
 import { getContacts } from "../api/contacts";
-import { showMoney, sumLeft } from "../lib/format";
+import { showNumber, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 
 export default function TopContacts({ debts }: { debts: Debt[] }) {
@@ -25,9 +25,9 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
       {top.length === 0 && <Empty icon={Users} text={t("Данные не найдены")} />}
       {top.slice(0, 5).map((contact) => (
         <Link key={contact.id} to={"/contacts/" + contact.id} className="mt-4 flex items-center gap-3">
-          <p className="avatar bg-page text-slate-500">{contact.name[0]}</p>
+          <p className="avatar light">{contact.name[0]}</p>
           <p className="flex-1 truncate">{contact.name}</p>
-          <b className={contact.total > 0 ? "whitespace-nowrap text-green-600" : "whitespace-nowrap text-red-500"}>{showMoney(contact.total)}</b>
+          <b className={contact.total > 0 ? "whitespace-nowrap text-green-600" : "whitespace-nowrap text-red-500"}>{showNumber(contact.total)}</b>
         </Link>
       ))}
     </div>

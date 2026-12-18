@@ -10,8 +10,8 @@ import FolderTotals from "./FolderTotals";
 import HealthIndex from "./HealthIndex";
 import LastPayments from "./LastPayments";
 import MonthChart from "./MonthChart";
+import Overview from "./Overview";
 import TopContacts from "./TopContacts";
-import Totals from "./Totals";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -28,18 +28,17 @@ export default function Dashboard() {
   return (
     <div className="grid gap-4">
       <h1 className="title">{t("Добро пожаловать")}, {user?.name}!</h1>
-      <Totals summary={summary} />
+      <Overview debts={debts} summary={summary} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="sm:col-span-2"><MonthChart debts={debts} /></div>
         <DebtRatio theyOwe={summary.outstanding.they_owe_me} iOwe={summary.outstanding.i_owe_them} />
         <FolderTotals debts={active} />
         <TopContacts debts={active} />
         <HealthIndex debts={active} />
+        <LastPayments />
+        <Counts summary={summary} />
       </div>
-
-      <LastPayments />
-      <Counts summary={summary} />
 
       <div className="card">
         <h2 className="subtitle">{t("Ближайшие сроки")}</h2>

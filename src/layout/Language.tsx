@@ -1,18 +1,18 @@
+import { Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LanguageButtons from "./LanguageButtons";
 
 export default function Language() {
-  const { t, i18n } = useTranslation();
-
-  function changeLanguage(lang: string) {
-    i18n.changeLanguage(lang);
-    localStorage.setItem("lang", lang);
-  }
+  const { t } = useTranslation();
 
   return (
-    <select value={i18n.language} onChange={(e) => changeLanguage(e.target.value)} title={t("Язык")} className="mt-0 w-auto p-2">
-      <option value="ru">RU</option>
-      <option value="en">EN</option>
-      <option value="tg">TJ</option>
-    </select>
+    <>
+      <button popoverTarget="language" title={t("Язык")} className="icon-button"><Languages /></button>
+
+      <div popover="auto" id="language" className="dropdown">
+        <p className="subtitle mb-4">{t("Язык")}</p>
+        <LanguageButtons />
+      </div>
+    </>
   );
 }

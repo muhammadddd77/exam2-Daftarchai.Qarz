@@ -12,13 +12,13 @@ export default function LastPayments() {
   const { data: payments, isError } = useQuery<LastPayment[]>({ queryKey: ["lastPayments"], queryFn: getLastPayments });
 
   return (
-    <div className="card">
+    <div className="card sm:col-span-2">
       <h2 className="subtitle">{t("Последние платежи")}</h2>
       {isError && <p className="error">{t("Нет связи с сервером")}</p>}
       {payments?.length === 0 && <Empty icon={ReceiptText} text={t("Нет последних платежей")} />}
       {payments?.map((payment) => (
         <Link key={payment.id} to={"/debts/" + payment.debt.id} className="mt-4 flex items-center gap-3">
-          <p className="avatar bg-page text-slate-500">{payment.debt.contact_name[0]}</p>
+          <p className="avatar light">{payment.debt.contact_name[0]}</p>
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{payment.debt.contact_name}</p>
             <p className="truncate text-sm text-slate-500">{showDate(payment.paid_at)} {payment.note}</p>

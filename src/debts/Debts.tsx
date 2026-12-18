@@ -20,9 +20,9 @@ export default function Debts() {
 
   return (
     <div className="grid gap-4">
-      <Balance />
+      {data && <Balance debts={debts} />}
 
-      <div className="grid items-start gap-4 xl:grid-cols-[1fr_20rem]">
+      <div className="grid items-start gap-4 xl:grid-cols-[1fr_18rem]">
         <div className="card">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="title">{t("Активные долги")}</h1>

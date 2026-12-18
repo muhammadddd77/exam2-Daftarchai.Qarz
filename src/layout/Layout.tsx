@@ -14,7 +14,7 @@ export default function Layout() {
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <Header onMenu={() => setOpen(!open)} />
-        <main className="flex-1 p-4 md:p-8">
+        <main className="flex-1 p-4 md:px-6">
           <Outlet />
         </main>
         <footer className="p-4 pb-24 text-center text-sm text-slate-500">© 2026 Debt Tracker</footer>

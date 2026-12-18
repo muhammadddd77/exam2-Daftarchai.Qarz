@@ -1,3 +1,4 @@
+import { LogOut } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { clearTokens } from "../api/axios";
@@ -14,5 +15,5 @@ export default function Logout() {
     },
   });
 
-  return <button type="button" onClick={() => mutation.mutate()} className="text-red-600">{t("Выйти")}</button>;
+  return <button type="button" onClick={() => mutation.mutate()} className="button red"><LogOut /> {t("Выйти")}</button>;
 }

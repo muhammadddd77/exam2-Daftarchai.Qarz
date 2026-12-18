@@ -59,5 +59,5 @@ export default function Contacts() {
 
       {open && <ContactForm onClose={() => setOpen(false)} />}
     </div>
-  )
+  );
 }

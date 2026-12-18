@@ -22,7 +22,7 @@ export default function AddButton() {
             <button onClick={() => onAdd("they_owe_me")} className="add-item">{t("Мне должны")} <ArrowDownLeft className="text-green-600" /></button>
           </>
         )}
-        <button onClick={() => setOpen(!open)} title={t("Добавить")} className="rounded-full bg-accent p-5 text-black shadow-lg"><Plus /></button>
+        <button onClick={() => setOpen(!open)} title={t("Добавить")} className="rounded-full bg-accent p-3.5 text-black shadow-lg"><Plus /></button>
       </div>
 
       {direction && <DebtForm direction={direction} onClose={() => setDirection("")} />}

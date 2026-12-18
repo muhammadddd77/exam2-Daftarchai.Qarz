@@ -90,5 +90,5 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
       {list.length === 0 && !archive && <Empty icon={ReceiptText} text={t("Долгов нет")} />}
       {list.map((debt) => archive ? <ArchiveRow key={debt.id} debt={debt} /> : <DebtRow key={debt.id} debt={debt} />)}
     </>
-  )
+  );
 }

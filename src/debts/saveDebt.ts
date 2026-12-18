@@ -31,9 +31,9 @@ export async function editDebt(debt: Debt, form: DebtFormData) {
     direction: form.direction,
     amount: form.amount,
     status: status,
-    due_date: form.due_date || undefined,
+    due_date: form.due_date || null,
     description: form.description,
   });
 
-  if (form.folder_id) await patchContact(debt.contact_id, { folder_id: form.folder_id });
+  await patchContact(debt.contact_id, { folder_id: form.folder_id || null });
 }

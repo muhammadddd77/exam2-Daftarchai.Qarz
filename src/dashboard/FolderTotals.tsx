@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import Empty from "../layout/Empty";
 import { getFolders } from "../api/folders";
-import { showMoney, sumLeft } from "../lib/format";
+import { showNumber, sumLeft } from "../lib/format";
 import type { Debt, Folder } from "../types";
 
 export default function FolderTotals({ debts }: { debts: Debt[] }) {
@@ -21,9 +21,9 @@ export default function FolderTotals({ debts }: { debts: Debt[] }) {
       {folders.length === 0 && <Empty icon={FolderIcon} text={t("Данные не найдены")} />}
       {folders.slice(0, 5).map((folder) => (
         <div key={folder.id} className="mt-4 flex items-center gap-3">
-          <FolderIcon fill={folder.color || "gray"} strokeWidth={0} className="size-9 shrink-0" />
+          <FolderIcon fill={folder.color || "gray"} stroke="none" className="size-9 shrink-0" />
           <p className="flex-1 truncate">{folder.name}</p>
-          <b className="whitespace-nowrap">{showMoney(getTotal(folder.id))}</b>
+          <b className="whitespace-nowrap">{showNumber(getTotal(folder.id))}</b>
         </div>
       ))}
     </div>

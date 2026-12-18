@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router";
 import { registerUser } from "../api/user";
+import AuthPicture from "./AuthPicture";
 import { registerSchema } from "./schema";
 
 export default function Register() {
@@ -27,8 +28,9 @@ export default function Register() {
 
   return (
     <div className="auth-page">
+      <AuthPicture />
       <form onSubmit={handleSubmit((user) => mutation.mutate(user))} noValidate className="auth-form">
-        <img src="/logo.svg" alt="Debt Tracker" className="mx-auto size-14" />
+        <img src="/logo.svg" alt="Debt Tracker" className="mb-4 size-11" />
         <div className="flex items-center justify-between gap-3">
           <h1 className="title">{t("Регистрация")}</h1>
           <Link to="/login" className="link">{t("Войти")}</Link>
@@ -62,5 +64,5 @@ export default function Register() {
         <button disabled={mutation.isPending} className="button">{t("Создать аккаунт")}</button>
       </form>
     </div>
-  )
+  );
 }

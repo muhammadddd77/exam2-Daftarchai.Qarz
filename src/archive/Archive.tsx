@@ -18,5 +18,5 @@ export default function Archive() {
         <DebtList archive debts={debts.filter((debt) => debt.status === "paid")} />
       </div>
     </div>
-  )
+  );
 }

@@ -1,18 +1,18 @@
 import { Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { changeTheme } from "./changeTheme";
 
 export default function Theme() {
   const { t } = useTranslation();
 
-  function changeTheme() {
-    const isDark = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  }
-
   return (
-    <button onClick={changeTheme} title={t("Тема")} className="icon-button">
-      <Moon className="dark:hidden" />
-      <Sun className="hidden dark:block" />
-    </button>
+    <div className="card flex flex-wrap items-center gap-4">
+      <p className="icon-box bg-accent/15 text-accent"><Moon /></p>
+      <h2 className="mr-auto font-semibold">{t("Тема")}</h2>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => changeTheme("light")} className="option light-option"><Sun /> {t("Светлая")}</button>
+        <button onClick={() => changeTheme("dark")} className="option dark-option"><Moon /> {t("Тёмная")}</button>
+      </div>
+    </div>
   );
 }

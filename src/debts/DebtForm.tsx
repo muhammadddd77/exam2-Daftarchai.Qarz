@@ -83,7 +83,7 @@ export default function DebtForm({ debt, direction, name, onClose }: Props) {
 
           <label>
             {t("Срок возврата")}
-            <input {...register("due_date")} type="date" required={!!debt?.due_date} />
+            <input {...register("due_date")} type="date" />
           </label>
         </div>
 
@@ -92,7 +92,7 @@ export default function DebtForm({ debt, direction, name, onClose }: Props) {
           <div className="flex gap-3">
             {folders && (
               <select {...register("folder_id")} title={t("Папка")} className="mt-0">
-                {!debt?.folder_id && <option value="">{t("Без папки")}</option>}
+                <option value="">{t("Без папки")}</option>
                 {folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
               </select>
             )}
