@@ -7,7 +7,8 @@ export default function ThemeSwitch() {
 
   function onClick() {
     const isDark = document.documentElement.classList.contains("dark");
-    changeTheme(isDark ? "light" : "dark");
+    if (isDark) changeTheme("light");
+    else changeTheme("dark");
   }
 
   return (

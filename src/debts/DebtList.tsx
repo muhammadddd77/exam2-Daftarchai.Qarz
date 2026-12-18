@@ -28,7 +28,13 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   });
 
   if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
-  if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+  if (sort === "date") {
+    list.sort((a, b) => {
+      const first = a.due_date || "9999";
+      const second = b.due_date || "9999";
+      return first.localeCompare(second);
+    });
+  }
 
   function download() {
     let text = "\uFEFF";

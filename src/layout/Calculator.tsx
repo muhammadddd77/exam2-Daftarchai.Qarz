@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Delete } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -6,18 +6,27 @@ type Props = { onClose: () => void; onApply: (amount: number) => void };
 
 const keys = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", ",", "0", "⌫", "+", "C", "="];
 
-function count(a: number, op: string, b: number) {
-  if (op === "+") return a + b;
-  if (op === "−") return a - b;
-  if (op === "×") return a * b;
-  return a / b;
+function isDigit(key: string) {
+  return "0123456789".includes(key);
 }
 
-function toNumber(text: string) {
+function getKeyStyle(key: string) {
+  if (isDigit(key) || key === ",") return "calc-key";
+  return "calc-key sign";
+}
+
+function calculate(first: number, operator: string, second: number) {
+  if (operator === "+") return first + second;
+  if (operator === "−") return first - second;
+  if (operator === "×") return first * second;
+  return first / second;
+}
+
+function textToNumber(text: string) {
   return Number(text.replace(",", "."));
 }
 
-function toText(number: number) {
+function numberToText(number: number) {
   return String(Number(number.toFixed(8))).replace(".", ",");
 }
 
@@ -25,86 +34,110 @@ export default function Calculator({ onClose, onApply }: Props) {
   const { t } = useTranslation();
   const [text, setText] = useState("0");
   const [first, setFirst] = useState<number | null>(null);
-  const [op, setOp] = useState("");
-  const [fresh, setFresh] = useState(false);
+  const [operator, setOperator] = useState("");
+  const [isNewNumber, setIsNewNumber] = useState(false);
   const [error, setError] = useState("");
-  const press = useRef<(key: string) => void>(() => {});
 
   function showError(message: string) {
     setError(message);
     setText("0");
     setFirst(null);
-    setOp("");
-    setFresh(true);
+    setOperator("");
+    setIsNewNumber(true);
   }
 
   function getResult() {
-    const second = toNumber(text);
-    if (first === null || op === "") return second;
-    if (op === "÷" && second === 0) return null;
-    return count(first, op, second);
+    const second = textToNumber(text);
+    if (first === null || operator === "") return second;
+    if (operator === "÷" && second === 0) return null;
+    return calculate(first, operator, second);
   }
 
-  function onKey(key: string) {
-    setError("");
+  function pressDigit(digit: string) {
+    if (isNewNumber || text === "0") setText(digit);
+    else if (text.length < 15) setText(text + digit);
+    setIsNewNumber(false);
+  }
 
-    if (key >= "0" && key <= "9") {
-      if (fresh || text === "0") setText(key);
-      else if (text.length < 15) setText(text + key);
-      setFresh(false);
-    }
+  function pressComma() {
+    if (isNewNumber) setText("0,");
+    else if (!text.includes(",")) setText(text + ",");
+    setIsNewNumber(false);
+  }
 
-    if (key === ",") {
-      if (fresh) setText("0,");
-      else if (!text.includes(",")) setText(text + ",");
-      setFresh(false);
-    }
+  function pressBackspace() {
+    if (isNewNumber) return;
+    if (text.length > 1) setText(text.slice(0, -1));
+    else setText("0");
+  }
 
-    if (key === "⌫") {
-      if (fresh) return;
-      if (text.length > 1) setText(text.slice(0, -1));
-      else setText("0");
-    }
+  function pressClear() {
+    setText("0");
+    setFirst(null);
+    setOperator("");
+    setIsNewNumber(false);
+  }
 
-    if (key === "C") {
-      setText("0");
-      setFirst(null);
-      setOp("");
-      setFresh(false);
-    }
-
-    if (key === "+" || key === "−" || key === "×" || key === "÷") {
-      if (!fresh && first !== null && op !== "") {
-        const result = getResult();
-        if (result === null) return showError(t("Деление на ноль"));
-        setText(toText(result));
-        setFirst(result);
-      } else {
-        setFirst(toNumber(text));
-      }
-      setOp(key);
-      setFresh(true);
-    }
-
-    if (key === "=") {
-      if (first === null || op === "") return;
+  function pressOperator(newOperator: string) {
+    if (!isNewNumber && first !== null && operator !== "") {
       const result = getResult();
-      if (result === null) return showError(t("Деление на ноль"));
-      setText(toText(result));
-      setFirst(null);
-      setOp("");
-      setFresh(true);
+      if (result === null) {
+        showError(t("Деление на ноль"));
+        return;
+      }
+      setText(numberToText(result));
+      setFirst(result);
+    } else {
+      setFirst(textToNumber(text));
     }
+    setOperator(newOperator);
+    setIsNewNumber(true);
+  }
+
+  function pressEquals() {
+    if (first === null || operator === "") return;
+    const result = getResult();
+    if (result === null) {
+      showError(t("Деление на ноль"));
+      return;
+    }
+    setText(numberToText(result));
+    setFirst(null);
+    setOperator("");
+    setIsNewNumber(true);
+  }
+
+  function handleKey(key: string) {
+    setError("");
+    if (isDigit(key)) pressDigit(key);
+    else if (key === ",") pressComma();
+    else if (key === "⌫") pressBackspace();
+    else if (key === "C") pressClear();
+    else if (key === "=") pressEquals();
+    else pressOperator(key);
+  }
+
+  function handleApply() {
+    const result = getResult();
+    if (result === null) {
+      showError(t("Деление на ноль"));
+      return;
+    }
+    if (result <= 0) {
+      setError(t("Сумма должна быть больше нуля"));
+      return;
+    }
+    onApply(Number(result.toFixed(2)));
+    onClose();
   }
 
   useEffect(() => {
-    press.current = onKey;
-  });
-
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    function handleKeyDown(event: KeyboardEvent) {
       let key = event.key;
-      if (key === "Escape") return onClose();
+      if (key === "Escape") {
+        onClose();
+        return;
+      }
       if (key === ".") key = ",";
       if (key === "-") key = "−";
       if (key === "*") key = "×";
@@ -114,38 +147,30 @@ export default function Calculator({ onClose, onApply }: Props) {
       if (key === "Delete") key = "C";
       if (keys.includes(key)) {
         event.preventDefault();
-        press.current(key);
+        handleKey(key);
       }
     }
 
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
-
-  function apply() {
-    const result = getResult();
-    if (result === null) return showError(t("Деление на ноль"));
-    if (result <= 0) return setError(t("Сумма должна быть больше нуля"));
-    onApply(Number(result.toFixed(2)));
-    onClose();
-  }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
 
   return (
     <div onClick={onClose} className="calc-back">
       <div onClick={(e) => e.stopPropagation()} className="calculator">
         <div className="calc-screen">
-          <p className="h-5 text-sm text-slate-500">{first !== null && op ? toText(first) + " " + op : ""}</p>
+          <p className="h-5 text-sm text-slate-500">{first !== null && operator ? numberToText(first) + " " + operator : ""}</p>
           <p className="calc-number">{text}</p>
         </div>
         <p className="error">{error}</p>
 
         <div className="calc-keys">
-          {keys.map((key) => {
-            let style = "calc-key";
-            if (key !== "," && !(key >= "0" && key <= "9")) style = "calc-key sign";
-            return <button type="button" key={key} onClick={() => onKey(key)} className={style}>{key === "⌫" ? <Delete /> : key}</button>;
-          })}
-          <button type="button" onClick={apply} className="button col-span-2 h-14">{t("Применить")}</button>
+          {keys.map((key) => (
+            <button type="button" key={key} onClick={() => handleKey(key)} className={getKeyStyle(key)}>
+              {key === "⌫" ? <Delete /> : key}
+            </button>
+          ))}
+          <button type="button" onClick={handleApply} className="button col-span-2 h-14">{t("Применить")}</button>
         </div>
       </div>
     </div>
