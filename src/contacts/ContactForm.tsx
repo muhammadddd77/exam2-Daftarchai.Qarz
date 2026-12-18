@@ -1,0 +1,62 @@
+import { useForm } from "react-hook-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { patchContact, postContact } from "../api/contacts";
+import { getFolders } from "../api/folders";
+import type { Contact, Folder } from "../types";
+
+export default function ContactForm({ contact, onClose }: { contact?: Contact; onClose: () => void }) {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
+
+  const { register, handleSubmit } = useForm({
+    defaultValues: {
+      name: contact?.name || "",
+      phone: contact?.phone || "",
+      note: contact?.note || "",
+      folder_id: contact?.folder_id || "",
+    },
+  });
+
+  const mutation = useMutation({
+    mutationFn: (form: object) => (contact ? patchContact(contact.id, form) : postContact(form)),
+    onSuccess: () => {
+      queryClient.invalidateQueries();
+      onClose();
+    },
+  });
+
+  return (
+    <div className="modal">
+      <form onSubmit={handleSubmit((form) => mutation.mutate({ ...form, folder_id: form.folder_id || undefined }))} className="modal-form">
+        <h2 className="title">{t("Контакт")}</h2>
+        <label>
+          {t("Имя")}
+          <input {...register("name")} required maxLength={120} />
+        </label>
+        <label>
+          {t("Телефон")}
+          <input {...register("phone")} maxLength={40} />
+        </label>
+        {folders && (
+          <label>
+            {t("Папка")}
+            <select {...register("folder_id")}>
+              {!contact?.folder_id && <option value="">{t("Без папки")}</option>}
+              {folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
+            </select>
+          </label>
+        )}
+        <label>
+          {t("Заметка")}
+          <input {...register("note")} maxLength={1000} />
+        </label>
+
+        {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
+        <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
+        <button type="button" onClick={onClose}>{t("Отмена")}</button>
+      </form>
+    </div>
+  )
+}

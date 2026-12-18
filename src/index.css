@@ -2,23 +2,121 @@
 
 @theme {
   --font-sans: "Golos Text", sans-serif;
-  --color-ink: #2340b5;
+  --color-ink: #0f2547;
+  --color-main: #0f2547;
+  --color-card: #ffffff;
+  --color-accent: #ff9f0f;
+  --color-page: #f6f7fb;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-main;
+  }
+
+  button {
+    @apply cursor-pointer disabled:opacity-40;
+  }
+
+  input,
+  select {
+    @apply mt-1 w-full rounded-xl border border-slate-300 bg-card p-3 outline-accent;
+  }
 }
 
 @layer components {
-  .input {
-    @apply mt-1.5 w-full rounded-lg border border-slate-400 p-3 outline-none focus:border-ink focus:ring-3 focus:ring-ink/20;
+  .title {
+    @apply text-3xl font-semibold;
+  }
+
+  .subtitle {
+    @apply text-xl font-semibold;
+  }
+
+  .card {
+    @apply rounded-2xl bg-card p-5 shadow-lg shadow-black/5 md:p-6;
   }
 
   .button {
-    @apply cursor-pointer rounded-lg bg-ink p-3 font-medium text-white hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60;
+    @apply flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 font-medium text-white hover:opacity-90;
+  }
+
+  .button.orange {
+    @apply bg-accent text-black;
   }
 
   .icon-button {
-    @apply cursor-pointer rounded-lg p-2 text-slate-700 hover:bg-slate-100;
+    @apply rounded-xl p-2 text-slate-500 hover:bg-slate-200;
+  }
+
+  .link {
+    @apply font-medium text-blue-700 hover:underline;
+  }
+
+  .error {
+    @apply text-sm text-red-600 empty:hidden;
+  }
+
+  .avatar {
+    @apply grid size-11 shrink-0 place-items-center rounded-full bg-ink text-lg font-semibold text-white uppercase;
   }
 
   .dropdown {
-    @apply fixed inset-auto top-18 right-3 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-xl;
+    @apply fixed inset-auto top-18 right-3 w-80 rounded-2xl bg-card p-5 text-main shadow-xl;
+  }
+
+  .menu {
+    @apply fixed inset-0 z-30 flex shrink-0 flex-col gap-2 border-r border-slate-200 bg-card p-4 md:sticky md:top-0 md:z-10 md:h-screen md:w-72;
+  }
+
+  .menu.small {
+    @apply hidden md:flex md:w-22;
+  }
+
+  .menu.small span {
+    @apply hidden;
+  }
+
+  .menu-link {
+    @apply flex items-center gap-4 rounded-xl border-l-4 border-transparent p-3 text-slate-500 hover:bg-page;
+  }
+
+  .menu-link.active {
+    @apply border-accent bg-linear-to-r from-accent/20 to-transparent font-medium text-main;
+  }
+
+  .auth-page {
+    @apply grid min-h-screen place-items-center p-4;
+    background-image:
+      radial-gradient(circle at 85% 15%, #ffe9c9, transparent 35%),
+      radial-gradient(circle at 5% 90%, #fbd9de, transparent 35%);
+  }
+
+  .auth-form {
+    @apply grid w-full max-w-md gap-4 rounded-2xl bg-card p-6 shadow-xl shadow-black/5 md:p-8;
+  }
+
+  .tab {
+    @apply rounded-full bg-page px-4 py-2 font-medium;
+  }
+
+  .tab.active {
+    @apply bg-ink text-white;
+  }
+
+  .row {
+    @apply grid grid-cols-[1fr_auto] items-center gap-3 border-b border-slate-200 py-4 last:border-0 last:pb-0 md:grid-cols-[2fr_1fr_1fr_1fr];
+  }
+
+  .contact-row {
+    @apply md:grid-cols-[2fr_1fr_1fr_1fr_6rem];
+  }
+
+  .modal {
+    @apply fixed inset-0 z-40 grid place-items-center overflow-auto bg-black/60 p-4;
+  }
+
+  .modal-form {
+    @apply grid w-full max-w-lg gap-4 rounded-2xl bg-card p-6;
   }
 }

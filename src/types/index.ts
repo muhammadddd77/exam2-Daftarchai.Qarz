@@ -1,52 +1,44 @@
-export type DebtDirection = "they_owe_me" | "i_owe_them"
-export type DebtStatus = "pending" | "partial" | "paid"
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+};
 
-export interface User {
-  id: string
-  name: string
-  email: string
-  created_at: string
-}
+export type Folder = {
+  id: string;
+  name: string;
+  color: string | null;
+};
 
-export interface Folder {
-  id: string
-  name: string
-  color: string | null
-  created_at: string
-}
+export type Contact = {
+  id: string;
+  name: string;
+  phone: string | null;
+  note: string | null;
+  folder_id: string | null;
+};
 
-export interface Contact {
-  id: string
-  folder_id: string | null
-  name: string
-  phone: string | null
-  email: string | null
-  note: string | null
-  created_at: string
-}
+export type Debt = {
+  id: string;
+  contact_id: string;
+  contact_name: string;
+  folder_id: string | null;
+  direction: string;
+  amount: number;
+  left: number;
+  description: string | null;
+  due_date: string | null;
+  status: string;
+  created_at: string;
+};
 
-export interface Debt {
-  id: string
-  contact_id: string
-  direction: DebtDirection
-  amount: number
-  currency: string
-  description: string | null
-  due_date: string | null
-  status: DebtStatus
-  created_at: string
-}
+export type Payment = {
+  id: string;
+  amount: number;
+  paid_at: string;
+};
 
-export interface Payment {
-  id: string
-  debt_id: string
-  amount: number
-  note: string | null
-  paid_at: string
-}
-
-export interface AuthResponse {
-  user: User
-  accessToken: string
-  refreshToken: string
-}
+export type Summary = {
+  outstanding: { they_owe_me: number; i_owe_them: number; net_balance: number };
+  upcoming_due: Debt[];
+};

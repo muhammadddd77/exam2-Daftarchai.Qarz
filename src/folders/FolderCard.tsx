@@ -1,0 +1,43 @@
+import { useState } from "react";
+import { Folder as FolderIcon, Pencil, Trash2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { deleteFolder } from "../api/folders";
+import { showMoney, sumLeft } from "../lib/format";
+import type { Debt, Folder } from "../types";
+import FolderForm from "./FolderForm";
+
+export default function FolderCard({ folder, debts }: { folder: Folder; debts: Debt[] }) {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const theyOwe = sumLeft(debts, "they_owe_me");
+  const iOwe = sumLeft(debts, "i_owe_them");
+
+  const mutation = useMutation({
+    mutationFn: deleteFolder,
+    onSuccess: () => queryClient.invalidateQueries(),
+    onError: () => alert(t("Не удалось удалить")),
+  });
+
+  function onDelete() {
+    if (confirm(t("Удалить папку? Контакты останутся"))) mutation.mutate(folder.id);
+  }
+
+  return (
+    <div className="card">
+      <div className="mb-5 flex items-center">
+        <p className="rounded-2xl bg-page p-3"><FolderIcon fill={folder.color || "gray"} strokeWidth={0} className="size-9" /></p>
+        <h2 className="subtitle mx-3 flex-1 truncate">{folder.name}</h2>
+        <button onClick={() => setOpen(true)} title={t("Изменить")} className="icon-button"><Pencil /></button>
+        <button onClick={onDelete} title={t("Удалить")} className="icon-button text-red-600"><Trash2 /></button>
+      </div>
+
+      <p className="flex justify-between">{t("Чистый итог")} <b>{showMoney(theyOwe - iOwe)}</b></p>
+      <p className="mt-2 flex justify-between">{t("Мне должны")} <b className="text-green-600">{showMoney(theyOwe)}</b></p>
+      <p className="mt-2 flex justify-between">{t("Я должен")} <b className="text-red-500">{showMoney(iOwe)}</b></p>
+
+      {open && <FolderForm folder={folder} onClose={() => setOpen(false)} />}
+    </div>
+  );
+}

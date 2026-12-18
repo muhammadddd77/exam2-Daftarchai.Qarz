@@ -1,0 +1,51 @@
+import { useState } from "react";
+import type { AxiosError } from "axios";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { Link, Navigate, useNavigate } from "react-router";
+import { login } from "../api/user";
+import { loginSchema } from "./schema";
+
+export default function Login() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(loginSchema) });
+
+  const mutation = useMutation({
+    mutationFn: login,
+    onSuccess: () => navigate("/"),
+    onError: (error: AxiosError) => setError(error.response ? "Неверный email или пароль" : "Сервер не отвечает"),
+  });
+
+  if (localStorage.getItem("access_token")) return <Navigate to="/" />;
+
+  return (
+    <div className="auth-page">
+      <form onSubmit={handleSubmit((user) => mutation.mutate(user))} noValidate className="auth-form">
+        <img src="/logo.svg" alt="Debt Tracker" className="mx-auto size-14" />
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="title">{t("Вход")}</h1>
+          <Link to="/register" className="link">{t("Создать аккаунт")}</Link>
+        </div>
+
+        <label>
+          Email
+          <input {...register("email")} type="email" />
+        </label>
+        <p className="error">{t(errors.email?.message || "")}</p>
+
+        <label>
+          {t("Пароль")}
+          <input {...register("password")} type="password" />
+        </label>
+        <p className="error">{t(errors.password?.message || "")}</p>
+
+        <p className="error">{t(error)}</p>
+        <button disabled={mutation.isPending} className="button">{t("Войти")}</button>
+      </form>
+    </div>
+  );
+}

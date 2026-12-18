@@ -1,0 +1,30 @@
+.dark {
+  color-scheme: dark;
+
+  --color-page: #0b1220;
+  --color-card: #151f33;
+  --color-main: #e8edf6;
+  --color-ink: #2b4a86;
+
+  --color-slate-200: #26334d;
+  --color-slate-300: #3a4968;
+  --color-slate-500: #9aa8c0;
+  --color-slate-100: #26334d;
+  --color-slate-600: #c3cde0;
+
+  --color-green-100: #12382a;
+  --color-green-600: #22b066;
+  --color-green-700: #5fdc9a;
+
+  --color-red-100: #45202a;
+  --color-red-500: #f2656b;
+  --color-red-600: #f2656b;
+
+  --color-amber-100: #42330f;
+  --color-amber-700: #fbc04d;
+  --color-blue-700: #8db4ff;
+}
+
+.dark .auth-page {
+  background-image: none;
+}

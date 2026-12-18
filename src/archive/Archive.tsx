@@ -1,0 +1,19 @@
+import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { getDebts } from "../api/debts";
+import DebtList from "../debts/DebtList";
+import type { Debt } from "../types";
+
+export default function Archive() {
+  const { t } = useTranslation();
+  const { data: debts } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
+
+  return (
+    <div className="grid gap-4">
+      <h1 className="title">{t("Архив")}</h1>
+      <div className="card">
+        {debts && <DebtList debts={debts.filter((debt) => debt.status === "paid")} />}
+      </div>
+    </div>
+  )
+}
