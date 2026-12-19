@@ -49,7 +49,8 @@
   }
 
   .card {
-    @apply rounded-card border border-slate-200 bg-card p-5 shadow-soft transition-colors duration-200;
+    @apply rounded-card border border-slate-200 bg-card p-5 shadow-soft transition duration-200 ease-soft hover:-translate-y-0.5 hover:shadow-lift;
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-main) 4%, transparent), transparent 60%);
   }
 
   .number {
@@ -57,7 +58,7 @@
   }
 
   .button {
-    @apply flex items-center justify-center gap-2 rounded-control bg-ink px-4 py-2.5 font-medium text-white transition duration-150 hover:opacity-90 active:scale-[0.98];
+    @apply flex items-center justify-center gap-2 rounded-control bg-ink px-4 py-2.5 font-medium text-white shadow-soft transition duration-150 hover:opacity-90 active:scale-[0.98];
   }
 
   .button svg {
@@ -103,7 +104,7 @@
   }
 
   .header {
-    @apply sticky top-0 z-20 flex h-15 items-center gap-1 border-b border-slate-200 bg-card px-4 md:px-6;
+    @apply sticky top-0 z-20 flex h-15 items-center gap-1 border-b border-slate-200 bg-card/85 px-4 backdrop-blur md:px-6;
   }
 
   .header .icon-button {
@@ -160,7 +161,7 @@
   }
 
   .menu {
-    @apply fixed inset-0 z-30 flex shrink-0 flex-col gap-1 overflow-y-auto border-r border-slate-200 bg-page p-4 md:sticky md:top-0 md:z-10 md:h-screen md:w-60;
+    @apply fixed inset-0 z-30 flex shrink-0 flex-col gap-1 overflow-y-auto border-r border-slate-200 bg-page p-4 bg-linear-to-b from-card/60 to-transparent md:sticky md:top-0 md:z-10 md:h-screen md:w-60;
   }
 
   .menu.small {
