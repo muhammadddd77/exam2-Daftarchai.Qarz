@@ -9,6 +9,7 @@ import Actions from "../layout/Actions";
 import { showMoney, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import ContactForm from "./ContactForm";
+import getAvatarColor from "./avatarColor";
 
 export default function ContactRow({ contact, debts }: { contact: Contact; debts: Debt[] }) {
   const { t } = useTranslation();
@@ -18,8 +19,18 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
   const total = sumLeft(debts, "they_owe_me") - sumLeft(debts, "i_owe_them");
 
   let color = "";
-  if (total > 0) color = "text-green-600";
-  if (total < 0) color = "text-red-500";
+  let sign = "";
+  let label = "";
+  if (total > 0) {
+    color = "text-green-600";
+    sign = "+";
+    label = t("Мне должны");
+  }
+  if (total < 0) {
+    color = "text-red-500";
+    sign = "−";
+    label = t("Я должен");
+  }
 
   const mutation = useMutation({
     mutationFn: deleteContact,
@@ -32,18 +43,21 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
   }
 
   return (
-    <div className="row contact-row">
-      <Link to={"/contacts/" + contact.id} className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
-        <p className="avatar">{contact.name[0]}</p>
+    <div className="row contact-row fade-in relative">
+      <Link to={"/contacts/" + contact.id} className="col-span-2 flex min-w-0 items-center gap-3 after:absolute after:inset-0 md:col-span-1">
+        <p className={"avatar " + getAvatarColor(contact.name)}>{contact.name[0]}</p>
         <div className="min-w-0">
           <p className="truncate font-medium">{contact.name}</p>
           <p className="truncate text-sm text-slate-500">{contact.email}</p>
         </div>
       </Link>
-      <p className="truncate">{contact.phone || "—"}</p>
-      <p className={"text-right font-semibold md:text-left " + color}>{showMoney(total)}</p>
-      <p className="truncate">{contact.note || "—"}</p>
-      <div className="ml-auto">
+      <p className={"truncate " + (contact.phone ? "" : "hidden md:block")}>{contact.phone || "—"}</p>
+      <div className="min-w-0 text-right md:text-left">
+        <p className={"truncate font-semibold " + color}>{sign}{showMoney(Math.abs(total))}</p>
+        <p className="truncate text-sm text-slate-500">{label}</p>
+      </div>
+      <p className={"truncate " + (contact.note ? "" : "hidden md:block")}>{contact.note || "—"}</p>
+      <div className="relative z-10 ml-auto">
         <Actions>
           <button onClick={() => setAddDebt(true)}><Banknote /> {t("Добавить долг")}</button>
           <button onClick={() => setEdit(true)}><SquarePen /> {t("Редактировать")}</button>

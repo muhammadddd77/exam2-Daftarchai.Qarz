@@ -345,6 +345,22 @@
     @apply md:grid-cols-[2fr_1.4fr_1.2fr_1fr_5rem];
   }
 
+  .contact-row:has(a:focus-visible) {
+    @apply bg-ink/5 outline-2 outline-accent;
+  }
+
+  .contact-row a:focus-visible {
+    outline: none;
+  }
+
+  .fade-in {
+    animation: appear 0.2s ease-out both;
+  }
+
+  .month {
+    @apply mt-4 mb-1 text-xs font-semibold tracking-wider text-slate-500 uppercase first:mt-0;
+  }
+
   .tile {
     @apply w-44 rounded-xl border border-slate-300 p-2 text-left transition-colors hover:border-slate-400;
   }

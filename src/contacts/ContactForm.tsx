@@ -13,7 +13,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   const queryClient = useQueryClient();
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
 
-  const { register, handleSubmit } = useForm({
+  const { register, handleSubmit, formState: { errors } } = useForm({
     defaultValues: {
       name: contact?.name || "",
       phone: contact?.phone || "",
@@ -36,13 +36,14 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
 
   return (
     <div className="modal">
-      <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
+      <form noValidate onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
         <ModalTitle title={contact ? t("Редактировать контакт") : t("Добавить контакт")} onClose={onClose} />
 
         <div className="card grid gap-4">
           <label>
             {t("Имя")} *
-            <input {...register("name")} required maxLength={120} />
+            <input {...register("name", { validate: (value) => value.trim() !== "" || t("Введите имя") })} aria-invalid={!!errors.name} maxLength={120} />
+            <p className="error">{errors.name?.message}</p>
           </label>
           <label>
             {t("Телефон")}
@@ -50,7 +51,8 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
           </label>
           <label>
             Email
-            <input {...register("email")} type="email" required={!!contact?.email} />
+            <input {...register("email", { required: contact?.email ? t("Введите правильный email") : false, pattern: { value: /^\S+@\S+\.\S+$/, message: t("Введите правильный email") } })} type="email" aria-invalid={!!errors.email} />
+            <p className="error">{errors.email?.message}</p>
           </label>
           {folders && (
             <label>

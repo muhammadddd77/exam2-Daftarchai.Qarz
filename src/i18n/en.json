@@ -151,5 +151,8 @@
   "Сумма должна быть больше нуля": "Amount must be greater than zero",
   "Применить": "Apply",
   "На весь экран": "Fullscreen",
-  "Выйти из полноэкранного режима": "Exit fullscreen"
+  "Выйти из полноэкранного режима": "Exit fullscreen",
+  "Закрыто": "Closed",
+  "Восстановить": "Restore",
+  "Здесь появятся закрытые долги": "Closed debts will appear here"
 }

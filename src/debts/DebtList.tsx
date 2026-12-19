@@ -1,18 +1,19 @@
-import { useState } from "react";
-import { Archive, Download, ReceiptText, Search } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Download, ReceiptText, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import ArchiveRow from "../archive/ArchiveRow";
+import EmptyState from "../contacts/EmptyState";
 import Empty from "../layout/Empty";
 import { showDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import DebtRow from "./DebtRow";
 
 export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: boolean }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [search, setSearch] = useState("");
   const [contactId, setContactId] = useState("");
   const [sort, setSort] = useState("new");
@@ -27,8 +28,15 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
     return debt.contact_name.toLowerCase().includes(search.toLowerCase());
   });
 
+  if (archive && sort === "new") list.sort((a, b) => b.created_at.localeCompare(a.created_at));
   if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
   if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+
+  function getMonth(date: string) {
+    return new Date(date).toLocaleDateString(i18n.language, { month: "long", year: "numeric" });
+  }
+
+  const showMonths = archive && sort === "new" && list.length > 5;
 
   function download() {
     let text = "\uFEFF";
@@ -72,7 +80,7 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
         <div className="row head">
           <p>{t("Имя")}</p>
           <p>{t("Сумма")}</p>
-          <p>{t("Прогресс")}</p>
+          <p>{t("Статус")}</p>
           <p>{t("Описание")}</p>
         </div>
       )}
@@ -85,9 +93,20 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
         </div>
       )}
 
-      {list.length === 0 && archive && <Empty icon={Archive} text={t("В архиве пусто")} />}
+      {debts.length === 0 && archive && <EmptyState picture="archive" text={t("Здесь появятся закрытые долги")} />}
+      {debts.length > 0 && list.length === 0 && archive && <EmptyState picture="archive" text={t("В архиве пусто")} />}
       {list.length === 0 && !archive && <Empty icon={ReceiptText} text={t("Долгов нет")} />}
-      {list.map((debt) => archive ? <ArchiveRow key={debt.id} debt={debt} /> : <DebtRow key={debt.id} debt={debt} />)}
+      {list.map((debt, index) => {
+        if (!archive) return <DebtRow key={debt.id} debt={debt} />;
+        const month = getMonth(debt.created_at);
+        const isNewMonth = showMonths && (index === 0 || month !== getMonth(list[index - 1].created_at));
+        return (
+          <Fragment key={debt.id}>
+            {isNewMonth && <h2 className="month">{month}</h2>}
+            <ArchiveRow debt={debt} />
+          </Fragment>
+        );
+      })}
     </>
   );
 }

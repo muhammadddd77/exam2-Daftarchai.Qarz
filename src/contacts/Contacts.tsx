@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Plus, Search, Users } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getContacts } from "../api/contacts";
 import { getDebts } from "../api/debts";
 import { getFolders } from "../api/folders";
-import Empty from "../layout/Empty";
 import type { Contact, Debt, Folder } from "../types";
 import ContactForm from "./ContactForm";
 import ContactRow from "./ContactRow";
+import EmptyState from "./EmptyState";
 
 export default function Contacts() {
   const { t } = useTranslation();
@@ -31,7 +31,7 @@ export default function Contacts() {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="title">{t("Контакты")}</h1>
-        <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить контакт")}</button>
+        <button onClick={() => setOpen(true)} className="button orange"><Plus /> {t("Добавить контакт")}</button>
       </div>
 
       <div className="card">
@@ -53,7 +53,8 @@ export default function Contacts() {
           <p>{t("Заметка")}</p>
           <p className="text-right">{t("Действия")}</p>
         </div>
-        {list.length === 0 && <Empty icon={Users} text={t("Контактов нет")} />}
+        {contacts.length === 0 && <EmptyState picture="people" text={t("Контактов нет")} buttonText={t("Добавить контакт")} onClick={() => setOpen(true)} />}
+        {contacts.length > 0 && list.length === 0 && <EmptyState picture="people" text={t("Контактов нет")} />}
         {list.map((contact) => <ContactRow key={contact.id} contact={contact} debts={debts.filter((debt) => debt.contact_id === contact.id)} />)}
       </div>
 
