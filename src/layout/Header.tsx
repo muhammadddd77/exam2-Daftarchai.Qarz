@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Menu, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Maximize, Menu, Minimize, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import DebtForm from "../debts/DebtForm";
@@ -23,6 +23,25 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const canFullscreen = Boolean(document.documentElement.requestFullscreen);
+
+  useEffect(() => {
+    function handleChange() {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    }
+
+    document.addEventListener("fullscreenchange", handleChange);
+    return () => document.removeEventListener("fullscreenchange", handleChange);
+  }, []);
+
+  function handleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+
+  let fullscreenLabel = t("На весь экран");
+  if (isFullscreen) fullscreenLabel = t("Выйти из полноэкранного режима");
 
   let title = titles[pathname] || "";
   if (pathname.startsWith("/debts/")) title = "Долг";
@@ -34,6 +53,11 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
         <button onClick={onMenu} title={t("Меню")} className="icon-button"><Menu /></button>
         <h1 className="mr-auto truncate text-lg font-semibold">{t(title)}</h1>
         <div className="hidden sm:block"><Language /></div>
+        {canFullscreen && (
+          <button onClick={handleFullscreen} title={fullscreenLabel} aria-label={fullscreenLabel} className="icon-button">
+            {isFullscreen ? <Minimize /> : <Maximize />}
+          </button>
+        )}
         <Notifications />
         <button onClick={() => setOpen(true)} title={t("Добавить долг")} className="button orange mx-1 size-11 p-0 sm:h-10 sm:w-auto sm:px-4">
           <Plus /> <span className="hidden sm:block">{t("Добавить долг")}</span>

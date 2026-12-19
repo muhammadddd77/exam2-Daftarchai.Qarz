@@ -149,5 +149,7 @@
   "Калькулятор": "Calculator",
   "Деление на ноль": "Division by zero",
   "Сумма должна быть больше нуля": "Amount must be greater than zero",
-  "Применить": "Apply"
+  "Применить": "Apply",
+  "На весь экран": "Fullscreen",
+  "Выйти из полноэкранного режима": "Exit fullscreen"
 }
