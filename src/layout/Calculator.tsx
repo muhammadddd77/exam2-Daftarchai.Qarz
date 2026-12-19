@@ -56,7 +56,8 @@ export default function Calculator({ onClose, onApply }: Props) {
       setIsNewNumber(false);
     } else if (key === "⌫") {
       if (isNewNumber) return;
-      setText(text.length > 1 ? text.slice(0, -1) : "0");
+      if (text.length > 1) setText(text.slice(0, -1));
+      else setText("0");
     } else if (key === "C") {
       setText("0");
       setFirst(null);

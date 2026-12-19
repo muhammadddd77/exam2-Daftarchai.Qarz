@@ -8,7 +8,8 @@ import Card from "../design/components/Card";
 export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: number }) {
   const { t } = useTranslation();
   const all = theyOwe + iOwe;
-  const percent = all > 0 ? Math.round((theyOwe / all) * 100) : 0;
+  let percent = 0;
+  if (all > 0) percent = Math.round((theyOwe / all) * 100);
 
   return (
     <Card className="flex flex-col gap-1 lg:self-start">

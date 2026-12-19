@@ -16,7 +16,9 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   const { t, i18n } = useTranslation();
   const [search, setSearch] = useState("");
   const [contactId, setContactId] = useState("");
-  const [sort, setSort] = useState(archive ? "new" : "date");
+  let defaultSort = "date";
+  if (archive) defaultSort = "new";
+  const [sort, setSort] = useState(defaultSort);
   const [params, setParams] = useSearchParams();
   const folderId = params.get("folder") || "";
   const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
@@ -32,7 +34,6 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
   if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
 
-  const defaultSort = archive ? "new" : "date";
   const hasFilters = search || contactId || folderId || sort !== defaultSort;
 
   function reset() {
@@ -51,7 +52,8 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   function download() {
     let text = "\uFEFF";
     for (const debt of list) {
-      const amount = debt.direction === "i_owe_them" ? -debt.amount : debt.amount;
+      let amount = debt.amount;
+      if (debt.direction === "i_owe_them") amount = -debt.amount;
       text += debt.contact_name + ";" + amount + ";" + showDate(debt.due_date) + "\n";
     }
 

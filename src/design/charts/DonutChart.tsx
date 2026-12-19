@@ -33,7 +33,8 @@ export default function DonutChart({ debts, title, empty, icon, color }: Props) 
   for (const person of people.slice(4)) others = others + person.sum;
   if (others > 0) list.push({ id: "others", name: t("Остальные"), sum: others });
 
-  const gap = list.length > 1 ? 0.7 : 0;
+  let gap = 0;
+  if (list.length > 1) gap = 0.7;
   let start = 0;
   const slices = [];
   for (const person of list) {

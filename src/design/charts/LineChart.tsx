@@ -1,7 +1,17 @@
 export default function LineChart({ sums, height }: { sums: number[]; height: string }) {
-  const max = Math.max(...sums, 1);
-  const min = Math.min(...sums, 0);
-  const points = sums.map((sum, i) => i * 20 + "," + (95 - ((sum - min) / (max - min)) * 90)).join(" ");
+  let max = 1;
+  let min = 0;
+  for (const sum of sums) {
+    if (sum > max) max = sum;
+    if (sum < min) min = sum;
+  }
+
+  let points = "";
+  for (let i = 0; i < sums.length; i++) {
+    const y = 95 - ((sums[i] - min) / (max - min)) * 90;
+    points = points + i * 20 + "," + y + " ";
+  }
+  points = points.trim();
 
   return (
     <svg viewBox="0 0 220 100" preserveAspectRatio="none" className={"line-chart w-full " + height}>

@@ -5,7 +5,9 @@ import Card from "./Card";
 type Props = { label: string; value: ReactNode; icon?: LucideIcon; tone?: "green" | "red" };
 
 export default function StatCard({ label, value, icon: Icon, tone }: Props) {
-  const toneClass = tone === "green" ? "text-green-600" : tone === "red" ? "text-red-500" : "";
+  let toneClass = "";
+  if (tone === "green") toneClass = "text-green-600";
+  if (tone === "red") toneClass = "text-red-500";
   return (
     <Card className="stat-card">
       {Icon && <span className="stat-card__icon"><Icon className="size-5" /></span>}

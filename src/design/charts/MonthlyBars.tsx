@@ -35,7 +35,8 @@ export default function MonthlyBars({ debts }: { debts: Debt[] }) {
   if (year === thisYear) current = now.getMonth();
 
   let shownIndex = picked;
-  if (shownIndex < 0) shownIndex = current >= 0 ? current : 11;
+  if (shownIndex < 0 && current >= 0) shownIndex = current;
+  if (shownIndex < 0) shownIndex = 11;
   const shown = months[shownIndex];
 
   function getClass(index: number) {

@@ -53,7 +53,10 @@ export default function Dashboard() {
   future.sort((a, b) => (a.due_date || "").localeCompare(b.due_date || ""));
   const next = future[0];
 
-  const attention = [...late, ...future].slice(0, 5);
+  const attention: Debt[] = [];
+  for (const debt of late) attention.push(debt);
+  for (const debt of future) attention.push(debt);
+  attention.splice(5);
 
   let nextValue = "—";
   let nextNote = t("Долгов нет");

@@ -26,7 +26,8 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
   const { data: contacts = [] } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
 
-  const paid = debt ? Number((debt.amount - debt.left).toFixed(2)) : 0;
+  let paid = 0;
+  if (debt) paid = Number((debt.amount - debt.left).toFixed(2));
 
   const { register, handleSubmit, setValue, formState: { errors } } = useForm({
     resolver: zodResolver(debtSchema),

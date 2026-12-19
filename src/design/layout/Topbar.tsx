@@ -40,7 +40,8 @@ export default function Topbar({ onMenu }: { onMenu: () => void }) {
     else document.documentElement.requestFullscreen();
   }
 
-  const fullscreenLabel = isFullscreen ? t("Выйти из полноэкранного режима") : t("На весь экран");
+  let fullscreenLabel = t("На весь экран");
+  if (isFullscreen) fullscreenLabel = t("Выйти из полноэкранного режима");
 
   let title = titles["/" + pathname.split("/")[1]] || "";
   if (pathname.startsWith("/debts/")) title = "Долг";

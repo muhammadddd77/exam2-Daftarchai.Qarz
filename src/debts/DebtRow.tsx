@@ -20,6 +20,7 @@ export default function DebtRow({ debt }: { debt: Debt }) {
 
   let statusColor = color;
   let dateClass = "debt-date";
+  let rowClass = "row";
   if (debt.status === "paid") {
     status = "Оплачен";
     statusColor = "paid";
@@ -27,10 +28,11 @@ export default function DebtRow({ debt }: { debt: Debt }) {
     status = "Просрочен";
     statusColor = "late";
     dateClass = "debt-date debt-date--late";
+    rowClass = "row row--late";
   }
 
   return (
-    <div className={dateClass.includes("late") ? "row row--late" : "row"}>
+    <div className={rowClass}>
       <Link to={"/debts/" + debt.id} className="row-with-icon">
         <div style={{ "--percent": percent + "%" } as CSSProperties} title={t("Осталось") + " " + showMoney(debt.left)} className={"debt-circle debt-circle--" + color}>
           <p className="debt-percent">{percent}%</p>

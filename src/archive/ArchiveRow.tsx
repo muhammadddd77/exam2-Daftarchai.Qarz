@@ -18,7 +18,8 @@ export default function ArchiveRow({ debt }: { debt: Debt }) {
   const [edit, setEdit] = useState(false);
 
   const isOwedToMe = debt.direction === "they_owe_me";
-  const sign = isOwedToMe ? "+" : "−";
+  let sign = "−";
+  if (isOwedToMe) sign = "+";
 
   const restore = useMutation({
     mutationFn: async () => {
