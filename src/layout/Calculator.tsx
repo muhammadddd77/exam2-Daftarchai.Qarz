@@ -43,47 +43,67 @@ export default function Calculator({ onClose, onApply }: Props) {
     return first / second;
   }
 
-  function handleKey(key: string) {
-    setError("");
-    const hasOperation = first !== null && operator !== "";
+  function resetOperation() {
+    setFirst(null);
+    setOperator("");
+  }
 
-    if ("0123456789".includes(key)) {
-      if (isNewNumber || text === "0") setText(key);
-      else if (text.length < 15) setText(text + key);
-      setIsNewNumber(false);
-    } else if (key === ",") {
-      if (isNewNumber) setText("0,");
-      else if (!text.includes(",")) setText(text + ",");
-      setIsNewNumber(false);
-    } else if (key === "⌫") {
-      if (isNewNumber) return;
-      if (text.length > 1) setText(text.slice(0, -1));
-      else setText("0");
-    } else if (key === "C") {
-      setText("0");
-      setFirst(null);
-      setOperator("");
-      setIsNewNumber(false);
-    } else if (key === "=") {
-      if (!hasOperation) return;
+  function pressDigit(key: string) {
+    if (isNewNumber || text === "0") setText(key);
+    else if (text.length < 15) setText(text + key);
+    setIsNewNumber(false);
+  }
+
+  function pressComma() {
+    if (isNewNumber) setText("0,");
+    else if (!text.includes(",")) setText(text + ",");
+    setIsNewNumber(false);
+  }
+
+  function pressBackspace() {
+    if (isNewNumber) return;
+    if (text.length > 1) setText(text.slice(0, -1));
+    else setText("0");
+  }
+
+  function pressClear() {
+    setText("0");
+    resetOperation();
+    setIsNewNumber(false);
+  }
+
+  function pressEquals() {
+    const hasOperation = first !== null && operator !== "";
+    if (!hasOperation) return;
+    const result = getResult();
+    if (result === null) return showError(t("Деление на ноль"));
+    setText(numberToText(result));
+    resetOperation();
+    setIsNewNumber(true);
+  }
+
+  function pressOperator(key: string) {
+    const hasOperation = first !== null && operator !== "";
+    let number = textToNumber(text);
+    if (hasOperation && !isNewNumber) {
       const result = getResult();
       if (result === null) return showError(t("Деление на ноль"));
       setText(numberToText(result));
-      setFirst(null);
-      setOperator("");
-      setIsNewNumber(true);
-    } else {
-      let number = textToNumber(text);
-      if (hasOperation && !isNewNumber) {
-        const result = getResult();
-        if (result === null) return showError(t("Деление на ноль"));
-        setText(numberToText(result));
-        number = result;
-      }
-      setFirst(number);
-      setOperator(key);
-      setIsNewNumber(true);
+      number = result;
     }
+    setFirst(number);
+    setOperator(key);
+    setIsNewNumber(true);
+  }
+
+  function handleKey(key: string) {
+    setError("");
+    if ("0123456789".includes(key)) pressDigit(key);
+    else if (key === ",") pressComma();
+    else if (key === "⌫") pressBackspace();
+    else if (key === "C") pressClear();
+    else if (key === "=") pressEquals();
+    else pressOperator(key);
   }
 
   function handleApply() {

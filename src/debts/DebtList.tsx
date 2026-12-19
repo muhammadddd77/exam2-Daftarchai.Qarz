@@ -12,6 +12,34 @@ import DebtRow from "./DebtRow";
 import EmptyState from "../design/components/EmptyState";
 import Button from "../design/components/Button";
 
+function filterDebts(debts: Debt[], search: string, contactId: string, folderId: string) {
+  return debts.filter((debt) => {
+    if (contactId && debt.contact_id !== contactId) return false;
+    if (folderId && debt.folder_id !== folderId) return false;
+    return debt.contact_name.toLowerCase().includes(search.toLowerCase());
+  });
+}
+
+function sortDebts(list: Debt[], sort: string, archive?: boolean) {
+  if (archive && sort === "new") list.sort((a, b) => b.created_at.localeCompare(a.created_at));
+  if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
+  if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+}
+
+function downloadCsv(list: Debt[]) {
+  let text = "\uFEFF";
+  for (const debt of list) {
+    let amount = debt.amount;
+    if (debt.direction === "i_owe_them") amount = -debt.amount;
+    text += debt.contact_name + ";" + amount + ";" + showDate(debt.due_date) + "\n";
+  }
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text]));
+  link.download = "debts.csv";
+  link.click();
+}
+
 export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: boolean }) {
   const { t, i18n } = useTranslation();
   const [search, setSearch] = useState("");
@@ -24,15 +52,8 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
 
-  const list = debts.filter((debt) => {
-    if (contactId && debt.contact_id !== contactId) return false;
-    if (folderId && debt.folder_id !== folderId) return false;
-    return debt.contact_name.toLowerCase().includes(search.toLowerCase());
-  });
-
-  if (archive && sort === "new") list.sort((a, b) => b.created_at.localeCompare(a.created_at));
-  if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
-  if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+  const list = filterDebts(debts, search, contactId, folderId);
+  sortDebts(list, sort, archive);
 
   const hasFilters = search || contactId || folderId || sort !== defaultSort;
 
@@ -49,20 +70,6 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
 
   const showMonths = archive && sort === "new" && list.length > 5;
 
-  function download() {
-    let text = "\uFEFF";
-    for (const debt of list) {
-      let amount = debt.amount;
-      if (debt.direction === "i_owe_them") amount = -debt.amount;
-      text += debt.contact_name + ";" + amount + ";" + showDate(debt.due_date) + "\n";
-    }
-
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([text]));
-    link.download = "debts.csv";
-    link.click();
-  }
-
   return (
     <>
       <div className="filters">
@@ -74,7 +81,7 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
           {hasFilters && (
             <Button onClick={reset} title={t("Сбросить фильтры")} aria-label={t("Сбросить фильтры")} color="white" className="px-3"><RotateCcw /> <span className="hidden sm:block">{t("Сбросить фильтры")}</span></Button>
           )}
-          <Button onClick={download} title={t("Скачать")} aria-label={t("Скачать")} color="white" className="px-3"><Download /></Button>
+          <Button onClick={() => downloadCsv(list)} title={t("Скачать")} aria-label={t("Скачать")} color="white" className="px-3"><Download /></Button>
         </div>
         <select value={contactId} onChange={(e) => setContactId(e.target.value)} title={t("Контакт")}>
           <option value="">{t("Все контакты")}</option>

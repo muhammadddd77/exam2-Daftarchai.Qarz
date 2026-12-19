@@ -7,6 +7,19 @@ import Card from "../components/Card";
 
 type Month = { short: string; full: string; theyOwe: number; iOwe: number };
 
+function makeMonths(debts: Debt[], year: number, language: string) {
+  const months: Month[] = [];
+  for (let i = 0; i < 12; i++) {
+    const date = new Date(year, i);
+    const short = date.toLocaleDateString(language, { month: "short" }).replace(".", "").slice(0, 3);
+    const full = date.toLocaleDateString(language, { month: "long", year: "numeric" });
+    const theyOwe = sumMonth(debts, date, "they_owe_me");
+    const iOwe = sumMonth(debts, date, "i_owe_them");
+    months.push({ short, full, theyOwe, iOwe });
+  }
+  return months;
+}
+
 export default function MonthlyBars({ debts }: { debts: Debt[] }) {
   const { t, i18n } = useTranslation();
   const now = new Date();
@@ -14,21 +27,15 @@ export default function MonthlyBars({ debts }: { debts: Debt[] }) {
   const [year, setYear] = useState(thisYear);
   const [picked, setPicked] = useState(-1);
 
-  const months: Month[] = [];
+  const months = makeMonths(debts, year, i18n.language);
   let max = 1;
   let yearTheyOwe = 0;
   let yearIOwe = 0;
-  for (let i = 0; i < 12; i++) {
-    const date = new Date(year, i);
-    const short = date.toLocaleDateString(i18n.language, { month: "short" }).replace(".", "").slice(0, 3);
-    const full = date.toLocaleDateString(i18n.language, { month: "long", year: "numeric" });
-    const theyOwe = sumMonth(debts, date, "they_owe_me");
-    const iOwe = sumMonth(debts, date, "i_owe_them");
-    if (theyOwe > max) max = theyOwe;
-    if (iOwe > max) max = iOwe;
-    yearTheyOwe = yearTheyOwe + theyOwe;
-    yearIOwe = yearIOwe + iOwe;
-    months.push({ short, full, theyOwe, iOwe });
+  for (const month of months) {
+    if (month.theyOwe > max) max = month.theyOwe;
+    if (month.iOwe > max) max = month.iOwe;
+    yearTheyOwe = yearTheyOwe + month.theyOwe;
+    yearIOwe = yearIOwe + month.iOwe;
   }
 
   let current = -1;

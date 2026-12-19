@@ -10,15 +10,9 @@ type Props = { debts: Debt[]; title: string; empty: string; icon: ReactNode; col
 
 const shades = [1, 0.75, 0.55, 0.38, 0.22];
 
-export default function DonutChart({ debts, title, empty, icon, color }: Props) {
-  const { t } = useTranslation();
-  const [active, setActive] = useState("");
-
+function sumByPerson(debts: Debt[]) {
   const people: Person[] = [];
-  let total = 0;
-
   for (const debt of debts) {
-    total = total + debt.left;
     const person = people.find((item) => item.id === debt.contact_id);
     if (person) {
       person.sum = person.sum + debt.left;
@@ -27,14 +21,18 @@ export default function DonutChart({ debts, title, empty, icon, color }: Props) 
     }
   }
   people.sort((a, b) => b.sum - a.sum);
+  return people;
+}
 
+function getTopPeople(people: Person[], othersName: string) {
   const list = people.slice(0, 4);
   let others = 0;
   for (const person of people.slice(4)) others = others + person.sum;
-  if (others > 0) list.push({ id: "others", name: t("Остальные"), sum: others });
+  if (others > 0) list.push({ id: "others", name: othersName, sum: others });
+  return list;
+}
 
-  let gap = 0;
-  if (list.length > 1) gap = 0.7;
+function makeSlices(list: Person[], total: number) {
   let start = 0;
   const slices = [];
   for (const person of list) {
@@ -42,6 +40,21 @@ export default function DonutChart({ debts, title, empty, icon, color }: Props) 
     slices.push({ id: person.id, name: person.name, sum: person.sum, percent: percent, start: start });
     start = start + percent;
   }
+  return slices;
+}
+
+export default function DonutChart({ debts, title, empty, icon, color }: Props) {
+  const { t } = useTranslation();
+  const [active, setActive] = useState("");
+
+  let total = 0;
+  for (const debt of debts) total = total + debt.left;
+
+  const list = getTopPeople(sumByPerson(debts), t("Остальные"));
+  const slices = makeSlices(list, total);
+
+  let gap = 0;
+  if (list.length > 1) gap = 0.7;
 
   return (
     <div className="card">
