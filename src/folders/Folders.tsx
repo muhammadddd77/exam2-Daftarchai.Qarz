@@ -10,6 +10,7 @@ import FolderForm from "./FolderForm";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
 import Button from "../design/components/Button";
+import Skeleton from "../design/components/Skeleton";
 
 export default function Folders() {
   const { t } = useTranslation();
@@ -18,7 +19,7 @@ export default function Folders() {
   const { data: debts = [] } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!folders) return <p>{t("Загрузка")}</p>;
+  if (!folders) return <Skeleton className="h-64" />;
 
   return (
     <div className="grid gap-4">

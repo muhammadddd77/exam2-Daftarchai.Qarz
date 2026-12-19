@@ -7,6 +7,7 @@ import { showNumber, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
+import Avatar from "../design/components/Avatar";
 
 export default function TopContacts({ debts }: { debts: Debt[] }) {
   const { t } = useTranslation();
@@ -28,7 +29,7 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
       {top.length === 0 && <EmptyState icon={Users} text={t("Данные не найдены")} />}
       {top.slice(0, 5).map((contact) => (
         <Link key={contact.id} to={"/contacts/" + contact.id} className="mt-4 flex items-center gap-3">
-          <p className="avatar light">{contact.name[0]}</p>
+          <Avatar name={contact.name} light />
           <p className="flex-1 truncate">{contact.name}</p>
           <b className={contact.total > 0 ? "whitespace-nowrap text-green-600" : "whitespace-nowrap text-red-500"}>{showNumber(contact.total)}</b>
         </Link>

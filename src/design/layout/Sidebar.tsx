@@ -2,6 +2,7 @@ import { Archive, Banknote, ChevronRight, Folder, LayoutDashboard, UserRound, Us
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
+import Avatar from "../components/Avatar";
 import { getUser } from "../../api/user";
 import type { User } from "../../types";
 
@@ -24,7 +25,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
       <NavLink to="/users" title={t("Пользователи")} className="menu-link"><UserRound /> <span>{t("Пользователи")}</span></NavLink>
 
       <NavLink to="/profile" title={t("Профиль")} className="mt-auto flex items-center gap-3 rounded-none border-t border-slate-200 pt-3">
-        <p className="avatar">{user?.name[0]}</p>
+        <Avatar name={user?.name} />
         <span className="min-w-0 flex-1">
           <p className="truncate font-medium">{user?.name}</p>
           <p className="text-sm text-slate-500">{t("Владелец")}</p>

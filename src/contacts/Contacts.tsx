@@ -11,6 +11,7 @@ import ContactRow from "./ContactRow";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
 import Button from "../design/components/Button";
+import Skeleton from "../design/components/Skeleton";
 
 export default function Contacts() {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ export default function Contacts() {
   const { data: debts = [] } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!contacts) return <p>{t("Загрузка")}</p>;
+  if (!contacts) return <Skeleton className="h-64" />;
 
   const list = contacts.filter((contact) => {
     if (folderId && contact.folder_id !== folderId) return false;

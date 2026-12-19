@@ -3,29 +3,31 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { showDate } from "../lib/format";
 import type { User } from "../types";
+import Avatar from "../design/components/Avatar";
+import Badge from "../design/components/Badge";
 
 export default function UserRow({ user, isMe }: { user: User; isMe: boolean }) {
   const { t } = useTranslation();
 
   let roleText = t("Пользователь");
-  let roleClass = "pill pill--user";
+  let roleTone: "gray" | "amber" = "gray";
   if (isMe) {
     roleText = t("Владелец");
-    roleClass = "pill pill--owner";
+    roleTone = "amber";
   }
 
   return (
     <div className="row contact-row">
       <div className="row-with-icon row-with-icon--wide">
-        <p className="avatar">{user.name[0]}</p>
+        <Avatar name={user.name} />
         <div className="min-w-0">
           <p className="truncate font-medium">{user.name}</p>
           <p className="truncate text-sm text-slate-500">{user.email}</p>
         </div>
       </div>
-      <p><span className={roleClass}>{roleText}</span></p>
+      <p><Badge tone={roleTone}>{roleText}</Badge></p>
       <p className="text-right md:text-left">{showDate(user.created_at)}</p>
-      <p><span className="pill bg-green-100 text-green-700"><span className="size-1.5 rounded-full bg-green-600"></span>{t("Активный")}</span></p>
+      <p><Badge tone="green"><span className="size-1.5 rounded-full bg-green-600"></span>{t("Активный")}</Badge></p>
       {isMe && <Link to="/profile" title={t("Изменить")} className="icon-button ml-auto"><Pencil /></Link>}
     </div>
   );

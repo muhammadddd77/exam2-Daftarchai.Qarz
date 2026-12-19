@@ -7,6 +7,7 @@ import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import type { Contact, Folder } from "../types";
 import Card from "../design/components/Card";
+import Avatar from "../design/components/Avatar";
 
 export default function SidePanel() {
   const { t } = useTranslation();
@@ -45,7 +46,7 @@ export default function SidePanel() {
         {list.length === 0 && <p className="mt-3">{t("Контактов нет")}</p>}
         {list.map((contact) => (
           <Link key={contact.id} to={"/contacts/" + contact.id} className="mt-3 flex items-center gap-3">
-            <p className="avatar light">{contact.name[0]}</p>
+            <Avatar name={contact.name} light />
             <p className="truncate">{contact.name}</p>
           </Link>
         ))}

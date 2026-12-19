@@ -12,6 +12,8 @@ import type { User } from "../types";
 import ProfileForm from "./ProfileForm";
 import Card from "../design/components/Card";
 import Button from "../design/components/Button";
+import Skeleton from "../design/components/Skeleton";
+import Avatar from "../design/components/Avatar";
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -19,7 +21,7 @@ export default function Profile() {
   const { data: user, isError } = useQuery<User>({ queryKey: ["user"], queryFn: getUser });
 
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!user) return <p>{t("Загрузка")}</p>;
+  if (!user) return <Skeleton className="h-64" />;
 
   return (
     <div className="grid items-start gap-4 xl:grid-cols-3">
@@ -27,7 +29,7 @@ export default function Profile() {
         <Card>
           <h1 className="subtitle">{t("Мои данные")}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-6">
-            <p className="avatar size-24 text-4xl">{user.name[0]}</p>
+            <Avatar name={user.name} className="size-24 text-4xl" />
             <div className="min-w-0">
               <p className="title truncate">{user.name}</p>
               <p className="mt-2 w-fit rounded-full bg-accent/15 px-3 py-1 text-sm font-semibold text-amber-700">{t("Владелец")}</p>

@@ -7,6 +7,7 @@ import DebtRow from "./DebtRow";
 import Payments from "./Payments";
 import { showToast } from "../design/components/toast";
 import Card from "../design/components/Card";
+import Skeleton from "../design/components/Skeleton";
 
 export default function DebtPage() {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ export default function DebtPage() {
 
   const debt = debts?.find((item) => item.id === id);
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!debts) return <p>{t("Загрузка")}</p>;
+  if (!debts) return <Skeleton className="h-64" />;
   if (!debt) return <p>{t("Долг не найден")}</p>;
 
   function onDelete() {

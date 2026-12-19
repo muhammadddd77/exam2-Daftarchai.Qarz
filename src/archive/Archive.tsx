@@ -4,13 +4,14 @@ import { getDebts } from "../api/debts";
 import DebtList from "../debts/DebtList";
 import type { Debt } from "../types";
 import Card from "../design/components/Card";
+import Skeleton from "../design/components/Skeleton";
 
 export default function Archive() {
   const { t } = useTranslation();
   const { data: debts, isError } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!debts) return <p>{t("Загрузка")}</p>;
+  if (!debts) return <Skeleton className="h-64" />;
 
   return (
     <div className="grid gap-4">

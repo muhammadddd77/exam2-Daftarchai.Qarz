@@ -11,6 +11,7 @@ import type { Contact, Debt } from "../types";
 import ContactForm from "./ContactForm";
 import getAvatarColor from "./avatarColor";
 import { showToast } from "../design/components/toast";
+import Avatar from "../design/components/Avatar";
 
 export default function ContactRow({ contact, debts }: { contact: Contact; debts: Debt[] }) {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
   return (
     <div className="row contact-row fade-in relative">
       <Link to={"/contacts/" + contact.id} className="row-with-icon row-with-icon--wide row-stretch">
-        <p className={"avatar " + getAvatarColor(contact.name)}>{contact.name[0]}</p>
+        <Avatar name={contact.name} className={getAvatarColor(contact.name)} />
         <div className="min-w-0">
           <p className="truncate font-medium">{contact.name}</p>
           <p className="truncate text-sm text-slate-500">{contact.email}</p>

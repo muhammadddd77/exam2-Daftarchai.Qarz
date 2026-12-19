@@ -7,6 +7,7 @@ import { showDate, showMoney } from "../lib/format";
 import type { LastPayment } from "../types";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
+import Avatar from "../design/components/Avatar";
 
 export default function LastPayments() {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ export default function LastPayments() {
       {payments?.length === 0 && <EmptyState icon={ReceiptText} text={t("Нет последних платежей")} />}
       {payments?.map((payment) => (
         <Link key={payment.id} to={"/debts/" + payment.debt.id} className="mt-4 flex items-center gap-3">
-          <p className="avatar light">{payment.debt.contact_name[0]}</p>
+          <Avatar name={payment.debt.contact_name} light />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{payment.debt.contact_name}</p>
             <p className="truncate text-sm text-slate-500">{showDate(payment.paid_at)} {payment.note}</p>

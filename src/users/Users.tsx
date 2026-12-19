@@ -7,6 +7,7 @@ import type { User } from "../types";
 import UserRow from "./UserRow";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
+import Skeleton from "../design/components/Skeleton";
 
 export default function Users() {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ export default function Users() {
   const { data: users, isError } = useQuery<User[]>({ queryKey: ["users"], queryFn: getUsers });
 
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!users) return <p>{t("Загрузка")}</p>;
+  if (!users) return <Skeleton className="h-64" />;
 
   const list = users.filter((user) => user.name.toLowerCase().includes(search.toLowerCase()));
 

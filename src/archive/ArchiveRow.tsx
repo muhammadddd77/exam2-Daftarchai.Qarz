@@ -9,6 +9,8 @@ import Actions from "../layout/Actions";
 import { showDate, showMoney } from "../lib/format";
 import type { Debt } from "../types";
 import { showToast } from "../design/components/toast";
+import Avatar from "../design/components/Avatar";
+import Badge from "../design/components/Badge";
 
 export default function ArchiveRow({ debt }: { debt: Debt }) {
   const { t } = useTranslation();
@@ -48,14 +50,14 @@ export default function ArchiveRow({ debt }: { debt: Debt }) {
   return (
     <div className="row fade-in relative">
       <Link to={"/debts/" + debt.id} className="row-with-icon row-stretch">
-        <p className="avatar light">{debt.contact_name[0]}</p>
+        <Avatar name={debt.contact_name} light />
         <div className="min-w-0">
           <p className="truncate font-medium">{debt.contact_name}</p>
           <p className="text-sm text-slate-500">{showDate(debt.created_at)}</p>
         </div>
       </Link>
       <p className={isOwedToMe ? "archive-amount archive-amount--plus" : "archive-amount archive-amount--minus"}>{sign}{showMoney(debt.amount)}</p>
-      <p className="pill pill--closed"><CircleCheck className="size-4" /> {t("Закрыто")}</p>
+      <p><Badge tone="green"><CircleCheck className="size-4" /> {t("Закрыто")}</Badge></p>
       <div className="archive-actions">
         <p className="truncate text-slate-500">{debt.description || "—"}</p>
         <Actions>

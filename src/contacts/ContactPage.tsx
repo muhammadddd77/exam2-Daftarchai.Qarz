@@ -12,6 +12,8 @@ import type { Contact, Debt } from "../types";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
 import Button from "../design/components/Button";
+import Skeleton from "../design/components/Skeleton";
+import StatCard from "../design/components/StatCard";
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -21,7 +23,7 @@ export default function ContactPage() {
   const { data: debts = [] } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   if (isError) return <p className="error">{t("Контакт не найден")}</p>;
-  if (!contact) return <p>{t("Загрузка")}</p>;
+  if (!contact) return <Skeleton className="h-64" />;
 
   const list = debts.filter((debt) => debt.contact_id === id);
   const theyOwe = sumLeft(list, "they_owe_me");
@@ -34,18 +36,16 @@ export default function ContactPage() {
         <Button onClick={() => setOpen(true)}><Plus /> {t("Добавить долг")}</Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="grid gap-3">
-          <p className="flex justify-between gap-3">{t("Телефон")} <b>{contact.phone || "—"}</b></p>
-          <p className="flex justify-between gap-3">Email <b className="truncate">{contact.email || "—"}</b></p>
-          <p className="flex justify-between gap-3">{t("Заметка")} <b className="truncate">{contact.note || "—"}</b></p>
-        </Card>
+      <Card className="grid gap-3">
+        <p className="flex justify-between gap-3">{t("Телефон")} <b>{contact.phone || "—"}</b></p>
+        <p className="flex justify-between gap-3">Email <b className="truncate">{contact.email || "—"}</b></p>
+        <p className="flex justify-between gap-3">{t("Заметка")} <b className="truncate">{contact.note || "—"}</b></p>
+      </Card>
 
-        <Card className="grid gap-3">
-          <p className="flex justify-between">{t("Чистый итог")} <b>{showMoney(theyOwe - iOwe)}</b></p>
-          <p className="flex justify-between">{t("Мне должны")} <b className="text-green-600">{showMoney(theyOwe)}</b></p>
-          <p className="flex justify-between">{t("Я должен")} <b className="text-red-500">{showMoney(iOwe)}</b></p>
-        </Card>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard label={t("Чистый итог")} value={showMoney(theyOwe - iOwe)} />
+        <StatCard label={t("Мне должны")} value={showMoney(theyOwe)} tone="green" />
+        <StatCard label={t("Я должен")} value={showMoney(iOwe)} tone="red" />
       </div>
 
       <Card>
