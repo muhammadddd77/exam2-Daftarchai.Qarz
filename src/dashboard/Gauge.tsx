@@ -6,11 +6,17 @@ export default function Gauge({ percent, text, color, background }: Props) {
   const lines = [];
   for (let i = 0; i <= 40; i++) lines.push(i);
 
+  function getLineColor(i: number) {
+    const isFilled = i * 2.5 <= percent && percent > 0;
+    if (isFilled) return color;
+    return background;
+  }
+
   return (
     <div className="relative mx-auto my-5 w-full max-w-60">
       <svg viewBox="0 0 200 104" strokeLinecap="round" style={{ strokeWidth: 2.5 }}>
         {lines.map((i) => (
-          <line key={i} x1="4" y1="100" x2="22" y2="100" transform={"rotate(" + i * 4.5 + " 100 100)"} className={i * 2.5 <= percent && percent > 0 ? color : background} />
+          <line key={i} x1="4" y1="100" x2="22" y2="100" transform={"rotate(" + i * 4.5 + " 100 100)"} className={getLineColor(i)} />
         ))}
       </svg>
       <div className="absolute inset-x-0 bottom-0 text-center">
