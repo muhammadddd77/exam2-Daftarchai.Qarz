@@ -1,8 +1,8 @@
 import { ArrowDownLeft, ArrowUpRight, ChartPie } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import Empty from "../layout/Empty";
 import { showNumber } from "../lib/format";
 import Gauge from "./Gauge";
+import EmptyState from "../design/components/EmptyState";
 
 export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: number }) {
   const { t } = useTranslation();
@@ -11,7 +11,7 @@ export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: nu
   return (
     <div className="card flex flex-col">
       <h2 className="subtitle">{t("Соотношение долгов")}</h2>
-      {all <= 0 && <Empty icon={ChartPie} text={t("Данные не найдены")} />}
+      {all <= 0 && <EmptyState icon={ChartPie} text={t("Данные не найдены")} />}
       {all > 0 && (
         <>
           <div className="my-auto">

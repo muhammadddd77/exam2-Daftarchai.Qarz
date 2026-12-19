@@ -1,0 +1,79 @@
+.skeleton {
+  border-radius: var(--radius-control);
+  background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 50%, var(--color-slate-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.progress {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-slate-200);
+}
+
+.progress-fill {
+  width: var(--percent);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fill) 70%, transparent), var(--fill));
+  transition: width 0.5s var(--ease-soft);
+}
+
+.progress-fill--green {
+  --fill: var(--color-green-600);
+}
+
+.progress-fill--red {
+  --fill: var(--color-red-500);
+}
+
+.progress-fill--orange {
+  --fill: var(--color-accent);
+}
+
+.stat-card {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stat-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+}
+
+.badge--green {
+  background: var(--color-green-100);
+  color: var(--color-green-700);
+}
+
+.badge--red {
+  background: var(--color-red-100);
+  color: var(--color-red-600);
+}
+
+.badge--amber {
+  background: var(--color-amber-100);
+  color: var(--color-amber-700);
+}
+
+.badge--gray {
+  background: var(--color-slate-200);
+  color: var(--color-slate-500);
+}

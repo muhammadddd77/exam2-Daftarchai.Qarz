@@ -1,10 +1,10 @@
 import { Folder as FolderIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import Empty from "../layout/Empty";
 import { getFolders } from "../api/folders";
 import { showNumber, sumLeft } from "../lib/format";
 import type { Debt, Folder } from "../types";
+import EmptyState from "../design/components/EmptyState";
 
 export default function FolderTotals({ debts }: { debts: Debt[] }) {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ export default function FolderTotals({ debts }: { debts: Debt[] }) {
   return (
     <div className="card">
       <h2 className="subtitle">{t("Папки")}</h2>
-      {folders.length === 0 && <Empty icon={FolderIcon} text={t("Данные не найдены")} />}
+      {folders.length === 0 && <EmptyState icon={FolderIcon} text={t("Данные не найдены")} />}
       {folders.slice(0, 5).map((folder) => (
         <div key={folder.id} className="mt-4 flex items-center gap-3">
           <FolderIcon fill={folder.color || "gray"} stroke="none" className="size-9 shrink-0" />

@@ -3,9 +3,9 @@ import { Search, Users as UsersIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getUser, getUsers } from "../api/user";
-import Empty from "../layout/Empty";
 import type { User } from "../types";
 import UserRow from "./UserRow";
+import EmptyState from "../design/components/EmptyState";
 
 export default function Users() {
   const { t } = useTranslation();
@@ -35,7 +35,7 @@ export default function Users() {
           <p>{t("Статус")}</p>
           <p className="text-right">{t("Действия")}</p>
         </div>
-        {list.length === 0 && <Empty icon={UsersIcon} text={t("Данные не найдены")} />}
+        {list.length === 0 && <EmptyState icon={UsersIcon} text={t("Данные не найдены")} />}
         {list.map((user) => <UserRow key={user.id} user={user} isMe={user.id === me?.id} />)}
       </div>
     </div>

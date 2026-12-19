@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import ModalTitle from "../layout/ModalTitle";
+import Modal from "../design/components/Modal";
 import { showMoney } from "../lib/format";
 import type { Debt } from "../types";
 import IncreaseForm from "./IncreaseForm";
@@ -13,9 +13,7 @@ export default function QuickPayment({ debts, onClose }: { debts: Debt[]; onClos
   const debt = debts.find((item) => item.id === id);
 
   return (
-    <div className="modal">
-      <div className="modal-form">
-        <ModalTitle title={t("Быстрый платёж")} onClose={onClose} />
+    <Modal title={t("Быстрый платёж")} onClose={onClose}>
 
         <div className="card grid gap-4">
           <div className="grid grid-cols-2 gap-2">
@@ -31,7 +29,6 @@ export default function QuickPayment({ debts, onClose }: { debts: Debt[]; onClos
           {debt && tab === "payment" && <PaymentForm key={id} id={id} left={debt.left} onSave={onClose} />}
           {debt && tab === "increase" && <IncreaseForm key={id} debt={debt} onSave={onClose} />}
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

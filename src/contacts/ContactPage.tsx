@@ -7,9 +7,9 @@ import { getContact } from "../api/contacts";
 import { getDebts } from "../api/debts";
 import DebtForm from "../debts/DebtForm";
 import DebtRow from "../debts/DebtRow";
-import Empty from "../layout/Empty";
 import { showMoney, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
+import EmptyState from "../design/components/EmptyState";
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -48,7 +48,7 @@ export default function ContactPage() {
 
       <div className="card">
         <h2 className="subtitle">{t("Долги")}</h2>
-        {list.length === 0 && <Empty icon={ReceiptText} text={t("Долгов нет")} />}
+        {list.length === 0 && <EmptyState icon={ReceiptText} text={t("Долгов нет")} />}
         {list.map((debt) => <DebtRow key={debt.id} debt={debt} />)}
       </div>
 

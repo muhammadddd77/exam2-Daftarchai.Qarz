@@ -8,7 +8,7 @@ import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import FolderForm from "../folders/FolderForm";
 import AmountCalc from "../layout/AmountCalc";
-import ModalTitle from "../layout/ModalTitle";
+import Modal from "../design/components/Modal";
 import { inputDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import { addDebt, editDebt } from "./saveDebt";
@@ -44,9 +44,8 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
   });
 
   return (
-    <div className="modal">
-      <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
-        <ModalTitle title={debt ? t("Редактировать долг") : t("Добавить долг")} onClose={onClose} />
+    <>
+    <Modal title={debt ? t("Редактировать долг") : t("Добавить долг")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))}>
 
         <div className="card grid gap-4">
           <label>
@@ -108,9 +107,9 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
           <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
           <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
         </div>
-      </form>
+    </Modal>
 
-      {open && <FolderForm onClose={() => setOpen(false)} />}
-    </div>
+    {open && <FolderForm onClose={() => setOpen(false)} />}
+    </>
   );
 }

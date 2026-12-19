@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { patchContact, postContact } from "../api/contacts";
 import { getFolders } from "../api/folders";
-import ModalTitle from "../layout/ModalTitle";
+import Modal from "../design/components/Modal";
 import type { Contact, Folder } from "../types";
 
 type ContactFormData = { name: string; phone: string; email: string; note: string; folder_id: string };
@@ -36,9 +36,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   });
 
   return (
-    <div className="modal">
-      <form noValidate onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
-        <ModalTitle title={contact ? t("Редактировать контакт") : t("Добавить контакт")} onClose={onClose} />
+    <Modal title={contact ? t("Редактировать контакт") : t("Добавить контакт")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))} noValidate>
 
         <div className="card grid gap-4">
           <label>
@@ -75,7 +73,6 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
           <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
           <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
         </div>
-      </form>
-    </div>
+    </Modal>
   );
 }

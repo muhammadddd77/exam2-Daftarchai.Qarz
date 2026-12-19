@@ -1,11 +1,11 @@
 import { ReceiptText } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import Empty from "../layout/Empty";
 import { Link } from "react-router";
 import { getLastPayments } from "../api/debts";
 import { showDate, showMoney } from "../lib/format";
 import type { LastPayment } from "../types";
+import EmptyState from "../design/components/EmptyState";
 
 export default function LastPayments() {
   const { t } = useTranslation();
@@ -15,7 +15,7 @@ export default function LastPayments() {
     <div className="card sm:col-span-2">
       <h2 className="subtitle">{t("Последние платежи")}</h2>
       {isError && <p className="error">{t("Нет связи с сервером")}</p>}
-      {payments?.length === 0 && <Empty icon={ReceiptText} text={t("Нет последних платежей")} />}
+      {payments?.length === 0 && <EmptyState icon={ReceiptText} text={t("Нет последних платежей")} />}
       {payments?.map((payment) => (
         <Link key={payment.id} to={"/debts/" + payment.debt.id} className="mt-4 flex items-center gap-3">
           <p className="avatar light">{payment.debt.contact_name[0]}</p>

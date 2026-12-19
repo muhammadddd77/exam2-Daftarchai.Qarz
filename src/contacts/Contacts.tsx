@@ -8,7 +8,7 @@ import { getFolders } from "../api/folders";
 import type { Contact, Debt, Folder } from "../types";
 import ContactForm from "./ContactForm";
 import ContactRow from "./ContactRow";
-import EmptyState from "./EmptyState";
+import EmptyState from "../design/components/EmptyState";
 
 export default function Contacts() {
   const { t } = useTranslation();

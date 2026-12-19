@@ -4,10 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getDebts } from "../api/debts";
 import { getFolders } from "../api/folders";
-import Empty from "../layout/Empty";
 import type { Debt, Folder } from "../types";
 import FolderCard from "./FolderCard";
 import FolderForm from "./FolderForm";
+import EmptyState from "../design/components/EmptyState";
 
 export default function Folders() {
   const { t } = useTranslation();
@@ -25,7 +25,7 @@ export default function Folders() {
         <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить папку")}</button>
       </div>
 
-      {folders.length === 0 && <div className="card"><Empty icon={FolderIcon} text={t("Папок пока нет")} /></div>}
+      {folders.length === 0 && <div className="card"><EmptyState icon={FolderIcon} text={t("Папок пока нет")} /></div>}
       <div className="folder-grid">
         {folders.map((folder) => <FolderCard key={folder.id} folder={folder} debts={debts.filter((debt) => debt.folder_id === folder.id)} />)}
       </div>

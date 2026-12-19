@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { patchFolder, postFolder } from "../api/folders";
-import ModalTitle from "../layout/ModalTitle";
+import Modal from "../design/components/Modal";
 import type { Folder } from "../types";
 
 export default function FolderForm({ folder, onClose }: { folder?: Folder; onClose: () => void }) {
@@ -27,9 +27,7 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
   });
 
   return (
-    <div className="modal">
-      <form onSubmit={handleSubmit((form) => mutation.mutate(form))} className="modal-form">
-        <ModalTitle title={folder ? t("Редактировать папку") : t("Добавить папку")} onClose={onClose} />
+    <Modal title={folder ? t("Редактировать папку") : t("Добавить папку")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))}>
 
         <div className="card grid gap-4">
           <label>
@@ -47,7 +45,6 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
           <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
           <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
         </div>
-      </form>
-    </div>
+    </Modal>
   );
 }

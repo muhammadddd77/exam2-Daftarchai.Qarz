@@ -6,11 +6,10 @@ import { useSearchParams } from "react-router";
 import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import ArchiveRow from "../archive/ArchiveRow";
-import EmptyState from "../contacts/EmptyState";
-import Empty from "../layout/Empty";
 import { showDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import DebtRow from "./DebtRow";
+import EmptyState from "../design/components/EmptyState";
 
 export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: boolean }) {
   const { t, i18n } = useTranslation();
@@ -95,7 +94,7 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
 
       {debts.length === 0 && archive && <EmptyState picture="archive" text={t("Здесь появятся закрытые долги")} />}
       {debts.length > 0 && list.length === 0 && archive && <EmptyState picture="archive" text={t("В архиве пусто")} />}
-      {list.length === 0 && !archive && <Empty icon={ReceiptText} text={t("Долгов нет")} />}
+      {list.length === 0 && !archive && <EmptyState icon={ReceiptText} text={t("Долгов нет")} />}
       {list.map((debt, index) => {
         if (!archive) return <DebtRow key={debt.id} debt={debt} />;
         const month = getMonth(debt.created_at);
