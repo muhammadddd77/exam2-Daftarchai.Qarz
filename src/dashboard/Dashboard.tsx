@@ -5,7 +5,7 @@ import { getUser } from "../api/user";
 import MonthlyBars from "../design/charts/MonthlyBars";
 import KpiCard from "../design/components/KpiCard";
 import Skeleton from "../design/components/Skeleton";
-import { isLate, showDate, showNumber } from "../lib/format";
+import { isLate, showNumber } from "../lib/format";
 import type { Debt, Summary, User } from "../types";
 import Attention from "./Attention";
 import Counts from "./Counts";
@@ -17,7 +17,7 @@ import Overview from "./Overview";
 import TopContacts from "./TopContacts";
 
 export default function Dashboard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: user } = useQuery<User>({ queryKey: ["user"], queryFn: getUser });
   const { data: summary } = useQuery<Summary>({ queryKey: ["summary"], queryFn: getSummary });
   const { data: debts, isError } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
@@ -27,7 +27,7 @@ export default function Dashboard() {
     return (
       <div className="grid gap-4" aria-busy="true">
         <Skeleton className="h-8 w-72" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           <Skeleton className="h-28" />
           <Skeleton className="h-28" />
           <Skeleton className="h-28" />
@@ -58,7 +58,7 @@ export default function Dashboard() {
   let nextValue = "—";
   let nextNote = t("Долгов нет");
   if (next) {
-    nextValue = showDate(next.due_date);
+    nextValue = new Date(next.due_date || "").toLocaleDateString(i18n.language, { day: "numeric", month: "short" });
     nextNote = next.contact_name + " · " + showNumber(next.left) + " TJS";
   }
 
@@ -66,7 +66,7 @@ export default function Dashboard() {
     <div className="grid gap-4">
       <h1 className="title">{t("Добро пожаловать")}, {user?.name}!</h1>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <KpiCard to="/debts?filter=they_owe_me" tone="green" label={t("Мне должны")} value={showNumber(summary.outstanding.they_owe_me)} unit="TJS" />
         <KpiCard to="/debts?filter=i_owe_them" tone="red" label={t("Я должен")} value={showNumber(summary.outstanding.i_owe_them)} unit="TJS" />
         <KpiCard to="/debts?filter=late" tone="amber" label={t("Просрочено")} value={showNumber(lateSum)} unit="TJS" note={t("Долги") + ": " + late.length} />

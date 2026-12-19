@@ -655,8 +655,9 @@ html:not(.dark) {
 .kpi {
   display: grid;
   gap: 0.25rem;
-  min-height: 7rem;
+  min-height: 6rem;
   align-content: start;
+  padding: 1rem;
   --dot: var(--color-slate-400);
 }
 
@@ -692,9 +693,10 @@ html:not(.dark) {
 }
 
 .kpi-value {
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
   font-weight: 600;
   line-height: 1.2;
+  overflow-wrap: anywhere;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -711,4 +713,11 @@ html:not(.dark) {
   white-space: nowrap;
   font-size: 0.8125rem;
   color: var(--color-slate-500);
+}
+
+@media (min-width: 640px) {
+  .kpi {
+    min-height: 7rem;
+    padding: 1.25rem;
+  }
 }
