@@ -33,9 +33,12 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
 
   return (
     <div className="row contact-row">
-      <Link to={"/contacts/" + contact.id} className="col-span-2 min-w-0 md:col-span-1">
-        <p className="truncate font-medium">{contact.name}</p>
-        <p className="truncate text-sm text-slate-500">{contact.email}</p>
+      <Link to={"/contacts/" + contact.id} className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
+        <p className="avatar">{contact.name[0]}</p>
+        <div className="min-w-0">
+          <p className="truncate font-medium">{contact.name}</p>
+          <p className="truncate text-sm text-slate-500">{contact.email}</p>
+        </div>
       </Link>
       <p className="truncate">{contact.phone || "—"}</p>
       <p className={"text-right font-semibold md:text-left " + color}>{showMoney(total)}</p>

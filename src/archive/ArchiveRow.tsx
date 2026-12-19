@@ -8,9 +8,12 @@ export default function ArchiveRow({ debt }: { debt: Debt }) {
 
   return (
     <div className="row">
-      <Link to={"/debts/" + debt.id} className="min-w-0">
-        <p className="truncate font-medium">{debt.contact_name}</p>
-        <p className="text-sm text-slate-500">{showDate(debt.created_at)}</p>
+      <Link to={"/debts/" + debt.id} className="flex min-w-0 items-center gap-3">
+        <p className="avatar">{debt.contact_name[0]}</p>
+        <div className="min-w-0">
+          <p className="truncate font-medium">{debt.contact_name}</p>
+          <p className="text-sm text-slate-500">{showDate(debt.created_at)}</p>
+        </div>
       </Link>
       <p className={"text-right font-semibold md:text-left " + (debt.direction === "they_owe_me" ? "text-green-600" : "text-red-500")}>{showMoney(debt.amount)}</p>
       <div className="flex items-center gap-2">

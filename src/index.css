@@ -326,7 +326,7 @@
   }
 
   .row {
-    @apply grid grid-cols-[1fr_auto] items-center gap-3 border-b border-slate-200 py-3.5 last:border-0 last:pb-0 md:grid-cols-[2fr_1fr_1fr_1.4fr];
+    @apply -mx-3 grid grid-cols-[1fr_auto] items-center gap-3 border-b border-slate-200 px-3 py-3.5 transition-colors last:border-0 hover:bg-ink/5 md:grid-cols-[2fr_1fr_1fr_1.4fr];
   }
 
   .actions {
@@ -338,11 +338,19 @@
   }
 
   .head {
-    @apply hidden text-sm text-slate-500 md:grid;
+    @apply mb-1 hidden rounded-lg border-0 bg-ink/5 py-2.5 text-xs font-semibold tracking-wider text-slate-500 uppercase hover:bg-ink/5 md:grid;
   }
 
   .contact-row {
     @apply md:grid-cols-[2fr_1.4fr_1.2fr_1fr_5rem];
+  }
+
+  .tile {
+    @apply w-44 rounded-xl border border-slate-300 p-2 text-left transition-colors hover:border-slate-400;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium;
   }
 
   .modal {

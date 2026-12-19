@@ -14,7 +14,6 @@ const titles: Record<string, string> = {
   "/contacts": "Контакты",
   "/folders": "Папки",
   "/users": "Пользователи",
-  "/settings": "Настройки",
   "/profile": "Профиль",
   "/terms": "Условия",
   "/privacy": "Конфиденциальность",
