@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { Download, ReceiptText, Search } from "lucide-react";
+import { Download, ReceiptText, RotateCcw, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
@@ -15,7 +15,7 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   const { t, i18n } = useTranslation();
   const [search, setSearch] = useState("");
   const [contactId, setContactId] = useState("");
-  const [sort, setSort] = useState("new");
+  const [sort, setSort] = useState(archive ? "new" : "date");
   const [params, setParams] = useSearchParams();
   const folderId = params.get("folder") || "";
   const { data: contacts } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
@@ -30,6 +30,16 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   if (archive && sort === "new") list.sort((a, b) => b.created_at.localeCompare(a.created_at));
   if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
   if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+
+  const defaultSort = archive ? "new" : "date";
+  const hasFilters = search || contactId || folderId || sort !== defaultSort;
+
+  function reset() {
+    setSearch("");
+    setContactId("");
+    setSort(defaultSort);
+    setParams({});
+  }
 
   function getMonth(date: string) {
     return new Date(date).toLocaleDateString(i18n.language, { month: "long", year: "numeric" });
@@ -58,7 +68,10 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
             <Search />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
           </label>
-          <button onClick={download} title={t("Скачать")} className="button white px-3"><Download /></button>
+          {hasFilters && (
+            <button onClick={reset} title={t("Сбросить фильтры")} aria-label={t("Сбросить фильтры")} className="button white px-3"><RotateCcw /> <span className="hidden sm:block">{t("Сбросить фильтры")}</span></button>
+          )}
+          <button onClick={download} title={t("Скачать")} aria-label={t("Скачать")} className="button white px-3"><Download /></button>
         </div>
         <select value={contactId} onChange={(e) => setContactId(e.target.value)} title={t("Контакт")}>
           <option value="">{t("Все контакты")}</option>

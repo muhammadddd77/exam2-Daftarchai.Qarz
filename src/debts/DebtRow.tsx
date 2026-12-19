@@ -30,7 +30,7 @@ export default function DebtRow({ debt }: { debt: Debt }) {
   }
 
   return (
-    <div className="row">
+    <div className={dateClass.includes("late") ? "row row--late" : "row"}>
       <Link to={"/debts/" + debt.id} className="row-with-icon">
         <div style={{ "--percent": percent + "%" } as CSSProperties} title={t("Осталось") + " " + showMoney(debt.left)} className={"debt-circle debt-circle--" + color}>
           <p className="debt-percent">{percent}%</p>
