@@ -42,41 +42,41 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   return (
     <Modal title={contact ? t("Редактировать контакт") : t("Добавить контакт")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))} noValidate>
 
-        <Card className="grid gap-4">
+      <Card className="grid gap-4">
+        <label>
+          {t("Имя")} *
+          <input {...register("name", { validate: (value) => value.trim() !== "" || t("Введите имя") })} maxLength={120} />
+          <p className="error">{errors.name?.message}</p>
+        </label>
+        <label>
+          {t("Телефон")}
+          <input {...register("phone")} maxLength={40} />
+        </label>
+        <label>
+          Email
+          <input {...register("email", { required: contact?.email ? t("Введите правильный email") : false, pattern: { value: /^\S+@\S+\.\S+$/, message: t("Введите правильный email") } })} type="email" />
+          <p className="error">{errors.email?.message}</p>
+        </label>
+        {folders && (
           <label>
-            {t("Имя")} *
-            <input {...register("name", { validate: (value) => value.trim() !== "" || t("Введите имя") })} maxLength={120} />
-            <p className="error">{errors.name?.message}</p>
+            {t("Папка")}
+            <select {...register("folder_id")}>
+              <option value="">{t("Без папки")}</option>
+              {folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
+            </select>
           </label>
-          <label>
-            {t("Телефон")}
-            <input {...register("phone")} maxLength={40} />
-          </label>
-          <label>
-            Email
-            <input {...register("email", { required: contact?.email ? t("Введите правильный email") : false, pattern: { value: /^\S+@\S+\.\S+$/, message: t("Введите правильный email") } })} type="email" />
-            <p className="error">{errors.email?.message}</p>
-          </label>
-          {folders && (
-            <label>
-              {t("Папка")}
-              <select {...register("folder_id")}>
-                <option value="">{t("Без папки")}</option>
-                {folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
-              </select>
-            </label>
-          )}
-          <label>
-            {t("Заметка")}
-            <textarea {...register("note")} rows={3} maxLength={1000} />
-          </label>
-        </Card>
+        )}
+        <label>
+          {t("Заметка")}
+          <textarea {...register("note")} rows={3} maxLength={1000} />
+        </label>
+      </Card>
 
-        {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
-        <div className="modal-buttons">
-          <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
-          <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
-        </div>
+      {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
+      <div className="modal-buttons">
+        <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
+        <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
+      </div>
     </Modal>
   );
 }

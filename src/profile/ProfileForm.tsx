@@ -25,18 +25,18 @@ export default function ProfileForm({ user, onClose }: { user: User; onClose: ()
   return (
     <Modal title={t("Мои данные")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))}>
 
-        <Card>
-          <label>
-            {t("Имя")} *
-            <input {...register("name")} required maxLength={120} />
-          </label>
-        </Card>
+      <Card>
+        <label>
+          {t("Имя")} *
+          <input {...register("name")} required maxLength={120} />
+        </label>
+      </Card>
 
-        {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
-        <div className="modal-buttons">
-          <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
-          <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
-        </div>
+      {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
+      <div className="modal-buttons">
+        <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
+        <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
+      </div>
     </Modal>
   );
 }
