@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Delete } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Button from "../design/components/Button";
 
 type Props = { onClose: () => void; onApply: (amount: number) => void };
 
@@ -119,7 +120,7 @@ export default function Calculator({ onClose, onApply }: Props) {
               {key === "⌫" ? <Delete /> : key}
             </button>
           ))}
-          <button type="button" onClick={handleApply} className="button col-span-2 h-14">{t("Применить")}</button>
+          <Button type="button" onClick={handleApply} className="col-span-2 h-14">{t("Применить")}</Button>
         </div>
       </div>
     </div>

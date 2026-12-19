@@ -6,6 +6,7 @@ import AmountCalc from "../layout/AmountCalc";
 import { showMoney } from "../lib/format";
 import type { Debt } from "../types";
 import { showToast } from "../design/components/toast";
+import Button from "../design/components/Button";
 
 export default function IncreaseForm({ debt, onSave }: { debt: Debt; onSave: () => void }) {
   const { t } = useTranslation();
@@ -32,7 +33,7 @@ export default function IncreaseForm({ debt, onSave }: { debt: Debt; onSave: () 
         </div>
       </label>
       {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
-      <button disabled={mutation.isPending} className="button">{t("Увеличить долг")}</button>
+      <Button disabled={mutation.isPending}>{t("Увеличить долг")}</Button>
     </form>
   );
 }

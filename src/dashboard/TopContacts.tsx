@@ -6,6 +6,7 @@ import { getContacts } from "../api/contacts";
 import { showNumber, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
 
 export default function TopContacts({ debts }: { debts: Debt[] }) {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
   top.sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
 
   return (
-    <div className="card">
+    <Card>
       <h2 className="subtitle">{t("Топ контактов")}</h2>
       {top.length === 0 && <EmptyState icon={Users} text={t("Данные не найдены")} />}
       {top.slice(0, 5).map((contact) => (
@@ -32,6 +33,6 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
           <b className={contact.total > 0 ? "whitespace-nowrap text-green-600" : "whitespace-nowrap text-red-500"}>{showNumber(contact.total)}</b>
         </Link>
       ))}
-    </div>
+    </Card>
   );
 }

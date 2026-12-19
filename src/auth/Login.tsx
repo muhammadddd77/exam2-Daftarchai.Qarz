@@ -8,6 +8,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { login } from "../api/user";
 import AuthPicture from "./AuthPicture";
 import { loginSchema } from "./schema";
+import Button from "../design/components/Button";
 
 export default function Login() {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ export default function Login() {
         <p className="error">{t(errors.password?.message || "")}</p>
 
         <p className="error">{t(error)}</p>
-        <button disabled={mutation.isPending} className="button">{t("Войти")}</button>
+        <Button disabled={mutation.isPending}>{t("Войти")}</Button>
       </form>
     </div>
   );

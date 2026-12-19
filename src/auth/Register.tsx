@@ -8,6 +8,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { registerUser } from "../api/user";
 import AuthPicture from "./AuthPicture";
 import { registerSchema } from "./schema";
+import Button from "../design/components/Button";
 
 export default function Register() {
   const { t } = useTranslation();
@@ -61,7 +62,7 @@ export default function Register() {
         <p className="error">{t(errors.confirmPassword?.message || "")}</p>
 
         <p className="error">{t(error)}</p>
-        <button disabled={mutation.isPending} className="button">{t("Создать аккаунт")}</button>
+        <Button disabled={mutation.isPending}>{t("Создать аккаунт")}</Button>
       </form>
     </div>
   );

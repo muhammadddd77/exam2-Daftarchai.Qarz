@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Button from "./Button";
 
 type Props = {
   icon?: LucideIcon;
@@ -35,7 +36,7 @@ export default function EmptyState({ icon: Icon, picture, text, buttonText, onCl
       )}
       <p>{text}</p>
       {buttonText && onClick && (
-        <button onClick={onClick} className="button orange"><Plus /> {buttonText}</button>
+        <Button onClick={onClick} color="orange"><Plus /> {buttonText}</Button>
       )}
     </div>
   );

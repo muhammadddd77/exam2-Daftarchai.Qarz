@@ -9,6 +9,8 @@ import Balance from "./Balance";
 import DebtList from "./DebtList";
 import QuickPayment from "./QuickPayment";
 import SidePanel from "./SidePanel";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 export default function Debts() {
   const { t } = useTranslation();
@@ -27,10 +29,10 @@ export default function Debts() {
       {data && <Balance debts={debts} />}
 
       <div className="debts-layout">
-        <div className="card">
+        <Card>
           <div className="page-header">
             <h1 className="title">{t("Активные долги")}</h1>
-            <button onClick={() => setOpen(true)} className="button"><CircleDollarSign /> {t("Быстрый платёж")}</button>
+            <Button onClick={() => setOpen(true)}><CircleDollarSign /> {t("Быстрый платёж")}</Button>
           </div>
 
           <div className="debt-tabs">
@@ -41,7 +43,7 @@ export default function Debts() {
 
           {isError && <p className="error">{t("Нет связи с сервером")}</p>}
           {data && <DebtList debts={list} />}
-        </div>
+        </Card>
 
         <SidePanel />
       </div>

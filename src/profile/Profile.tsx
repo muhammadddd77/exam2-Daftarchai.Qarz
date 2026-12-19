@@ -10,6 +10,8 @@ import { showDate } from "../lib/format";
 import Theme from "../theme/Theme";
 import type { User } from "../types";
 import ProfileForm from "./ProfileForm";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -22,7 +24,7 @@ export default function Profile() {
   return (
     <div className="grid items-start gap-4 xl:grid-cols-3">
       <div className="grid gap-4 xl:col-span-2">
-        <div className="card">
+        <Card>
           <h1 className="subtitle">{t("Мои данные")}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-6">
             <p className="avatar size-24 text-4xl">{user.name[0]}</p>
@@ -32,12 +34,12 @@ export default function Profile() {
               <p className="mt-2 truncate text-sm text-slate-500">{user.email}</p>
               <p className="text-sm text-slate-500">{t("Дата регистрации")}: {showDate(user.created_at)}</p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <button onClick={() => setOpen(true)} className="button white"><Pencil /> {t("Редактировать")}</button>
+                <Button onClick={() => setOpen(true)} color="white"><Pencil /> {t("Редактировать")}</Button>
                 <Logout />
               </div>
             </div>
           </div>
-        </div>
+        </Card>
 
         <div className="grid gap-4 md:grid-cols-2">
           <Link to="/contacts" className="card flex items-center gap-4">
@@ -62,10 +64,10 @@ export default function Profile() {
         <LanguageCard />
       </div>
 
-      <div className="card grid gap-4">
+      <Card className="grid gap-4">
         <Link to="/terms" className="flex items-center gap-3 border-b border-slate-200 pb-4"><FileText className="text-accent" /> <span className="flex-1">{t("Условия")}</span> <ChevronRight /></Link>
         <Link to="/privacy" className="flex items-center gap-3"><ShieldCheck className="text-accent" /> <span className="flex-1">{t("Конфиденциальность")}</span> <ChevronRight /></Link>
-      </div>
+      </Card>
 
       {open && <ProfileForm user={user} onClose={() => setOpen(false)} />}
     </div>

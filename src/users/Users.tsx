@@ -6,6 +6,7 @@ import { getUser, getUsers } from "../api/user";
 import type { User } from "../types";
 import UserRow from "./UserRow";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
 
 export default function Users() {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ export default function Users() {
     <div className="grid gap-4">
       <h1 className="title">{t("Пользователи")}</h1>
 
-      <div className="card">
+      <Card>
         <label className="search mb-5">
           <Search />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
@@ -37,7 +38,7 @@ export default function Users() {
         </div>
         {list.length === 0 && <EmptyState icon={UsersIcon} text={t("Данные не найдены")} />}
         {list.map((user) => <UserRow key={user.id} user={user} isMe={user.id === me?.id} />)}
-      </div>
+      </Card>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import type { Contact, Folder } from "../types";
+import Card from "../design/components/Card";
 
 export default function SidePanel() {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ export default function SidePanel() {
 
   return (
     <div className="grid gap-4">
-      <div className="card">
+      <Card>
         <Link to="/folders" className="subtitle flex items-center gap-1">{t("Папки")} <ChevronRight className="text-accent" /></Link>
         <div className="mt-3 grid grid-cols-2 gap-3">
           {folders.map((folder) => (
@@ -33,9 +34,9 @@ export default function SidePanel() {
             <p className="text-sm text-slate-500">{contacts.filter((contact) => !contact.folder_id).length}</p>
           </div>
         </div>
-      </div>
+      </Card>
 
-      <div className="card">
+      <Card>
         <Link to="/contacts" className="subtitle flex items-center gap-1">{t("Контакты")} <ChevronRight className="text-accent" /></Link>
         <label className="search mt-3">
           <Search />
@@ -48,7 +49,7 @@ export default function SidePanel() {
             <p className="truncate">{contact.name}</p>
           </Link>
         ))}
-      </div>
+      </Card>
     </div>
   );
 }

@@ -3,13 +3,14 @@ import { useTranslation } from "react-i18next";
 import { showNumber } from "../lib/format";
 import GaugeChart from "../design/charts/GaugeChart";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
 
 export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: number }) {
   const { t } = useTranslation();
   const all = theyOwe + iOwe;
 
   return (
-    <div className="card flex flex-col">
+    <Card className="flex flex-col">
       <h2 className="subtitle">{t("Соотношение долгов")}</h2>
       {all <= 0 && <EmptyState icon={ChartPie} text={t("Данные не найдены")} />}
       {all > 0 && (
@@ -21,6 +22,6 @@ export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: nu
           <div className="line"><ArrowUpRight className="text-red-500" /> <p>{t("Я должен")}</p> <b>{showNumber(iOwe)}</b></div>
         </>
       )}
-    </div>
+    </Card>
   );
 }

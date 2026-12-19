@@ -14,6 +14,8 @@ import type { Contact, Debt, Folder } from "../types";
 import { addDebt, editDebt } from "./saveDebt";
 import { debtSchema, type DebtFormData } from "./schema";
 import { showToast } from "../design/components/toast";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 type Props = { debt?: Debt; direction?: string; name?: string; amount?: number; onClose: () => void };
 
@@ -51,7 +53,7 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
     <>
     <Modal title={debt ? t("Редактировать долг") : t("Добавить долг")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))}>
 
-        <div className="card grid gap-4">
+        <Card className="grid gap-4">
           <label>
             {t("Имя человека")} *
             <input {...register("name")} placeholder={t("Введите имя")} list="contacts" maxLength={120} readOnly={!!debt} />
@@ -70,9 +72,9 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
               <input {...register("direction")} type="radio" value="they_owe_me" className="sr-only" /> {t("Мне должны")}
             </label>
           </div>
-        </div>
+        </Card>
 
-        <div className="card grid gap-4">
+        <Card className="grid gap-4">
           <label>
             {t("Сумма")}, TJS *
             <div className="relative">
@@ -86,9 +88,9 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
             {t("Срок возврата")}
             <input {...register("due_date")} type="date" />
           </label>
-        </div>
+        </Card>
 
-        <div className="card grid gap-4">
+        <Card className="grid gap-4">
           <p>{t("Папка")}</p>
           <div className="flex gap-3">
             {folders && (
@@ -104,12 +106,12 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
             {t("Описание")}
             <input {...register("description")} maxLength={1000} />
           </label>
-        </div>
+        </Card>
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <div className="modal-buttons">
-          <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
-          <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
+          <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
+          <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
         </div>
     </Modal>
 

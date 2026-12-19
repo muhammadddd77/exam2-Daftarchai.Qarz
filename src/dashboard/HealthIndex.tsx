@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { isLate } from "../lib/format";
 import type { Debt } from "../types";
 import GaugeChart from "../design/charts/GaugeChart";
+import Card from "../design/components/Card";
 
 export default function HealthIndex({ debts }: { debts: Debt[] }) {
   const { t } = useTranslation();
@@ -12,13 +13,13 @@ export default function HealthIndex({ debts }: { debts: Debt[] }) {
   if (debts.length > 0) percent = Math.round(((debts.length - late) / debts.length) * 100);
 
   return (
-    <div className="card flex flex-col">
+    <Card className="flex flex-col">
       <h2 className="subtitle">{t("Индекс здоровья")}</h2>
       <div className="my-auto">
         <GaugeChart percent={percent} text={t("Без просрочки")} color="stroke-accent" background="stroke-slate-300" />
       </div>
       <div className="line"><CircleCheck className="text-green-600" /> <p>{t("Без просрочки")}</p> <b>{debts.length - late}</b></div>
       <div className="line"><Clock className="text-accent" /> <p>{t("Просрочено")}</p> <b>{late}</b></div>
-    </div>
+    </Card>
   );
 }

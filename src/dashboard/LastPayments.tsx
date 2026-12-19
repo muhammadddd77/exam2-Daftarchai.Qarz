@@ -6,13 +6,14 @@ import { getLastPayments } from "../api/debts";
 import { showDate, showMoney } from "../lib/format";
 import type { LastPayment } from "../types";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
 
 export default function LastPayments() {
   const { t } = useTranslation();
   const { data: payments, isError } = useQuery<LastPayment[]>({ queryKey: ["lastPayments"], queryFn: getLastPayments });
 
   return (
-    <div className="card sm:col-span-2">
+    <Card className="sm:col-span-2">
       <h2 className="subtitle">{t("Последние платежи")}</h2>
       {isError && <p className="error">{t("Нет связи с сервером")}</p>}
       {payments?.length === 0 && <EmptyState icon={ReceiptText} text={t("Нет последних платежей")} />}
@@ -26,6 +27,6 @@ export default function LastPayments() {
           <b className={payment.debt.direction === "they_owe_me" ? "text-green-600" : "text-red-500"}>{showMoney(payment.amount)}</b>
         </Link>
       ))}
-    </div>
+    </Card>
   );
 }

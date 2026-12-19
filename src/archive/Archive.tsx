@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { getDebts } from "../api/debts";
 import DebtList from "../debts/DebtList";
 import type { Debt } from "../types";
+import Card from "../design/components/Card";
 
 export default function Archive() {
   const { t } = useTranslation();
@@ -14,9 +15,9 @@ export default function Archive() {
   return (
     <div className="grid gap-4">
       <h1 className="title">{t("Архив")}</h1>
-      <div className="card">
+      <Card>
         <DebtList archive debts={debts.filter((debt) => debt.status === "paid")} />
-      </div>
+      </Card>
     </div>
   );
 }

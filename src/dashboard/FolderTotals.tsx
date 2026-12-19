@@ -5,6 +5,7 @@ import { getFolders } from "../api/folders";
 import { showNumber, sumLeft } from "../lib/format";
 import type { Debt, Folder } from "../types";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
 
 export default function FolderTotals({ debts }: { debts: Debt[] }) {
   const { t } = useTranslation();
@@ -16,7 +17,7 @@ export default function FolderTotals({ debts }: { debts: Debt[] }) {
   }
 
   return (
-    <div className="card">
+    <Card>
       <h2 className="subtitle">{t("Папки")}</h2>
       {folders.length === 0 && <EmptyState icon={FolderIcon} text={t("Данные не найдены")} />}
       {folders.slice(0, 5).map((folder) => (
@@ -26,6 +27,6 @@ export default function FolderTotals({ debts }: { debts: Debt[] }) {
           <b className="whitespace-nowrap">{showNumber(getTotal(folder.id))}</b>
         </div>
       ))}
-    </div>
+    </Card>
   );
 }

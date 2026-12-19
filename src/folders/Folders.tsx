@@ -8,6 +8,8 @@ import type { Debt, Folder } from "../types";
 import FolderCard from "./FolderCard";
 import FolderForm from "./FolderForm";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 export default function Folders() {
   const { t } = useTranslation();
@@ -22,10 +24,10 @@ export default function Folders() {
     <div className="grid gap-4">
       <div className="page-header">
         <h1 className="title">{t("Папки")}</h1>
-        <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить папку")}</button>
+        <Button onClick={() => setOpen(true)}><Plus /> {t("Добавить папку")}</Button>
       </div>
 
-      {folders.length === 0 && <div className="card"><EmptyState icon={FolderIcon} text={t("Папок пока нет")} /></div>}
+      {folders.length === 0 && <Card><EmptyState icon={FolderIcon} text={t("Папок пока нет")} /></Card>}
       <div className="folder-grid">
         {folders.map((folder) => <FolderCard key={folder.id} folder={folder} debts={debts.filter((debt) => debt.folder_id === folder.id)} />)}
       </div>

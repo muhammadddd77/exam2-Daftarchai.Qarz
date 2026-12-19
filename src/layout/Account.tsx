@@ -6,6 +6,7 @@ import { getUser } from "../api/user";
 import ThemeSwitch from "../theme/ThemeSwitch";
 import type { User } from "../types";
 import Logout from "./Logout";
+import Button from "../design/components/Button";
 
 export default function Account() {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ export default function Account() {
           <ThemeSwitch />
         </div>
         <div className="mt-4 grid gap-2">
-          <button popoverTarget="profile" onClick={() => navigate("/profile")} className="button white"><UserRound /> {t("Мой профиль")}</button>
+          <Button popoverTarget="profile" onClick={() => navigate("/profile")} color="white"><UserRound /> {t("Мой профиль")}</Button>
           <Logout />
         </div>
       </div>

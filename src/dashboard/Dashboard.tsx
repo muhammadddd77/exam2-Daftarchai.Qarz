@@ -13,6 +13,7 @@ import HealthIndex from "./HealthIndex";
 import LastPayments from "./LastPayments";
 import Overview from "./Overview";
 import TopContacts from "./TopContacts";
+import Card from "../design/components/Card";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -53,11 +54,11 @@ export default function Dashboard() {
         <Counts summary={summary} />
       </div>
 
-      <div className="card">
+      <Card>
         <h2 className="subtitle">{t("Ближайшие сроки")}</h2>
         {soon.length === 0 && <p className="mt-3">{t("Долгов нет")}</p>}
         {soon.map((debt) => <DebtRow key={debt.id} debt={debt} />)}
-      </div>
+      </Card>
     </div>
   );
 }

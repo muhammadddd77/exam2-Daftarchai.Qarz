@@ -4,6 +4,7 @@ import { sumMonth } from "../lib/format";
 import type { Debt, Summary } from "../types";
 import LineChart from "../design/charts/LineChart";
 import Trend from "./Trend";
+import Card from "../design/components/Card";
 
 export default function Overview({ debts, summary }: { debts: Debt[]; summary: Summary }) {
   const { t, i18n } = useTranslation();
@@ -23,7 +24,7 @@ export default function Overview({ debts, summary }: { debts: Debt[]; summary: S
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">
-      <div className="card overview-main">
+      <Card className="overview-main">
         <p className="text-slate-500">{t("Чистый итог")}</p>
         <p className="big-amount"><CountUp value={summary.outstanding.net_balance} /> <small className="text-lg font-normal text-slate-500">TJS</small></p>
 
@@ -37,7 +38,7 @@ export default function Overview({ debts, summary }: { debts: Debt[]; summary: S
         <div className="overview-months">
           {names.map((name) => <span key={name}>{name}</span>)}
         </div>
-      </div>
+      </Card>
 
       <div className="overview-side">
         <Trend title={t("Мне должны за месяц")} sums={theyOwe} color="text-green-600" />

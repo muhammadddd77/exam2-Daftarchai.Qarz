@@ -4,13 +4,14 @@ import { getPayments } from "../api/debts";
 import { showDate, showMoney } from "../lib/format";
 import type { Debt, Payment } from "../types";
 import PaymentForm from "./PaymentForm";
+import Card from "../design/components/Card";
 
 export default function Payments({ debt }: { debt: Debt }) {
   const { t } = useTranslation();
   const { data: payments } = useQuery<Payment[]>({ queryKey: ["payments", debt.id], queryFn: () => getPayments(debt.id) });
 
   return (
-    <div className="card grid gap-4">
+    <Card className="grid gap-4">
       <h2 className="subtitle">{t("Платежи")}</h2>
       {debt.left > 0 && <PaymentForm id={debt.id} left={debt.left} />}
 
@@ -22,6 +23,6 @@ export default function Payments({ debt }: { debt: Debt }) {
           <b>{showMoney(payment.amount)}</b>
         </p>
       ))}
-    </div>
+    </Card>
   );
 }

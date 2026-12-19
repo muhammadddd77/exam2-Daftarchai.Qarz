@@ -6,6 +6,8 @@ import { getFolders } from "../api/folders";
 import Modal from "../design/components/Modal";
 import type { Contact, Folder } from "../types";
 import { showToast } from "../design/components/toast";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 type ContactFormData = { name: string; phone: string; email: string; note: string; folder_id: string };
 
@@ -40,7 +42,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   return (
     <Modal title={contact ? t("Редактировать контакт") : t("Добавить контакт")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))} noValidate>
 
-        <div className="card grid gap-4">
+        <Card className="grid gap-4">
           <label>
             {t("Имя")} *
             <input {...register("name", { validate: (value) => value.trim() !== "" || t("Введите имя") })} maxLength={120} />
@@ -68,12 +70,12 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
             {t("Заметка")}
             <textarea {...register("note")} rows={3} maxLength={1000} />
           </label>
-        </div>
+        </Card>
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <div className="modal-buttons">
-          <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
-          <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
+          <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
+          <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
         </div>
     </Modal>
   );

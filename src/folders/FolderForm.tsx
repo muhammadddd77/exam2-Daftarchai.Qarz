@@ -5,6 +5,8 @@ import { patchFolder, postFolder } from "../api/folders";
 import Modal from "../design/components/Modal";
 import type { Folder } from "../types";
 import { showToast } from "../design/components/toast";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 export default function FolderForm({ folder, onClose }: { folder?: Folder; onClose: () => void }) {
   const { t } = useTranslation();
@@ -31,7 +33,7 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
   return (
     <Modal title={folder ? t("Редактировать папку") : t("Добавить папку")} onClose={onClose} onSubmit={handleSubmit((form) => mutation.mutate(form))}>
 
-        <div className="card grid gap-4">
+        <Card className="grid gap-4">
           <label>
             {t("Название")} *
             <input {...register("name")} required maxLength={120} />
@@ -40,12 +42,12 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
             {t("Цвет")}
             <input {...register("color")} type="color" className="h-14" />
           </label>
-        </div>
+        </Card>
 
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <div className="modal-buttons">
-          <button type="button" onClick={onClose} className="button white">{t("Отмена")}</button>
-          <button disabled={mutation.isPending} className="button">{t("Сохранить")}</button>
+          <Button type="button" onClick={onClose} color="white">{t("Отмена")}</Button>
+          <Button disabled={mutation.isPending}>{t("Сохранить")}</Button>
         </div>
     </Modal>
   );

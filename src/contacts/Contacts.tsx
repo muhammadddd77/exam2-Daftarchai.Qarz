@@ -9,6 +9,8 @@ import type { Contact, Debt, Folder } from "../types";
 import ContactForm from "./ContactForm";
 import ContactRow from "./ContactRow";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 export default function Contacts() {
   const { t } = useTranslation();
@@ -31,10 +33,10 @@ export default function Contacts() {
     <div className="grid gap-4">
       <div className="page-header">
         <h1 className="title">{t("Контакты")}</h1>
-        <button onClick={() => setOpen(true)} className="button orange"><Plus /> {t("Добавить контакт")}</button>
+        <Button onClick={() => setOpen(true)} color="orange"><Plus /> {t("Добавить контакт")}</Button>
       </div>
 
-      <div className="card">
+      <Card>
         <div className="contact-filters">
           <label className="search">
             <Search />
@@ -56,7 +58,7 @@ export default function Contacts() {
         {contacts.length === 0 && <EmptyState picture="people" text={t("Контактов нет")} buttonText={t("Добавить контакт")} onClick={() => setOpen(true)} />}
         {contacts.length > 0 && list.length === 0 && <EmptyState picture="people" text={t("Контактов нет")} />}
         {list.map((contact) => <ContactRow key={contact.id} contact={contact} debts={debts.filter((debt) => debt.contact_id === contact.id)} />)}
-      </div>
+      </Card>
 
       {open && <ContactForm onClose={() => setOpen(false)} />}
     </div>

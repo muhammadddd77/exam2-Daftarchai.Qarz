@@ -6,6 +6,7 @@ import type { Debt } from "../types";
 import DebtRow from "./DebtRow";
 import Payments from "./Payments";
 import { showToast } from "../design/components/toast";
+import Card from "../design/components/Card";
 
 export default function DebtPage() {
   const { t } = useTranslation();
@@ -36,9 +37,9 @@ export default function DebtPage() {
   return (
     <div className="grid max-w-3xl gap-4">
       <h1 className="title">{t("Долг")}</h1>
-      <div className="card">
+      <Card>
         <DebtRow debt={debt} />
-      </div>
+      </Card>
 
       <Payments debt={debt} />
 

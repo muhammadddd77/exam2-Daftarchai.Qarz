@@ -10,6 +10,8 @@ import DebtRow from "../debts/DebtRow";
 import { showMoney, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import EmptyState from "../design/components/EmptyState";
+import Card from "../design/components/Card";
+import Button from "../design/components/Button";
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -29,28 +31,28 @@ export default function ContactPage() {
     <div className="grid gap-4">
       <div className="page-header">
         <h1 className="title min-w-0 break-words">{contact.name}</h1>
-        <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить долг")}</button>
+        <Button onClick={() => setOpen(true)}><Plus /> {t("Добавить долг")}</Button>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="card grid gap-3">
+        <Card className="grid gap-3">
           <p className="flex justify-between gap-3">{t("Телефон")} <b>{contact.phone || "—"}</b></p>
           <p className="flex justify-between gap-3">Email <b className="truncate">{contact.email || "—"}</b></p>
           <p className="flex justify-between gap-3">{t("Заметка")} <b className="truncate">{contact.note || "—"}</b></p>
-        </div>
+        </Card>
 
-        <div className="card grid gap-3">
+        <Card className="grid gap-3">
           <p className="flex justify-between">{t("Чистый итог")} <b>{showMoney(theyOwe - iOwe)}</b></p>
           <p className="flex justify-between">{t("Мне должны")} <b className="text-green-600">{showMoney(theyOwe)}</b></p>
           <p className="flex justify-between">{t("Я должен")} <b className="text-red-500">{showMoney(iOwe)}</b></p>
-        </div>
+        </Card>
       </div>
 
-      <div className="card">
+      <Card>
         <h2 className="subtitle">{t("Долги")}</h2>
         {list.length === 0 && <EmptyState icon={ReceiptText} text={t("Долгов нет")} />}
         {list.map((debt) => <DebtRow key={debt.id} debt={debt} />)}
-      </div>
+      </Card>
 
       {open && <DebtForm name={contact.name} onClose={() => setOpen(false)} />}
     </div>

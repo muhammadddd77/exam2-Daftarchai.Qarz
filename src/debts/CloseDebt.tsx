@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { patchDebt } from "../api/debts";
 import useEscape from "../design/components/useEscape";
 import { showToast } from "../design/components/toast";
+import Button from "../design/components/Button";
 
 export default function CloseDebt({ id, onClose }: { id: string; onClose: () => void }) {
   const { t } = useTranslation();
@@ -27,8 +28,8 @@ export default function CloseDebt({ id, onClose }: { id: string; onClose: () => 
         <p className="text-slate-500">{t("Вы уверены, что хотите закрыть этот долг?")}</p>
         {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
         <div className="grid grid-cols-2 gap-3">
-          <button onClick={onClose} className="button white">{t("Отмена")}</button>
-          <button onClick={() => mutation.mutate()} disabled={mutation.isPending} className="button green">{t("Отметить как закрытый")}</button>
+          <Button onClick={onClose} color="white">{t("Отмена")}</Button>
+          <Button onClick={() => mutation.mutate()} disabled={mutation.isPending} color="green">{t("Отметить как закрытый")}</Button>
         </div>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { postPayment } from "../api/debts";
 import AmountCalc from "../layout/AmountCalc";
 import { inputDate, showMoney } from "../lib/format";
 import { showToast } from "../design/components/toast";
+import Button from "../design/components/Button";
 
 type PaymentFormData = { amount: number; note: string; paid_at: string };
 
@@ -43,7 +44,7 @@ export default function PaymentForm({ id, left, onSave }: { id: string; left: nu
         <input {...register("note")} maxLength={500} />
       </label>
       {mutation.isError && <p className="error">{t("Не удалось сохранить")}</p>}
-      <button disabled={mutation.isPending} className="button">{t("Добавить платёж")}</button>
+      <Button disabled={mutation.isPending}>{t("Добавить платёж")}</Button>
     </form>
   );
 }

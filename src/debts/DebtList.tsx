@@ -10,6 +10,7 @@ import { showDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import DebtRow from "./DebtRow";
 import EmptyState from "../design/components/EmptyState";
+import Button from "../design/components/Button";
 
 export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: boolean }) {
   const { t, i18n } = useTranslation();
@@ -69,9 +70,9 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />
           </label>
           {hasFilters && (
-            <button onClick={reset} title={t("Сбросить фильтры")} aria-label={t("Сбросить фильтры")} className="button white px-3"><RotateCcw /> <span className="hidden sm:block">{t("Сбросить фильтры")}</span></button>
+            <Button onClick={reset} title={t("Сбросить фильтры")} aria-label={t("Сбросить фильтры")} color="white" className="px-3"><RotateCcw /> <span className="hidden sm:block">{t("Сбросить фильтры")}</span></Button>
           )}
-          <button onClick={download} title={t("Скачать")} aria-label={t("Скачать")} className="button white px-3"><Download /></button>
+          <Button onClick={download} title={t("Скачать")} aria-label={t("Скачать")} color="white" className="px-3"><Download /></Button>
         </div>
         <select value={contactId} onChange={(e) => setContactId(e.target.value)} title={t("Контакт")}>
           <option value="">{t("Все контакты")}</option>

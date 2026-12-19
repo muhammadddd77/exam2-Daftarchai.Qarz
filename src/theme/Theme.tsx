@@ -1,12 +1,13 @@
 import { Moon, Palette, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { changeTheme } from "./changeTheme";
+import Card from "../design/components/Card";
 
 export default function Theme() {
   const { t } = useTranslation();
 
   return (
-    <div className="card grid gap-5">
+    <Card className="grid gap-5">
       <div className="flex items-center gap-4">
         <p className="icon-box bg-accent/15 text-accent"><Palette /></p>
         <h2 className="font-semibold">{t("Тема")}</h2>
@@ -31,6 +32,6 @@ export default function Theme() {
           <span className="mt-2 flex items-center gap-2 px-1"><Moon className="size-5" /> {t("Тёмная")}</span>
         </button>
       </div>
-    </div>
+    </Card>
   );
 }
