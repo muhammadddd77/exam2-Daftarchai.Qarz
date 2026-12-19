@@ -20,13 +20,13 @@ export default function Folders() {
 
   return (
     <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="page-header">
         <h1 className="title">{t("Папки")}</h1>
         <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить папку")}</button>
       </div>
 
       {folders.length === 0 && <div className="card"><Empty icon={FolderIcon} text={t("Папок пока нет")} /></div>}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+      <div className="folder-grid">
         {folders.map((folder) => <FolderCard key={folder.id} folder={folder} debts={debts.filter((debt) => debt.folder_id === folder.id)} />)}
       </div>
 

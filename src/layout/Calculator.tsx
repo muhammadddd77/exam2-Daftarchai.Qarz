@@ -31,7 +31,6 @@ export default function Calculator({ onClose, onApply }: Props) {
     setIsNewNumber(true);
   }
 
-  // null means division by zero
   function getResult() {
     const second = textToNumber(text);
     if (first === null || operator === "") return second;

@@ -29,13 +29,13 @@ export default function Contacts() {
 
   return (
     <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="page-header">
         <h1 className="title">{t("Контакты")}</h1>
         <button onClick={() => setOpen(true)} className="button orange"><Plus /> {t("Добавить контакт")}</button>
       </div>
 
       <div className="card">
-        <div className="mb-5 grid gap-3 md:grid-cols-[3fr_1fr]">
+        <div className="contact-filters">
           <label className="search">
             <Search />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Поиск по имени")} />

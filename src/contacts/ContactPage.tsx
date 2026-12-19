@@ -27,7 +27,7 @@ export default function ContactPage() {
 
   return (
     <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="page-header">
         <h1 className="title min-w-0 break-words">{contact.name}</h1>
         <button onClick={() => setOpen(true)} className="button"><Plus /> {t("Добавить долг")}</button>
       </div>

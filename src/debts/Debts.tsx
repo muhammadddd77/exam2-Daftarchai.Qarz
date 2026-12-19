@@ -22,14 +22,14 @@ export default function Debts() {
     <div className="grid gap-4">
       {data && <Balance debts={debts} />}
 
-      <div className="grid items-start gap-4 xl:grid-cols-[1fr_18rem]">
+      <div className="debts-layout">
         <div className="card">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="page-header">
             <h1 className="title">{t("Активные долги")}</h1>
             <button onClick={() => setOpen(true)} className="button"><CircleDollarSign /> {t("Быстрый платёж")}</button>
           </div>
 
-          <div className="my-4 flex flex-wrap gap-2">
+          <div className="debt-tabs">
             <button onClick={() => setFilter("all")} className={filter === "all" ? "tab active" : "tab"}>{t("Все")}</button>
             <button onClick={() => setFilter("they_owe_me")} className={filter === "they_owe_me" ? "tab active" : "tab"}>{t("Мне должны")}</button>
             <button onClick={() => setFilter("i_owe_them")} className={filter === "i_owe_them" ? "tab active" : "tab"}>{t("Я должен")}</button>
