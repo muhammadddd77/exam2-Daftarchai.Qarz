@@ -18,16 +18,16 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
   const [addDebt, setAddDebt] = useState(false);
   const total = sumLeft(debts, "they_owe_me") - sumLeft(debts, "i_owe_them");
 
-  let color = "";
+  let totalClass = "contact-total";
   let sign = "";
   let label = "";
   if (total > 0) {
-    color = "text-green-600";
+    totalClass = "contact-total contact-total--plus";
     sign = "+";
     label = t("Мне должны");
   }
   if (total < 0) {
-    color = "text-red-500";
+    totalClass = "contact-total contact-total--minus";
     sign = "−";
     label = t("Я должен");
   }
@@ -44,19 +44,19 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
 
   return (
     <div className="row contact-row fade-in relative">
-      <Link to={"/contacts/" + contact.id} className="col-span-2 flex min-w-0 items-center gap-3 after:absolute after:inset-0 md:col-span-1">
+      <Link to={"/contacts/" + contact.id} className="row-with-icon row-with-icon--wide row-stretch">
         <p className={"avatar " + getAvatarColor(contact.name)}>{contact.name[0]}</p>
         <div className="min-w-0">
           <p className="truncate font-medium">{contact.name}</p>
           <p className="truncate text-sm text-slate-500">{contact.email}</p>
         </div>
       </Link>
-      <p className={"truncate " + (contact.phone ? "" : "hidden md:block")}>{contact.phone || "—"}</p>
+      <p className={contact.phone ? "truncate" : "truncate contact-cell--empty"}>{contact.phone || "—"}</p>
       <div className="min-w-0 text-right md:text-left">
-        <p className={"truncate font-semibold " + color}>{sign}{showMoney(Math.abs(total))}</p>
+        <p className={totalClass}>{sign}{showMoney(Math.abs(total))}</p>
         <p className="truncate text-sm text-slate-500">{label}</p>
       </div>
-      <p className={"truncate " + (contact.note ? "" : "hidden md:block")}>{contact.note || "—"}</p>
+      <p className={contact.note ? "truncate" : "truncate contact-cell--empty"}>{contact.note || "—"}</p>
       <div className="relative z-10 ml-auto">
         <Actions>
           <button onClick={() => setAddDebt(true)}><Banknote /> {t("Добавить долг")}</button>

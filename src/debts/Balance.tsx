@@ -18,12 +18,12 @@ export default function Balance({ debts }: { debts: Debt[] }) {
     <>
       <div className="pb-1">
         <p className="text-slate-500">{t("Чистый итог")}</p>
-        <p className="text-4xl font-semibold tracking-tight md:text-5xl"><CountUp value={data.outstanding.net_balance} /> <small className="text-xl font-normal tracking-normal text-slate-500">TJS</small></p>
+        <p className="big-amount"><CountUp value={data.outstanding.net_balance} /> <small className="big-amount-unit">TJS</small></p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <PeoplePie debts={theyOwe} title={t("Мне должны")} empty={t("Вам никто не должен")} icon={<ArrowDownLeft className="text-green-600" />} color="text-green-600" />
-        <PeoplePie debts={iOwe} title={t("Я должен")} empty={t("Вы никому не должны")} icon={<ArrowUpRight className="text-red-500" />} color="text-red-500" />
+        <PeoplePie debts={theyOwe} title={t("Мне должны")} empty={t("Вам никто не должен")} icon={<ArrowDownLeft className="text-green-600" />} color="color-plus" />
+        <PeoplePie debts={iOwe} title={t("Я должен")} empty={t("Вы никому не должны")} icon={<ArrowUpRight className="text-red-500" />} color="color-minus" />
       </div>
     </>
   );

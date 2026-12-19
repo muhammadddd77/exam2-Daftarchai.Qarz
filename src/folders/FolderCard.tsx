@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { ArrowRight, Folder as FolderIcon, SquarePen, Trash2 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -17,7 +18,6 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
   const iOwe = sumLeft(debts, "i_owe_them");
   const total = theyOwe - iOwe;
   const color = folder.color || "gray";
-  const totalColor = total < 0 ? "text-red-500" : "text-green-600";
   const greenPercent = theyOwe + iOwe > 0 ? (theyOwe / (theyOwe + iOwe)) * 100 : 0;
   const redPercent = theyOwe + iOwe > 0 ? 100 - greenPercent : 0;
 
@@ -32,15 +32,15 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
   }
 
   return (
-    <div className="card relative overflow-hidden">
-      <div style={{ background: color }} className="absolute inset-x-0 top-0 h-1.5"></div>
+    <div style={{ "--color": color } as CSSProperties} className="card relative overflow-hidden">
+      <div className="folder-stripe"></div>
 
       <div className="mb-5 flex items-center">
-        <div className="relative grid size-14 place-items-center overflow-hidden rounded-xl">
-          <div style={{ background: color }} className="absolute inset-0 opacity-15"></div>
+        <div className="folder-icon">
+          <div className="folder-icon-bg"></div>
           <FolderIcon fill={color} stroke="none" className="relative size-8" />
         </div>
-        <h2 className="subtitle mx-3 flex-1 truncate">{folder.name}</h2>
+        <h2 className="subtitle folder-title">{folder.name}</h2>
         <Actions>
           <button onClick={() => setOpen(true)}><SquarePen /> {t("Редактировать")}</button>
           <button onClick={onDelete} className="text-red-600"><Trash2 /> {t("Удалить")}</button>
@@ -48,19 +48,19 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
       </div>
 
       <p className="text-sm text-slate-500">{t("Чистый итог")}</p>
-      <p className={"text-3xl font-semibold " + totalColor}>{showMoney(total)}</p>
+      <p className={total < 0 ? "folder-total folder-total--minus" : "folder-total folder-total--plus"}>{showMoney(total)}</p>
 
-      <div className="mt-4 flex h-1.5 bg-slate-200">
-        <div style={{ width: greenPercent + "%" }} className="h-1.5 bg-green-600"></div>
-        <div style={{ width: redPercent + "%" }} className="h-1.5 bg-red-500"></div>
+      <div className="folder-bar">
+        <div style={{ "--percent": greenPercent + "%" } as CSSProperties} className="folder-bar-green"></div>
+        <div style={{ "--percent": redPercent + "%" } as CSSProperties} className="folder-bar-red"></div>
       </div>
 
-      <div className="mt-3 flex justify-between text-sm">
+      <div className="folder-sums">
         <p><span className="text-slate-500">{t("Мне должны")}</span><br /><b className="text-green-600">{showMoney(theyOwe)}</b></p>
         <p className="text-right"><span className="text-slate-500">{t("Я должен")}</span><br /><b className="text-red-500">{showMoney(0 - iOwe)}</b></p>
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-slate-200 pt-3">
+      <div className="folder-footer">
         <p className="text-sm text-slate-500">{t("Долги")}: <b className="text-main">{debts.length}</b></p>
         <Link to={"/debts?folder=" + folder.id} title={t("Долги")} className="icon-button"><ArrowRight /></Link>
       </div>

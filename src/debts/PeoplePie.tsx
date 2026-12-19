@@ -52,8 +52,8 @@ export default function PeoplePie({ debts, title, empty, icon, color }: Props) {
 
       {list.length === 0 && <p className="mt-4 text-slate-500">{empty}</p>}
       {list.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-5">
-          <svg viewBox="0 0 100 100" fill="none" style={{ strokeWidth: 50 }} className={"size-40 shrink-0 -rotate-90 " + color}>
+        <div className="pie-body">
+          <svg viewBox="0 0 100 100" fill="none" className={"pie-chart " + color}>
             {slices.map((slice, i) => (
               <circle
                 key={slice.id}
@@ -75,7 +75,7 @@ export default function PeoplePie({ debts, title, empty, icon, color }: Props) {
           <div className="min-w-52 flex-1">
             {slices.map((slice, i) => (
               <div key={slice.id} onMouseEnter={() => setActive(slice.id)} onMouseLeave={() => setActive("")} className={active === slice.id ? "person active" : "person"}>
-                <span style={{ opacity: shades[i] }} className={"size-2.5 rounded-full bg-current " + color}></span>
+                <span style={{ opacity: shades[i] }} className={"pie-dot " + color}></span>
                 <p className="flex-1 truncate">{slice.name}</p>
                 <b className="font-medium">{showNumber(slice.sum)}</b>
                 <p className="w-10 text-right text-slate-500">{Math.round(slice.percent)}%</p>

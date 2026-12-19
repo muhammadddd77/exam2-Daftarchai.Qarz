@@ -14,12 +14,8 @@ export default function ArchiveRow({ debt }: { debt: Debt }) {
   const queryClient = useQueryClient();
   const [edit, setEdit] = useState(false);
 
-  let amountColor = "text-red-600";
-  let sign = "−";
-  if (debt.direction === "they_owe_me") {
-    amountColor = "text-green-700";
-    sign = "+";
-  }
+  const isOwedToMe = debt.direction === "they_owe_me";
+  const sign = isOwedToMe ? "+" : "−";
 
   const restore = useMutation({
     mutationFn: async () => {
@@ -44,16 +40,16 @@ export default function ArchiveRow({ debt }: { debt: Debt }) {
 
   return (
     <div className="row fade-in relative">
-      <Link to={"/debts/" + debt.id} className="flex min-w-0 items-center gap-3 after:absolute after:inset-0">
+      <Link to={"/debts/" + debt.id} className="row-with-icon row-stretch">
         <p className="avatar light">{debt.contact_name[0]}</p>
         <div className="min-w-0">
           <p className="truncate font-medium">{debt.contact_name}</p>
           <p className="text-sm text-slate-500">{showDate(debt.created_at)}</p>
         </div>
       </Link>
-      <p className={"truncate text-right font-semibold md:text-left " + amountColor}>{sign}{showMoney(debt.amount)}</p>
-      <p className="pill justify-self-start bg-slate-200 text-slate-500"><CircleCheck className="size-4" /> {t("Закрыто")}</p>
-      <div className="relative z-10 flex min-w-0 items-center justify-end gap-2 md:justify-between">
+      <p className={isOwedToMe ? "archive-amount archive-amount--plus" : "archive-amount archive-amount--minus"}>{sign}{showMoney(debt.amount)}</p>
+      <p className="pill pill--closed"><CircleCheck className="size-4" /> {t("Закрыто")}</p>
+      <div className="archive-actions">
         <p className="truncate text-slate-500">{debt.description || "—"}</p>
         <Actions>
           <button onClick={() => setEdit(true)}><SquarePen /> {t("Редактировать")}</button>

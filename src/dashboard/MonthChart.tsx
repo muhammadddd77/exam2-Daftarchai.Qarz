@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { showNumber, sumMonth } from "../lib/format";
 import type { Debt } from "../types";
@@ -22,7 +23,7 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
 
   return (
     <div className="card h-full">
-      <div className="flex items-center justify-between gap-3">
+      <div className="card-header">
         <h2 className="subtitle">{t("Обзор долгов по месяцам")}</h2>
         <select value={year} onChange={(e) => setYear(Number(e.target.value))} title={t("Год")} className="mt-0 w-auto py-1.5">
           <option>{thisYear}</option>
@@ -33,11 +34,11 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
 
       <div className="mt-4">
         {months.map((month) => (
-          <div key={month.name} className="grid grid-cols-[5.5rem_1fr_6rem] items-center gap-3 border-t border-slate-200 py-2">
+          <div key={month.name} className="month-row">
             <p className="truncate text-slate-500 first-letter:uppercase">{month.name}</p>
             <div className="grid gap-1.5">
-              <div className="h-1.5 bg-slate-200"><div className="h-1.5 bg-green-600" style={{ width: (month.theyOwe / max) * 100 + "%" }}></div></div>
-              <div className="h-1.5 bg-slate-200"><div className="h-1.5 bg-red-500" style={{ width: (month.iOwe / max) * 100 + "%" }}></div></div>
+              <div className="month-bar"><div className="month-bar-green" style={{ "--percent": (month.theyOwe / max) * 100 + "%" } as CSSProperties}></div></div>
+              <div className="month-bar"><div className="month-bar-red" style={{ "--percent": (month.iOwe / max) * 100 + "%" } as CSSProperties}></div></div>
             </div>
             <div className="text-right text-sm">
               <p className="font-medium text-green-600">{showNumber(month.theyOwe)}</p>
@@ -47,7 +48,7 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
         ))}
       </div>
 
-      <div className="mt-4 flex gap-6 text-sm text-slate-500">
+      <div className="month-legend">
         <p className="flex items-center gap-2"><span className="size-2.5 bg-green-600"></span> {t("Мне должны")}</p>
         <p className="flex items-center gap-2"><span className="size-2.5 bg-red-500"></span> {t("Я должен")}</p>
       </div>
