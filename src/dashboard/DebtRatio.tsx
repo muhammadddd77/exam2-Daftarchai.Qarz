@@ -1,6 +1,6 @@
 import { ArrowDownLeft, ArrowUpRight, ChartPie } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { showNumber } from "../lib/format";
+import { getPercent, showNumber } from "../lib/format";
 import GaugeChart from "../design/charts/GaugeChart";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
@@ -8,8 +8,7 @@ import Card from "../design/components/Card";
 export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: number }) {
   const { t } = useTranslation();
   const all = theyOwe + iOwe;
-  let percent = 0;
-  if (all > 0) percent = Math.round((theyOwe / all) * 100);
+  const percent = Math.round(getPercent(theyOwe, all));
 
   return (
     <Card className="flex flex-col gap-1 lg:self-start">

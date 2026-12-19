@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { getPercent } from "../lib/format";
 import type { Summary } from "../types";
 import Card from "../design/components/Card";
 import ProgressBar from "../design/components/ProgressBar";
@@ -6,8 +7,7 @@ import ProgressBar from "../design/components/ProgressBar";
 export default function Counts({ summary }: { summary: Summary }) {
   const { t } = useTranslation();
 
-  let paidPercent = 0;
-  if (summary.counts.total > 0) paidPercent = (summary.counts.paid / summary.counts.total) * 100;
+  const paidPercent = getPercent(summary.counts.paid, summary.counts.total);
 
   return (
     <Card className="h-full">

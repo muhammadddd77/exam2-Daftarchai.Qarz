@@ -17,6 +17,15 @@ export function sumLeft(debts: Debt[], direction: string) {
   return sum;
 }
 
+export function getNet(debts: Debt[]) {
+  return sumLeft(debts, "they_owe_me") - sumLeft(debts, "i_owe_them");
+}
+
+export function getPercent(part: number, total: number) {
+  if (total <= 0) return 0;
+  return (part / total) * 100;
+}
+
 export function sumMonth(debts: Debt[], month: Date, direction: string) {
   let sum = 0;
   for (const debt of debts) {

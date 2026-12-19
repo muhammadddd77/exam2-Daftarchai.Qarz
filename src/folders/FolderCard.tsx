@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { deleteFolder } from "../api/folders";
 import Actions from "../layout/Actions";
-import { showMoney, sumLeft } from "../lib/format";
+import { getNet, getPercent, showMoney, sumLeft } from "../lib/format";
 import type { Debt, Folder } from "../types";
 import FolderForm from "./FolderForm";
 import { showToast } from "../design/components/toast";
@@ -17,12 +17,12 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
   const [open, setOpen] = useState(false);
   const theyOwe = sumLeft(debts, "they_owe_me");
   const iOwe = sumLeft(debts, "i_owe_them");
-  const total = theyOwe - iOwe;
+  const total = getNet(debts);
   const color = folder.color || "gray";
   let greenPercent = 0;
   let redPercent = 0;
   if (theyOwe + iOwe > 0) {
-    greenPercent = (theyOwe / (theyOwe + iOwe)) * 100;
+    greenPercent = getPercent(theyOwe, theyOwe + iOwe);
     redPercent = 100 - greenPercent;
   }
 

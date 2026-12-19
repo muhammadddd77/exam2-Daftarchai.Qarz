@@ -2,7 +2,7 @@ import { Folder as FolderIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getFolders } from "../api/folders";
-import { showNumber, sumLeft } from "../lib/format";
+import { getNet, showNumber } from "../lib/format";
 import type { Debt, Folder } from "../types";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
@@ -13,7 +13,7 @@ export default function FolderTotals({ debts }: { debts: Debt[] }) {
 
   function getTotal(id: string) {
     const list = debts.filter((debt) => debt.folder_id === id);
-    return sumLeft(list, "they_owe_me") - sumLeft(list, "i_owe_them");
+    return getNet(list);
   }
 
   return (

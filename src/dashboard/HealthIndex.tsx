@@ -1,6 +1,6 @@
 import { CircleCheck, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { isLate } from "../lib/format";
+import { getPercent, isLate } from "../lib/format";
 import type { Debt } from "../types";
 import GaugeChart from "../design/charts/GaugeChart";
 import Card from "../design/components/Card";
@@ -10,7 +10,7 @@ export default function HealthIndex({ debts }: { debts: Debt[] }) {
   const late = debts.filter((debt) => isLate(debt.due_date)).length;
 
   let percent = 100;
-  if (debts.length > 0) percent = Math.round(((debts.length - late) / debts.length) * 100);
+  if (debts.length > 0) percent = Math.round(getPercent(debts.length - late, debts.length));
 
   return (
     <Card className="flex flex-col">

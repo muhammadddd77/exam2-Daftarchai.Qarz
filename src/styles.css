@@ -479,16 +479,6 @@ html:not(.dark) {
   display: none;
 }
 
-.pill--user {
-  background: var(--color-slate-200);
-  color: var(--color-slate-600);
-}
-
-.pill--owner {
-  background: var(--color-ink);
-  color: white;
-}
-
 @media (min-width: 768px) {
   .contact-filters {
     grid-template-columns: 3fr 1fr;
@@ -515,12 +505,6 @@ html:not(.dark) {
 
 .archive-amount--minus {
   color: var(--color-red-600);
-}
-
-.pill--closed {
-  justify-self: start;
-  background: var(--color-slate-200);
-  color: var(--color-slate-500);
 }
 
 .archive-actions {

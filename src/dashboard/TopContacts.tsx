@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { getContacts } from "../api/contacts";
-import { showNumber, sumLeft } from "../lib/format";
+import { getNet, showNumber } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import EmptyState from "../design/components/EmptyState";
 import Card from "../design/components/Card";
@@ -16,9 +16,7 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
   const top = [];
   for (const contact of contacts) {
     const list = debts.filter((debt) => debt.contact_id === contact.id);
-    const theyOweMe = sumLeft(list, "they_owe_me");
-    const iOweThem = sumLeft(list, "i_owe_them");
-    const total = theyOweMe - iOweThem;
+    const total = getNet(list);
     if (total !== 0) top.push({ id: contact.id, name: contact.name, total: total });
   }
   top.sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
