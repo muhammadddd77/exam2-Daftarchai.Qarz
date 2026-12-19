@@ -11,15 +11,15 @@ export default function Overview({ debts, summary }: { debts: Debt[]; summary: S
   const names: string[] = [];
   const theyOwe: number[] = [];
   const iOwe: number[] = [];
-  const difference: number[] = [];
 
   for (let i = 0; i < 12; i++) {
     const month = new Date(today.getFullYear(), today.getMonth() - 11 + i);
     names.push(month.toLocaleDateString(i18n.language, { month: "short" }).slice(0, 3));
     theyOwe.push(sumMonth(debts, month, "they_owe_me"));
     iOwe.push(sumMonth(debts, month, "i_owe_them"));
-    difference.push(theyOwe[i] - iOwe[i]);
   }
+
+  const difference = theyOwe.map((sum, i) => sum - iOwe[i]);
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">

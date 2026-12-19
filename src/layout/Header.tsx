@@ -24,7 +24,7 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const canFullscreen = Boolean(document.documentElement.requestFullscreen);
+  const canFullscreen = "requestFullscreen" in document.documentElement;
 
   useEffect(() => {
     function handleChange() {
@@ -40,12 +40,10 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
     else document.documentElement.requestFullscreen();
   }
 
-  let fullscreenLabel = t("На весь экран");
-  if (isFullscreen) fullscreenLabel = t("Выйти из полноэкранного режима");
+  const fullscreenLabel = isFullscreen ? t("Выйти из полноэкранного режима") : t("На весь экран");
 
-  let title = titles[pathname] || "";
+  let title = titles["/" + pathname.split("/")[1]] || "";
   if (pathname.startsWith("/debts/")) title = "Долг";
-  if (pathname.startsWith("/contacts/")) title = "Контакты";
 
   return (
     <>

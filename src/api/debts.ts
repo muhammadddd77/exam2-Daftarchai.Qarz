@@ -1,5 +1,5 @@
 import { countPaid } from "../lib/format";
-import type { Contact, Debt, LastPayment } from "../types";
+import type { Contact, LastPayment } from "../types";
 import { axiosRequest } from "./axios";
 import { getContacts } from "./contacts";
 
@@ -9,8 +9,7 @@ export async function getSummary() {
 }
 
 export async function getDebts() {
-  const { data } = await axiosRequest.get("/debts");
-  const debts: Debt[] = data;
+  const { data: debts } = await axiosRequest.get("/debts");
   const contacts: Contact[] = await getContacts();
 
   for (const debt of debts) {
@@ -55,9 +54,7 @@ export async function getLastPayments() {
   for (const debt of debts) {
     if (debt.status === "pending") continue;
     const payments = await getPayments(debt.id);
-    for (const payment of payments) {
-      list.push({ ...payment, debt: debt });
-    }
+    for (const payment of payments) list.push({ ...payment, debt });
   }
 
   list.sort((a, b) => new Date(b.paid_at).getTime() - new Date(a.paid_at).getTime());

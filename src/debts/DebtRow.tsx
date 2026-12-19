@@ -8,32 +8,23 @@ export default function DebtRow({ debt }: { debt: Debt }) {
   const { t } = useTranslation();
   const percent = Math.round((debt.left / debt.amount) * 100);
 
-  let sign = "+";
-  let amountColor = "text-green-600";
-  let circleColor = "var(--color-green-600)";
-  let status = "Мне должны";
-  let statusColor = "bg-green-100 text-green-700";
-  let dateColor = "text-slate-500";
+  const isOwedToMe = debt.direction === "they_owe_me";
+  const sign = isOwedToMe ? "+" : "−";
+  const amountColor = isOwedToMe ? "text-green-600" : "text-red-500";
+  const circleColor = isOwedToMe ? "var(--color-green-600)" : "var(--color-red-500)";
+  const circle = "conic-gradient(" + circleColor + " " + percent + "%, var(--color-slate-200) 0)";
 
-  if (debt.direction === "i_owe_them") {
-    sign = "−";
-    amountColor = "text-red-500";
-    circleColor = "var(--color-red-500)";
-    status = "Я должен";
-    statusColor = "bg-red-100 text-red-600";
-  }
-  if (isLate(debt.due_date)) {
+  let status = isOwedToMe ? "Мне должны" : "Я должен";
+  let statusColor = isOwedToMe ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600";
+  let dateColor = "text-slate-500";
+  if (debt.status === "paid") {
+    status = "Оплачен";
+    statusColor = "bg-slate-100 text-slate-600";
+  } else if (isLate(debt.due_date)) {
     status = "Просрочен";
     statusColor = "bg-amber-100 text-amber-700";
     dateColor = "font-medium text-amber-700";
   }
-  if (debt.status === "paid") {
-    status = "Оплачен";
-    statusColor = "bg-slate-100 text-slate-600";
-    dateColor = "text-slate-500";
-  }
-
-  const circle = "conic-gradient(" + circleColor + " " + percent + "%, var(--color-slate-200) 0)";
 
   return (
     <div className="row">

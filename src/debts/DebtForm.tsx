@@ -23,8 +23,7 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
   const { data: contacts = [] } = useQuery<Contact[]>({ queryKey: ["contacts"], queryFn: getContacts });
   const { data: folders } = useQuery<Folder[]>({ queryKey: ["folders"], queryFn: getFolders });
 
-  let paid = 0;
-  if (debt) paid = Number((debt.amount - debt.left).toFixed(2));
+  const paid = debt ? Number((debt.amount - debt.left).toFixed(2)) : 0;
 
   const { register, handleSubmit, setValue, formState: { errors } } = useForm({
     resolver: zodResolver(debtSchema),
@@ -38,13 +37,8 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
     },
   });
 
-  async function save(form: DebtFormData) {
-    if (debt) await editDebt(debt, form);
-    else await addDebt(form);
-  }
-
   const mutation = useMutation({
-    mutationFn: save,
+    mutationFn: (form: DebtFormData) => (debt ? editDebt(debt, form) : addDebt(form)),
     onSuccess: onClose,
     onSettled: () => queryClient.invalidateQueries(),
   });

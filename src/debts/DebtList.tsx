@@ -28,20 +28,13 @@ export default function DebtList({ debts, archive }: { debts: Debt[]; archive?: 
   });
 
   if (sort === "amount") list.sort((a, b) => b.amount - a.amount);
-  if (sort === "date") {
-    list.sort((a, b) => {
-      const first = a.due_date || "9999";
-      const second = b.due_date || "9999";
-      return first.localeCompare(second);
-    });
-  }
+  if (sort === "date") list.sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
 
   function download() {
     let text = "\uFEFF";
     for (const debt of list) {
-      let amount = debt.amount;
-      if (debt.direction === "i_owe_them") amount = -debt.amount;
-      text = text + debt.contact_name + ";" + amount + ";" + showDate(debt.due_date) + "\n";
+      const amount = debt.direction === "i_owe_them" ? -debt.amount : debt.amount;
+      text += debt.contact_name + ";" + amount + ";" + showDate(debt.due_date) + "\n";
     }
 
     const link = document.createElement("a");

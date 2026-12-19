@@ -23,14 +23,11 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
     },
   });
 
-  async function save(form: ContactFormData) {
-    const data = { ...form, email: form.email || undefined, folder_id: form.folder_id || null };
-    if (contact) await patchContact(contact.id, data);
-    else await postContact(data);
-  }
-
   const mutation = useMutation({
-    mutationFn: save,
+    mutationFn: (form: ContactFormData) => {
+      const data = { ...form, email: form.email || undefined, folder_id: form.folder_id || null };
+      return contact ? patchContact(contact.id, data) : postContact(data);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries();
       onClose();
