@@ -1,57 +1,109 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { showNumber, sumMonth } from "../../lib/format";
+import { showMoney, showNumber, sumMonth } from "../../lib/format";
 import type { Debt } from "../../types";
+import Card from "../components/Card";
+
+type Month = { short: string; full: string; theyOwe: number; iOwe: number };
 
 export default function MonthlyBars({ debts }: { debts: Debt[] }) {
   const { t, i18n } = useTranslation();
-  const thisYear = new Date().getFullYear();
+  const now = new Date();
+  const thisYear = now.getFullYear();
   const [year, setYear] = useState(thisYear);
+  const [picked, setPicked] = useState(-1);
 
-  const months = [];
+  const months: Month[] = [];
   let max = 1;
+  let yearTheyOwe = 0;
+  let yearIOwe = 0;
   for (let i = 0; i < 12; i++) {
     const date = new Date(year, i);
-    const name = date.toLocaleDateString(i18n.language, { month: "long" });
+    const short = date.toLocaleDateString(i18n.language, { month: "short" }).replace(".", "").slice(0, 3);
+    const full = date.toLocaleDateString(i18n.language, { month: "long", year: "numeric" });
     const theyOwe = sumMonth(debts, date, "they_owe_me");
     const iOwe = sumMonth(debts, date, "i_owe_them");
     if (theyOwe > max) max = theyOwe;
     if (iOwe > max) max = iOwe;
-    months.push({ name, theyOwe, iOwe });
+    yearTheyOwe = yearTheyOwe + theyOwe;
+    yearIOwe = yearIOwe + iOwe;
+    months.push({ short, full, theyOwe, iOwe });
+  }
+
+  let current = -1;
+  if (year === thisYear) current = now.getMonth();
+
+  let shownIndex = picked;
+  if (shownIndex < 0) shownIndex = current >= 0 ? current : 11;
+  const shown = months[shownIndex];
+
+  function getClass(index: number) {
+    let name = "bars-col";
+    if (index === current) name = name + " bars-col--now";
+    if (index === shownIndex) name = name + " bars-col--picked";
+    if (months[index].theyOwe === 0 && months[index].iOwe === 0) name = name + " bars-col--empty";
+    return name;
   }
 
   return (
-    <div className="card h-full">
-      <div className="card-header">
-        <h2 className="subtitle">{t("Обзор долгов по месяцам")}</h2>
-        <select value={year} onChange={(e) => setYear(Number(e.target.value))} title={t("Год")} className="mt-0 w-auto py-1.5">
-          <option>{thisYear}</option>
-          <option>{thisYear - 1}</option>
-          <option>{thisYear - 2}</option>
-        </select>
-      </div>
-
-      <div className="mt-4">
-        {months.map((month) => (
-          <div key={month.name} title={month.name + ": " + showNumber(month.theyOwe) + " / " + showNumber(month.iOwe)} className="month-row">
-            <p className="truncate text-slate-500 first-letter:uppercase">{month.name}</p>
-            <div className="grid gap-1.5">
-              <div className="month-bar"><div className="month-bar-green" style={{ "--percent": (month.theyOwe / max) * 100 + "%" } as CSSProperties}></div></div>
-              <div className="month-bar"><div className="month-bar-red" style={{ "--percent": (month.iOwe / max) * 100 + "%" } as CSSProperties}></div></div>
-            </div>
-            <div className="text-right text-sm">
-              <p className="font-medium text-green-600">{showNumber(month.theyOwe)}</p>
-              <p className="font-medium text-red-500">{showNumber(month.iOwe)}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="month-legend">
+    <Card title={t("Обзор долгов по месяцам")} action={
+      <select value={year} onChange={(e) => { setYear(Number(e.target.value)); setPicked(-1); }} title={t("Год")} aria-label={t("Год")} className="mt-0 w-auto py-1.5">
+        <option>{thisYear}</option>
+        <option>{thisYear - 1}</option>
+        <option>{thisYear - 2}</option>
+      </select>
+    }>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-500">
         <p className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-green-600"></span> {t("Мне должны")}</p>
         <p className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-red-500"></span> {t("Я должен")}</p>
       </div>
-    </div>
+
+      <div className="bars-tip" aria-live="polite">
+        <b className="first-letter:uppercase">{shown.full}</b>
+        <span className="text-green-600">{t("Мне должны")}: {showMoney(shown.theyOwe)}</span>
+        <span className="text-red-500">{t("Я должен")}: {showMoney(shown.iOwe)}</span>
+        <span>{t("Разница")}: {showMoney(shown.theyOwe - shown.iOwe)}</span>
+      </div>
+
+      <div className="bars-scroll">
+        <div className="bars">
+          {months.map((month, index) => (
+            <button
+              key={index}
+              onClick={() => setPicked(index)}
+              onMouseEnter={() => setPicked(index)}
+              onFocus={() => setPicked(index)}
+              aria-label={month.full + ", " + t("Мне должны") + " " + showNumber(month.theyOwe) + ", " + t("Я должен") + " " + showNumber(month.iOwe)}
+              className={getClass(index)}
+            >
+              <span className="bars-pair">
+                <span className="bar bar--green" style={{ "--height": (month.theyOwe / max) * 100 + "%" } as CSSProperties}></span>
+                <span className="bar bar--red" style={{ "--height": (month.iOwe / max) * 100 + "%" } as CSSProperties}></span>
+              </span>
+              <span className="bars-label">{month.short}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="bars-total">
+        <p>{t("Итого за год")}</p>
+        <p className="text-green-600">{t("Мне должны")}: <b>{showMoney(yearTheyOwe)}</b></p>
+        <p className="text-red-500">{t("Я должен")}: <b>{showMoney(yearIOwe)}</b></p>
+      </div>
+
+      <table className="sr-only">
+        <caption>{t("Обзор долгов по месяцам")} {year}</caption>
+        <thead>
+          <tr><th>{t("Месяц")}</th><th>{t("Мне должны")}</th><th>{t("Я должен")}</th></tr>
+        </thead>
+        <tbody>
+          {months.map((month) => (
+            <tr key={month.full}><td>{month.full}</td><td>{showNumber(month.theyOwe)}</td><td>{showNumber(month.iOwe)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
   );
 }

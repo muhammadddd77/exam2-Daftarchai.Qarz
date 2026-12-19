@@ -159,5 +159,8 @@
   "Удалено": "Deleted",
   "Долг закрыт": "Debt closed",
   "Платёж добавлен": "Payment added",
-  "Сбросить фильтры": "Reset filters"
+  "Сбросить фильтры": "Reset filters",
+  "Месяц": "Month",
+  "Разница": "Difference",
+  "Итого за год": "Year total"
 }
