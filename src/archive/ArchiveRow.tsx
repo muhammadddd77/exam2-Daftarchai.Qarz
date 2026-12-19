@@ -8,6 +8,7 @@ import DebtForm from "../debts/DebtForm";
 import Actions from "../layout/Actions";
 import { showDate, showMoney } from "../lib/format";
 import type { Debt } from "../types";
+import { showToast } from "../design/components/toast";
 
 export default function ArchiveRow({ debt }: { debt: Debt }) {
   const { t } = useTranslation();
@@ -24,13 +25,19 @@ export default function ArchiveRow({ debt }: { debt: Debt }) {
       if (payments.length > 0) status = "partial";
       await patchDebt(debt.id, { status });
     },
-    onSuccess: () => queryClient.invalidateQueries(),
+    onSuccess: () => {
+      queryClient.invalidateQueries();
+      showToast(t("Сохранено"));
+    },
     onError: () => alert(t("Не удалось сохранить")),
   });
 
   const remove = useMutation({
     mutationFn: deleteDebt,
-    onSuccess: () => queryClient.invalidateQueries(),
+    onSuccess: () => {
+      queryClient.invalidateQueries();
+      showToast(t("Удалено"));
+    },
     onError: () => alert(t("Не удалось удалить")),
   });
 

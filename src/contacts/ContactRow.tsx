@@ -10,6 +10,7 @@ import { showMoney, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import ContactForm from "./ContactForm";
 import getAvatarColor from "./avatarColor";
+import { showToast } from "../design/components/toast";
 
 export default function ContactRow({ contact, debts }: { contact: Contact; debts: Debt[] }) {
   const { t } = useTranslation();
@@ -34,7 +35,10 @@ export default function ContactRow({ contact, debts }: { contact: Contact; debts
 
   const mutation = useMutation({
     mutationFn: deleteContact,
-    onSuccess: () => queryClient.invalidateQueries(),
+    onSuccess: () => {
+      queryClient.invalidateQueries();
+      showToast(t("Удалено"));
+    },
     onError: () => alert(t("Не удалось удалить")),
   });
 

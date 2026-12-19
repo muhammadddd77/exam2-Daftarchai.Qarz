@@ -5,6 +5,7 @@ import { patchContact, postContact } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import Modal from "../design/components/Modal";
 import type { Contact, Folder } from "../types";
+import { showToast } from "../design/components/toast";
 
 type ContactFormData = { name: string; phone: string; email: string; note: string; folder_id: string };
 
@@ -32,6 +33,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
     onSuccess: () => {
       queryClient.invalidateQueries();
       onClose();
+      showToast(t("Сохранено"));
     },
   });
 

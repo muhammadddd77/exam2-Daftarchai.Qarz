@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { patchFolder, postFolder } from "../api/folders";
 import Modal from "../design/components/Modal";
 import type { Folder } from "../types";
+import { showToast } from "../design/components/toast";
 
 export default function FolderForm({ folder, onClose }: { folder?: Folder; onClose: () => void }) {
   const { t } = useTranslation();
@@ -23,6 +24,7 @@ export default function FolderForm({ folder, onClose }: { folder?: Folder; onClo
     onSuccess: () => {
       queryClient.invalidateQueries();
       onClose();
+      showToast(t("Сохранено"));
     },
   });
 

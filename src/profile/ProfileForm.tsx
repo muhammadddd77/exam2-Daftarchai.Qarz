@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { patchUser } from "../api/user";
 import Modal from "../design/components/Modal";
 import type { User } from "../types";
+import { showToast } from "../design/components/toast";
 
 export default function ProfileForm({ user, onClose }: { user: User; onClose: () => void }) {
   const { t } = useTranslation();
@@ -15,6 +16,7 @@ export default function ProfileForm({ user, onClose }: { user: User; onClose: ()
     onSuccess: () => {
       queryClient.invalidateQueries();
       onClose();
+      showToast(t("Сохранено"));
     },
   });
 

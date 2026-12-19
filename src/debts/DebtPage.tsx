@@ -5,6 +5,7 @@ import { deleteDebt, getDebts } from "../api/debts";
 import type { Debt } from "../types";
 import DebtRow from "./DebtRow";
 import Payments from "./Payments";
+import { showToast } from "../design/components/toast";
 
 export default function DebtPage() {
   const { t } = useTranslation();
@@ -17,6 +18,7 @@ export default function DebtPage() {
     mutationFn: deleteDebt,
     onSuccess: () => {
       navigate("/debts");
+      showToast(t("Удалено"));
       queryClient.invalidateQueries();
     },
     onError: () => alert(t("Не удалось удалить")),

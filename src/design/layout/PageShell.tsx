@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Outlet } from "react-router";
 import AddButton from "../../layout/AddButton";
+import Toaster from "../components/Toaster";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
@@ -21,6 +22,7 @@ export default function PageShell() {
       </div>
 
       <AddButton />
+      <Toaster />
     </div>
   );
 }

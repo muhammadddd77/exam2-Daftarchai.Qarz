@@ -9,6 +9,7 @@ import Actions from "../layout/Actions";
 import { showMoney, sumLeft } from "../lib/format";
 import type { Debt, Folder } from "../types";
 import FolderForm from "./FolderForm";
+import { showToast } from "../design/components/toast";
 
 export default function FolderCard({ folder, debts }: { folder: Folder; debts: Debt[] }) {
   const { t } = useTranslation();
@@ -27,7 +28,10 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
 
   const mutation = useMutation({
     mutationFn: deleteFolder,
-    onSuccess: () => queryClient.invalidateQueries(),
+    onSuccess: () => {
+      queryClient.invalidateQueries();
+      showToast(t("Удалено"));
+    },
     onError: () => alert(t("Не удалось удалить")),
   });
 

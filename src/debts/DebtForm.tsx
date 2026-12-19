@@ -13,6 +13,7 @@ import { inputDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";
 import { addDebt, editDebt } from "./saveDebt";
 import { debtSchema, type DebtFormData } from "./schema";
+import { showToast } from "../design/components/toast";
 
 type Props = { debt?: Debt; direction?: string; name?: string; amount?: number; onClose: () => void };
 
@@ -39,7 +40,10 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
 
   const mutation = useMutation({
     mutationFn: (form: DebtFormData) => (debt ? editDebt(debt, form) : addDebt(form)),
-    onSuccess: onClose,
+    onSuccess: () => {
+      showToast(t("Сохранено"));
+      onClose();
+    },
     onSettled: () => queryClient.invalidateQueries(),
   });
 

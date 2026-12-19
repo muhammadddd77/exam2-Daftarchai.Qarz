@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { postPayment } from "../api/debts";
 import AmountCalc from "../layout/AmountCalc";
 import { inputDate, showMoney } from "../lib/format";
+import { showToast } from "../design/components/toast";
 
 type PaymentFormData = { amount: number; note: string; paid_at: string };
 
@@ -18,6 +19,7 @@ export default function PaymentForm({ id, left, onSave }: { id: string; left: nu
     onSuccess: () => {
       queryClient.invalidateQueries();
       reset();
+      showToast(t("Платёж добавлен"));
       if (onSave) onSave();
     },
   });

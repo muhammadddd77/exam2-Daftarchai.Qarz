@@ -5,6 +5,7 @@ import { patchDebt } from "../api/debts";
 import AmountCalc from "../layout/AmountCalc";
 import { showMoney } from "../lib/format";
 import type { Debt } from "../types";
+import { showToast } from "../design/components/toast";
 
 export default function IncreaseForm({ debt, onSave }: { debt: Debt; onSave: () => void }) {
   const { t } = useTranslation();
@@ -15,6 +16,7 @@ export default function IncreaseForm({ debt, onSave }: { debt: Debt; onSave: () 
     mutationFn: (amount: number) => patchDebt(debt.id, { amount: Number((debt.amount + amount).toFixed(2)) }),
     onSuccess: () => {
       queryClient.invalidateQueries();
+      showToast(t("Сохранено"));
       onSave();
     },
   });

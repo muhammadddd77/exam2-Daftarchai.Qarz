@@ -2,21 +2,25 @@ import { CircleCheck } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { patchDebt } from "../api/debts";
+import useEscape from "../design/components/useEscape";
+import { showToast } from "../design/components/toast";
 
 export default function CloseDebt({ id, onClose }: { id: string; onClose: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  useEscape(onClose);
 
   const mutation = useMutation({
     mutationFn: () => patchDebt(id, { status: "paid" }),
     onSuccess: () => {
       queryClient.invalidateQueries();
       onClose();
+      showToast(t("Долг закрыт"));
     },
   });
 
   return (
-    <div className="modal center">
+    <div className="modal center" role="dialog" aria-modal="true" aria-label={t("Закрыть долг")}>
       <div className="grid w-full max-w-lg gap-4 rounded-2xl bg-card p-6 text-center">
         <p className="mx-auto rounded-full bg-green-100 p-5 text-green-600"><CircleCheck /></p>
         <h2 className="subtitle">{t("Закрыть долг")}</h2>

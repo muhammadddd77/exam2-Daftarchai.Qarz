@@ -154,5 +154,10 @@
   "Выйти из полноэкранного режима": "Exit fullscreen",
   "Закрыто": "Closed",
   "Восстановить": "Restore",
-  "Здесь появятся закрытые долги": "Closed debts will appear here"
+  "Здесь появятся закрытые долги": "Closed debts will appear here",
+  "Сохранено": "Saved",
+  "Удалено": "Deleted",
+  "Долг закрыт": "Debt closed",
+  "Платёж добавлен": "Payment added",
+  "Сбросить фильтры": "Reset filters"
 }
