@@ -1,11 +1,11 @@
-import { UserRound } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
+import { LogOut, UserRound } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { getUser } from "../api/user";
+import { clearTokens } from "../api/axios";
+import { getUser, logout } from "../api/user";
 import ThemeSwitch from "../theme/ThemeSwitch";
 import type { User } from "../types";
-import Logout from "./Logout";
 import Button from "../design/components/Button";
 
 export default function Account() {
@@ -31,4 +31,18 @@ export default function Account() {
       </div>
     </>
   );
+}
+
+export function Logout() {
+  const { t } = useTranslation();
+
+  const mutation = useMutation({
+    mutationFn: logout,
+    onSettled: () => {
+      clearTokens();
+      window.location.href = "/login";
+    },
+  });
+
+  return <Button type="button" onClick={() => mutation.mutate()} color="red"><LogOut /> {t("Выйти")}</Button>;
 }

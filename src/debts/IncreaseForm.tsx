@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { patchDebt } from "../api/debts";
-import AmountCalc from "../layout/AmountCalc";
+import { AmountCalc } from "../layout/Calculator";
 import { showMoney } from "../lib/format";
 import type { Debt } from "../types";
 import { showToast } from "../design/components/toast";

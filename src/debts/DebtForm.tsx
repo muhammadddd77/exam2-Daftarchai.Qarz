@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { getContacts } from "../api/contacts";
 import { getFolders } from "../api/folders";
 import FolderForm from "../folders/FolderForm";
-import AmountCalc from "../layout/AmountCalc";
+import { AmountCalc } from "../layout/Calculator";
 import Modal from "../design/components/Modal";
 import { inputDate } from "../lib/format";
 import type { Contact, Debt, Folder } from "../types";

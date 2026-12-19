@@ -9,9 +9,16 @@ import Actions from "../layout/Actions";
 import { showMoney, sumLeft } from "../lib/format";
 import type { Contact, Debt } from "../types";
 import ContactForm from "./ContactForm";
-import getAvatarColor from "./avatarColor";
 import { showToast } from "../design/components/toast";
 import Avatar from "../design/components/Avatar";
+
+function getAvatarColor(name: string) {
+  let sum = 0;
+  for (const letter of name) {
+    sum = sum + letter.charCodeAt(0);
+  }
+  return "avatar-" + ((sum % 6) + 1);
+}
 
 export default function ContactRow({ contact, debts }: { contact: Contact; debts: Debt[] }) {
   const { t } = useTranslation();
