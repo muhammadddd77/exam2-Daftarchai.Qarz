@@ -2,15 +2,15 @@ import { Archive, Banknote, ChevronRight, Folder, LayoutDashboard, UserRound, Us
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
-import { getUser } from "../api/user";
-import type { User } from "../types";
+import { getUser } from "../../api/user";
+import type { User } from "../../types";
 
-export default function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
   const { data: user } = useQuery<User>({ queryKey: ["user"], queryFn: getUser });
 
   return (
-    <nav onClick={onClose} className={open ? "menu" : "menu small"}>
+    <nav aria-label={t("Меню")} onClick={onClose} className={open ? "menu" : "menu small"}>
       <div className="mb-5 flex items-center gap-3">
         <img src="/logo.svg" alt="Debt Tracker" className="size-9" />
         <span className="font-semibold">Debt Tracker</span>

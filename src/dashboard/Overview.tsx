@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import CountUp from "../layout/CountUp";
 import { sumMonth } from "../lib/format";
 import type { Debt, Summary } from "../types";
-import LineChart from "./LineChart";
+import LineChart from "../design/charts/LineChart";
 import Trend from "./Trend";
 
 export default function Overview({ debts, summary }: { debts: Debt[]; summary: Summary }) {

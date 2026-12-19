@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { getSummary } from "../api/debts";
 import CountUp from "../layout/CountUp";
 import type { Debt, Summary } from "../types";
-import PeoplePie from "./PeoplePie";
+import DonutChart from "../design/charts/DonutChart";
 
 export default function Balance({ debts }: { debts: Debt[] }) {
   const { t } = useTranslation();
@@ -22,8 +22,8 @@ export default function Balance({ debts }: { debts: Debt[] }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <PeoplePie debts={theyOwe} title={t("Мне должны")} empty={t("Вам никто не должен")} icon={<ArrowDownLeft className="text-green-600" />} color="color-plus" />
-        <PeoplePie debts={iOwe} title={t("Я должен")} empty={t("Вы никому не должны")} icon={<ArrowUpRight className="text-red-500" />} color="color-minus" />
+        <DonutChart debts={theyOwe} title={t("Мне должны")} empty={t("Вам никто не должен")} icon={<ArrowDownLeft className="text-green-600" />} color="color-plus" />
+        <DonutChart debts={iOwe} title={t("Я должен")} empty={t("Вы никому не должны")} icon={<ArrowUpRight className="text-red-500" />} color="color-minus" />
       </div>
     </>
   );

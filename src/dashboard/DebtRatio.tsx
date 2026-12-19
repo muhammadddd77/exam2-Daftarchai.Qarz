@@ -1,7 +1,7 @@
 import { ArrowDownLeft, ArrowUpRight, ChartPie } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { showNumber } from "../lib/format";
-import Gauge from "./Gauge";
+import GaugeChart from "../design/charts/GaugeChart";
 import EmptyState from "../design/components/EmptyState";
 
 export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: number }) {
@@ -15,7 +15,7 @@ export default function DebtRatio({ theyOwe, iOwe }: { theyOwe: number; iOwe: nu
       {all > 0 && (
         <>
           <div className="my-auto">
-            <Gauge percent={Math.round((theyOwe / all) * 100)} text={t("Мне должны")} color="stroke-green-600" background="stroke-red-500" />
+            <GaugeChart percent={Math.round((theyOwe / all) * 100)} text={t("Мне должны")} color="stroke-green-600" background="stroke-red-500" />
           </div>
           <div className="line"><ArrowDownLeft className="text-green-600" /> <p>{t("Мне должны")}</p> <b>{showNumber(theyOwe)}</b></div>
           <div className="line"><ArrowUpRight className="text-red-500" /> <p>{t("Я должен")}</p> <b>{showNumber(iOwe)}</b></div>

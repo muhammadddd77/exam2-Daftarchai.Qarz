@@ -2,6 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getDebts, getSummary } from "../api/debts";
 import { getUser } from "../api/user";
+import Skeleton from "../design/components/Skeleton";
+import MonthlyBars from "../design/charts/MonthlyBars";
 import DebtRow from "../debts/DebtRow";
 import type { Debt, Summary, User } from "../types";
 import Counts from "./Counts";
@@ -9,7 +11,6 @@ import DebtRatio from "./DebtRatio";
 import FolderTotals from "./FolderTotals";
 import HealthIndex from "./HealthIndex";
 import LastPayments from "./LastPayments";
-import MonthChart from "./MonthChart";
 import Overview from "./Overview";
 import TopContacts from "./TopContacts";
 
@@ -20,7 +21,19 @@ export default function Dashboard() {
   const { data: debts, isError } = useQuery<Debt[]>({ queryKey: ["debts"], queryFn: getDebts });
 
   if (isError) return <p className="error">{t("Нет связи с сервером")}</p>;
-  if (!debts || !summary) return <p>{t("Загрузка")}</p>;
+  if (!debts || !summary) {
+    return (
+      <div className="grid gap-4" aria-busy="true">
+        <Skeleton className="h-8 w-72" />
+        <Skeleton className="h-64" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Skeleton className="h-72" />
+          <Skeleton className="h-72" />
+          <Skeleton className="h-72" />
+        </div>
+      </div>
+    );
+  }
 
   const active = debts.filter((debt) => debt.status !== "paid");
   const soon = debts.filter((debt) => summary.upcoming_due.find((item) => item.id === debt.id));
@@ -31,7 +44,7 @@ export default function Dashboard() {
       <Overview debts={debts} summary={summary} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="sm:col-span-2"><MonthChart debts={debts} /></div>
+        <div className="sm:col-span-2"><MonthlyBars debts={debts} /></div>
         <DebtRatio theyOwe={summary.outstanding.they_owe_me} iOwe={summary.outstanding.i_owe_them} />
         <FolderTotals debts={active} />
         <TopContacts debts={active} />

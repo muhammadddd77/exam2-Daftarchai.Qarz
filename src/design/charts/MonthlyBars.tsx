@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { showNumber, sumMonth } from "../lib/format";
-import type { Debt } from "../types";
+import { showNumber, sumMonth } from "../../lib/format";
+import type { Debt } from "../../types";
 
-export default function MonthChart({ debts }: { debts: Debt[] }) {
+export default function MonthlyBars({ debts }: { debts: Debt[] }) {
   const { t, i18n } = useTranslation();
   const thisYear = new Date().getFullYear();
   const [year, setYear] = useState(thisYear);
@@ -34,7 +34,7 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
 
       <div className="mt-4">
         {months.map((month) => (
-          <div key={month.name} className="month-row">
+          <div key={month.name} title={month.name + ": " + showNumber(month.theyOwe) + " / " + showNumber(month.iOwe)} className="month-row">
             <p className="truncate text-slate-500 first-letter:uppercase">{month.name}</p>
             <div className="grid gap-1.5">
               <div className="month-bar"><div className="month-bar-green" style={{ "--percent": (month.theyOwe / max) * 100 + "%" } as CSSProperties}></div></div>
@@ -49,8 +49,8 @@ export default function MonthChart({ debts }: { debts: Debt[] }) {
       </div>
 
       <div className="month-legend">
-        <p className="flex items-center gap-2"><span className="size-2.5 bg-green-600"></span> {t("Мне должны")}</p>
-        <p className="flex items-center gap-2"><span className="size-2.5 bg-red-500"></span> {t("Я должен")}</p>
+        <p className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-green-600"></span> {t("Мне должны")}</p>
+        <p className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-red-500"></span> {t("Я должен")}</p>
       </div>
     </div>
   );

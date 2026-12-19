@@ -1,5 +1,5 @@
 import CountUp from "../layout/CountUp";
-import LineChart from "./LineChart";
+import LineChart from "../design/charts/LineChart";
 import Percent from "./Percent";
 
 export default function Trend({ title, sums, color }: { title: string; sums: number[]; color: string }) {

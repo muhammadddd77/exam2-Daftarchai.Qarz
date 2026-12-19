@@ -1,16 +1,16 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import CountUp from "../layout/CountUp";
-import { showNumber } from "../lib/format";
-import type { Debt } from "../types";
+import CountUp from "../../layout/CountUp";
+import { showNumber } from "../../lib/format";
+import type { Debt } from "../../types";
 
 type Person = { id: string; name: string; sum: number };
 type Props = { debts: Debt[]; title: string; empty: string; icon: ReactNode; color: string };
 
 const shades = [1, 0.75, 0.55, 0.38, 0.22];
 
-export default function PeoplePie({ debts, title, empty, icon, color }: Props) {
+export default function DonutChart({ debts, title, empty, icon, color }: Props) {
   const { t } = useTranslation();
   const [active, setActive] = useState("");
 

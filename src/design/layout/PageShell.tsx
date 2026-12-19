@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { Outlet } from "react-router";
-import AddButton from "./AddButton";
-import Header from "./Header";
-import Menu from "./Menu";
+import AddButton from "../../layout/AddButton";
+import Sidebar from "./Sidebar";
+import Topbar from "./Topbar";
 
-export default function Layout() {
+export default function PageShell() {
   const isSmall = window.innerWidth < 1024;
   const [open, setOpen] = useState(!isSmall);
 
   return (
     <div className="flex">
-      <Menu open={open} onClose={() => setOpen(open && !isSmall)} />
+      <Sidebar open={open} onClose={() => setOpen(open && !isSmall)} />
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-        <Header onMenu={() => setOpen(!open)} />
+        <Topbar onMenu={() => setOpen(!open)} />
         <main className="flex-1 p-4 md:px-6">
           <Outlet />
         </main>

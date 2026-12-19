@@ -216,20 +216,35 @@ html:not(.dark) {
 }
 
 .month-bar {
-  height: 0.375rem;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
   background: var(--color-slate-200);
 }
 
 .month-bar-green {
-  height: 0.375rem;
+  height: 100%;
   width: var(--percent);
-  background: var(--color-green-600);
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-green-600) 65%, transparent), var(--color-green-600));
+  transition: width 0.6s var(--ease-soft);
 }
 
 .month-bar-red {
-  height: 0.375rem;
+  height: 100%;
   width: var(--percent);
-  background: var(--color-red-500);
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-red-500) 65%, transparent), var(--color-red-500));
+  transition: width 0.6s var(--ease-soft);
+}
+
+.month-row {
+  border-radius: var(--radius-control);
+  transition: background-color 0.15s;
+}
+
+.month-row:hover {
+  background: color-mix(in srgb, var(--color-main) 5%, transparent);
 }
 
 .month-legend {
@@ -274,6 +289,17 @@ html:not(.dark) {
 
 .gauge svg {
   stroke-width: 2.5;
+}
+
+.gauge line {
+  animation: tick 0.4s var(--ease-soft) both;
+  animation-delay: calc(var(--i) * 12ms);
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+  }
 }
 
 .gauge-text {

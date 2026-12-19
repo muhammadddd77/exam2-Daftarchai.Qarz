@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Maximize, Menu, Minimize, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
-import DebtForm from "../debts/DebtForm";
-import Account from "./Account";
-import Language from "./Language";
-import Notifications from "./Notifications";
+import DebtForm from "../../debts/DebtForm";
+import Account from "../../layout/Account";
+import Language from "../../layout/Language";
+import Notifications from "../../layout/Notifications";
 
 const titles: { [path: string]: string } = {
   "/": "Панель управления",
@@ -19,7 +19,7 @@ const titles: { [path: string]: string } = {
   "/privacy": "Конфиденциальность",
 };
 
-export default function Header({ onMenu }: { onMenu: () => void }) {
+export default function Topbar({ onMenu }: { onMenu: () => void }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
   return (
     <>
       <header className="header">
-        <button onClick={onMenu} title={t("Меню")} className="icon-button"><Menu /></button>
+        <button onClick={onMenu} title={t("Меню")} aria-label={t("Меню")} className="icon-button"><Menu /></button>
         <h1 className="mr-auto truncate text-lg font-semibold">{t(title)}</h1>
         <div className="hidden sm:block"><Language /></div>
         {canFullscreen && (
@@ -57,7 +57,7 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
           </button>
         )}
         <Notifications />
-        <button onClick={() => setOpen(true)} title={t("Добавить долг")} className="button orange mx-1 size-11 p-0 sm:h-10 sm:w-auto sm:px-4">
+        <button onClick={() => setOpen(true)} title={t("Добавить долг")} aria-label={t("Добавить долг")} className="button orange mx-1 size-11 p-0 sm:h-10 sm:w-auto sm:px-4">
           <Plus /> <span className="hidden sm:block">{t("Добавить долг")}</span>
         </button>
         <Account />

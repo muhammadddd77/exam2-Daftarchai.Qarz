@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import Auth from "./auth/Auth";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-import Layout from "./layout/Layout";
+import PageShell from "./design/layout/PageShell";
 import Dashboard from "./dashboard/Dashboard";
 import Debts from "./debts/Debts";
 import DebtPage from "./debts/DebtPage";
@@ -22,7 +22,7 @@ export default function App() {
       <Route path="/register" element={<Register />} />
 
       <Route element={<Auth />}>
-        <Route element={<Layout />}>
+        <Route element={<PageShell />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/debts" element={<Debts />} />
           <Route path="/debts/:id" element={<DebtPage />} />
