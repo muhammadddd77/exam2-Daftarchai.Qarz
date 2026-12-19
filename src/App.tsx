@@ -10,9 +10,8 @@ import Archive from "./archive/Archive";
 import Contacts from "./contacts/Contacts";
 import ContactPage from "./contacts/ContactPage";
 import Folders from "./folders/Folders";
-import Privacy from "./profile/Privacy";
+import { Privacy, Terms } from "./profile/Legal";
 import Profile from "./profile/Profile";
-import Terms from "./profile/Terms";
 import Users from "./users/Users";
 
 export default function App() {

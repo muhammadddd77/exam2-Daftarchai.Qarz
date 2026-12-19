@@ -1,6 +1,6 @@
 import { Moon, Palette, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { changeTheme } from "./changeTheme";
+import { changeTheme } from "./index";
 import Card from "../design/components/Card";
 
 export default function Theme() {

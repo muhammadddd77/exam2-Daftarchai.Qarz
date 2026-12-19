@@ -1,6 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { changeTheme } from "./changeTheme";
+import { changeTheme } from "./index";
 
 export default function ThemeSwitch() {
   const { t } = useTranslation();
