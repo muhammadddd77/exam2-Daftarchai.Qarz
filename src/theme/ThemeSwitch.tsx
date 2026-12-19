@@ -12,7 +12,7 @@ export default function ThemeSwitch() {
   }
 
   return (
-    <button onClick={onClick} title={t("Тема")} className="theme-switch">
+    <button onClick={onClick} title={t("Тема")} aria-label={t("Тема")} className="theme-switch">
       <Sun className="text-accent dark:text-slate-500" />
       <Moon className="dark:text-accent" />
     </button>

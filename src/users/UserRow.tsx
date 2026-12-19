@@ -28,7 +28,7 @@ export default function UserRow({ user, isMe }: { user: User; isMe: boolean }) {
       <p><Badge tone={roleTone}>{roleText}</Badge></p>
       <p className="text-right md:text-left">{showDate(user.created_at)}</p>
       <p><Badge tone="green"><span className="size-1.5 rounded-full bg-green-600"></span>{t("Активный")}</Badge></p>
-      {isMe && <Link to="/profile" title={t("Изменить")} className="icon-button ml-auto"><Pencil /></Link>}
+      {isMe && <Link to="/profile" title={t("Изменить")} aria-label={t("Изменить")} className="icon-button ml-auto"><Pencil /></Link>}
     </div>
   );
 }

@@ -116,7 +116,7 @@
   }
 
   .icon-button {
-    @apply p-2 text-slate-500 hover:bg-slate-200 hover:text-main;
+    @apply grid min-h-11 min-w-11 place-items-center p-2 text-slate-500 hover:bg-slate-200 hover:text-main;
   }
 
   .icon-button svg {
@@ -280,7 +280,7 @@
   }
 
   .tab {
-    @apply rounded-full border border-slate-300 px-4 py-1.5 hover:border-slate-400;
+    @apply min-h-11 rounded-full border border-slate-300 px-4 py-1.5 transition hover:border-slate-400 md:min-h-0;
   }
 
   .tab.active {

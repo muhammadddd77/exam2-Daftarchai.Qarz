@@ -8,7 +8,7 @@ export default function Actions({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative">
-      <button onClick={() => setOpen(true)} title={t("Действия")} className="icon-button text-accent"><EllipsisVertical /></button>
+      <button onClick={() => setOpen(true)} title={t("Действия")} aria-label={t("Действия")} className="icon-button text-accent"><EllipsisVertical /></button>
 
       {open && (
         <div onClick={() => setOpen(false)}>

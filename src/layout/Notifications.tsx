@@ -12,7 +12,7 @@ export default function Notifications() {
 
   return (
     <>
-      <button popoverTarget="notifications" title={t("Уведомления")} className="icon-button relative">
+      <button popoverTarget="notifications" title={t("Уведомления")} aria-label={t("Уведомления")} className="icon-button relative">
         <Bell />
         {debts.length > 0 && <span className="absolute top-0 right-0 rounded-full bg-green-600 px-1.5 text-xs text-white">{debts.length}</span>}
       </button>

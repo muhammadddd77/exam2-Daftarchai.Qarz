@@ -99,7 +99,7 @@ export default function DebtForm({ debt, direction, name, amount, onClose }: Pro
                 {folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
               </select>
             )}
-            <button type="button" onClick={() => setOpen(true)} title={t("Добавить папку")} className="icon-button"><Plus /></button>
+            <button type="button" onClick={() => setOpen(true)} title={t("Добавить папку")} aria-label={t("Добавить папку")} className="icon-button"><Plus /></button>
           </div>
 
           <label>

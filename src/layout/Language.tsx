@@ -11,7 +11,7 @@ export default function Language() {
 
   return (
     <>
-      <button popoverTarget="language" title={t("Язык")} className="icon-button flex! w-auto! items-center gap-1.5 px-2 text-sm font-medium"><Globe /> {code}</button>
+      <button popoverTarget="language" title={t("Язык")} aria-label={t("Язык")} className="icon-button flex! w-auto! items-center gap-1.5 px-2 text-sm font-medium"><Globe /> {code}</button>
 
       <div popover="auto" id="language" className="dropdown">
         <p className="subtitle mb-4">{t("Язык")}</p>

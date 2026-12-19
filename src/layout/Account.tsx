@@ -15,7 +15,7 @@ export default function Account() {
 
   return (
     <>
-      <button popoverTarget="profile" title={t("Профиль")} className="avatar">{user?.name[0]}</button>
+      <button popoverTarget="profile" title={t("Профиль")} aria-label={t("Профиль")} className="avatar">{user?.name[0]}</button>
 
       <div popover="auto" id="profile" className="dropdown">
         <p className="truncate font-semibold">{user?.name}</p>

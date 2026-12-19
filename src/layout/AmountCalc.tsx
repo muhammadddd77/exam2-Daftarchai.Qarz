@@ -10,7 +10,7 @@ export default function AmountCalc({ onApply }: { onApply: (amount: number) => v
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} title={t("Калькулятор")} className="calc-open"><CalculatorIcon /></button>
+      <button type="button" onClick={() => setOpen(true)} title={t("Калькулятор")} aria-label={t("Калькулятор")} className="calc-open"><CalculatorIcon /></button>
       {open && createPortal(<Calculator onClose={() => setOpen(false)} onApply={onApply} />, document.body)}
     </>
   );

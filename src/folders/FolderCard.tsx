@@ -70,7 +70,7 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
 
       <div className="folder-footer">
         <p className="text-sm text-slate-500">{t("Долги")}: <b className="text-main">{debts.length}</b></p>
-        <Link to={"/debts?folder=" + folder.id} title={t("Долги")} className="icon-button"><ArrowRight /></Link>
+        <Link to={"/debts?folder=" + folder.id} title={t("Долги")} aria-label={t("Долги")} className="icon-button"><ArrowRight /></Link>
       </div>
 
       {open && <FolderForm folder={folder} onClose={() => setOpen(false)} />}
