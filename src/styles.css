@@ -449,6 +449,10 @@ html:not(.dark) {
   color: white;
 }
 
+.dark .avatar-5 {
+  color: var(--color-page);
+}
+
 .avatar-6 {
   background-color: var(--color-accent);
   color: black;
