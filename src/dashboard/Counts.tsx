@@ -10,7 +10,7 @@ export default function Counts({ summary }: { summary: Summary }) {
   if (summary.counts.total > 0) paidPercent = (summary.counts.paid / summary.counts.total) * 100;
 
   return (
-    <Card className="sm:col-span-2 lg:col-span-1">
+    <Card className="h-full">
       <h2 className="subtitle">{t("Всего долгов")}: {summary.counts.total}</h2>
       <div className="mt-4"><ProgressBar percent={paidPercent} color="green" /></div>
       <p className="mt-5 flex justify-between text-slate-500">{t("Не оплачены")} <b className="text-main">{summary.counts.pending}</b></p>

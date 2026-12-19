@@ -2,10 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getDebts, getSummary } from "../api/debts";
 import { getUser } from "../api/user";
-import Skeleton from "../design/components/Skeleton";
 import MonthlyBars from "../design/charts/MonthlyBars";
-import DebtRow from "../debts/DebtRow";
+import KpiCard from "../design/components/KpiCard";
+import Skeleton from "../design/components/Skeleton";
+import { isLate, showDate, showNumber } from "../lib/format";
 import type { Debt, Summary, User } from "../types";
+import Attention from "./Attention";
 import Counts from "./Counts";
 import DebtRatio from "./DebtRatio";
 import FolderTotals from "./FolderTotals";
@@ -13,7 +15,6 @@ import HealthIndex from "./HealthIndex";
 import LastPayments from "./LastPayments";
 import Overview from "./Overview";
 import TopContacts from "./TopContacts";
-import Card from "../design/components/Card";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -26,39 +27,71 @@ export default function Dashboard() {
     return (
       <div className="grid gap-4" aria-busy="true">
         <Skeleton className="h-8 w-72" />
-        <Skeleton className="h-64" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-72" />
-          <Skeleton className="h-72" />
-          <Skeleton className="h-72" />
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Skeleton className="h-28" />
+          <Skeleton className="h-28" />
+          <Skeleton className="h-28" />
+          <Skeleton className="h-28" />
+        </div>
+        <Skeleton className="h-48" />
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="lg:col-span-2"><Skeleton className="h-80" /></div>
+          <Skeleton className="h-80" />
         </div>
       </div>
     );
   }
 
   const active = debts.filter((debt) => debt.status !== "paid");
-  const soon = debts.filter((debt) => summary.upcoming_due.find((item) => item.id === debt.id));
+  const late = active.filter((debt) => isLate(debt.due_date));
+  late.sort((a, b) => (a.due_date || "").localeCompare(b.due_date || ""));
+
+  let lateSum = 0;
+  for (const debt of late) lateSum = lateSum + debt.left;
+
+  const future = active.filter((debt) => debt.due_date && !isLate(debt.due_date));
+  future.sort((a, b) => (a.due_date || "").localeCompare(b.due_date || ""));
+  const next = future[0];
+
+  const attention = [...late, ...future].slice(0, 5);
+
+  let nextValue = "—";
+  let nextNote = t("Долгов нет");
+  if (next) {
+    nextValue = showDate(next.due_date);
+    nextNote = next.contact_name + " · " + showNumber(next.left) + " TJS";
+  }
 
   return (
     <div className="grid gap-4">
       <h1 className="title">{t("Добро пожаловать")}, {user?.name}!</h1>
-      <Overview debts={debts} summary={summary} />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard to="/debts?filter=they_owe_me" tone="green" label={t("Мне должны")} value={showNumber(summary.outstanding.they_owe_me)} unit="TJS" />
+        <KpiCard to="/debts?filter=i_owe_them" tone="red" label={t("Я должен")} value={showNumber(summary.outstanding.i_owe_them)} unit="TJS" />
+        <KpiCard to="/debts?filter=late" tone="amber" label={t("Просрочено")} value={showNumber(lateSum)} unit="TJS" note={t("Долги") + ": " + late.length} />
+        <KpiCard to="/debts" tone="blue" label={t("Ближайший срок")} value={nextValue} note={nextNote} />
+      </div>
+
+      <Attention debts={attention} lateCount={late.length} />
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2"><MonthlyBars debts={debts} /></div>
+        <DebtRatio theyOwe={summary.outstanding.they_owe_me} iOwe={summary.outstanding.i_owe_them} />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="sm:col-span-2"><MonthlyBars debts={debts} /></div>
-        <DebtRatio theyOwe={summary.outstanding.they_owe_me} iOwe={summary.outstanding.i_owe_them} />
         <FolderTotals debts={active} />
         <TopContacts debts={active} />
         <HealthIndex debts={active} />
-        <LastPayments />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2"><LastPayments /></div>
         <Counts summary={summary} />
       </div>
 
-      <Card>
-        <h2 className="subtitle">{t("Ближайшие сроки")}</h2>
-        {soon.length === 0 && <p className="mt-3">{t("Долгов нет")}</p>}
-        {soon.map((debt) => <DebtRow key={debt.id} debt={debt} />)}
-      </Card>
+      <Overview debts={debts} summary={summary} />
     </div>
   );
 }

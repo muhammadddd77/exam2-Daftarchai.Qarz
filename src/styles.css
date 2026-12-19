@@ -601,11 +601,11 @@ html:not(.dark) {
 }
 
 .bar--green {
-  background: linear-gradient(180deg, var(--color-green-600), color-mix(in srgb, var(--color-green-600) 55%, transparent));
+  background: var(--color-green-600);
 }
 
 .bar--red {
-  background: linear-gradient(180deg, var(--color-red-500), color-mix(in srgb, var(--color-red-500) 55%, transparent));
+  background: var(--color-red-500);
 }
 
 .bars-label {
@@ -644,6 +644,71 @@ html:not(.dark) {
   font-size: 0.875rem;
 }
 
+.bars-tip b {
+  flex-basis: 100%;
+}
+
 .bars-total > p:first-child {
+  color: var(--color-slate-500);
+}
+
+.kpi {
+  display: grid;
+  gap: 0.25rem;
+  min-height: 7rem;
+  align-content: start;
+  --dot: var(--color-slate-400);
+}
+
+.kpi--green {
+  --dot: var(--color-green-600);
+}
+
+.kpi--red {
+  --dot: var(--color-red-500);
+}
+
+.kpi--amber {
+  --dot: var(--color-accent);
+}
+
+.kpi--blue {
+  --dot: var(--color-ink);
+}
+
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-slate-500);
+}
+
+.kpi-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--dot);
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value small {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-slate-500);
+}
+
+.kpi-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
   color: var(--color-slate-500);
 }

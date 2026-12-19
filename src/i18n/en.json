@@ -162,5 +162,10 @@
   "Сбросить фильтры": "Reset filters",
   "Месяц": "Month",
   "Разница": "Difference",
-  "Итого за год": "Year total"
+  "Итого за год": "Year total",
+  "Требует внимания": "Needs attention",
+  "Ближайший срок": "Next due date",
+  "Всё в порядке": "All good",
+  "Все долги": "All debts",
+  "Вам должны {{percent}}% от общей суммы": "{{percent}}% of the total is owed to you"
 }

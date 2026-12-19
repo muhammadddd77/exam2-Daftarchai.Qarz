@@ -14,7 +14,7 @@ export default function LastPayments() {
   const { data: payments, isError } = useQuery<LastPayment[]>({ queryKey: ["lastPayments"], queryFn: getLastPayments });
 
   return (
-    <Card className="sm:col-span-2">
+    <Card>
       <h2 className="subtitle">{t("Последние платежи")}</h2>
       {isError && <p className="error">{t("Нет связи с сервером")}</p>}
       {payments?.length === 0 && <EmptyState icon={ReceiptText} text={t("Нет последних платежей")} />}
