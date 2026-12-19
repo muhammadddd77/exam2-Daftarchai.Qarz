@@ -7,7 +7,7 @@ import Account from "./Account";
 import Language from "./Language";
 import Notifications from "./Notifications";
 
-const titles: Record<string, string> = {
+const titles: { [path: string]: string } = {
   "/": "Панель управления",
   "/debts": "Долги",
   "/archive": "Архив",
