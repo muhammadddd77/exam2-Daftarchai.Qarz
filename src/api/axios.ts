@@ -46,4 +46,4 @@ axiosRequest.interceptors.response.use(
     request.headers.Authorization = "Bearer " + localStorage.getItem("access_token");
     return axios(request);
   },
-);
+)

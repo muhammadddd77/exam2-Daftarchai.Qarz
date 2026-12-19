@@ -18,8 +18,12 @@ export default function FolderCard({ folder, debts }: { folder: Folder; debts: D
   const iOwe = sumLeft(debts, "i_owe_them");
   const total = theyOwe - iOwe;
   const color = folder.color || "gray";
-  const greenPercent = theyOwe + iOwe > 0 ? (theyOwe / (theyOwe + iOwe)) * 100 : 0;
-  const redPercent = theyOwe + iOwe > 0 ? 100 - greenPercent : 0;
+  let greenPercent = 0;
+  let redPercent = 0;
+  if (theyOwe + iOwe > 0) {
+    greenPercent = (theyOwe / (theyOwe + iOwe)) * 100;
+    redPercent = 100 - greenPercent;
+  }
 
   const mutation = useMutation({
     mutationFn: deleteFolder,

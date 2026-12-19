@@ -14,7 +14,9 @@ export default function TopContacts({ debts }: { debts: Debt[] }) {
   const top = [];
   for (const contact of contacts) {
     const list = debts.filter((debt) => debt.contact_id === contact.id);
-    const total = sumLeft(list, "they_owe_me") - sumLeft(list, "i_owe_them");
+    const theyOweMe = sumLeft(list, "they_owe_me");
+    const iOweThem = sumLeft(list, "i_owe_them");
+    const total = theyOweMe - iOweThem;
     if (total !== 0) top.push({ id: contact.id, name: contact.name, total: total });
   }
   top.sort((a, b) => Math.abs(b.total) - Math.abs(a.total));

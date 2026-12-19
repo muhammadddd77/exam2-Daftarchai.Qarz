@@ -26,7 +26,8 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
   const mutation = useMutation({
     mutationFn: (form: ContactFormData) => {
       const data = { ...form, email: form.email || undefined, folder_id: form.folder_id || null };
-      return contact ? patchContact(contact.id, data) : postContact(data);
+      if (contact) return patchContact(contact.id, data);
+      return postContact(data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries();
@@ -42,7 +43,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
         <div className="card grid gap-4">
           <label>
             {t("Имя")} *
-            <input {...register("name", { validate: (value) => value.trim() !== "" || t("Введите имя") })} aria-invalid={!!errors.name} maxLength={120} />
+            <input {...register("name", { validate: (value) => value.trim() !== "" || t("Введите имя") })} maxLength={120} />
             <p className="error">{errors.name?.message}</p>
           </label>
           <label>
@@ -51,7 +52,7 @@ export default function ContactForm({ contact, onClose }: { contact?: Contact; o
           </label>
           <label>
             Email
-            <input {...register("email", { required: contact?.email ? t("Введите правильный email") : false, pattern: { value: /^\S+@\S+\.\S+$/, message: t("Введите правильный email") } })} type="email" aria-invalid={!!errors.email} />
+            <input {...register("email", { required: contact?.email ? t("Введите правильный email") : false, pattern: { value: /^\S+@\S+\.\S+$/, message: t("Введите правильный email") } })} type="email" />
             <p className="error">{errors.email?.message}</p>
           </label>
           {folders && (

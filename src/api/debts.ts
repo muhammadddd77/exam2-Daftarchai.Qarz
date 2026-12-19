@@ -57,7 +57,7 @@ export async function getLastPayments() {
     for (const payment of payments) list.push({ ...payment, debt });
   }
 
-  list.sort((a, b) => new Date(b.paid_at).getTime() - new Date(a.paid_at).getTime());
+  list.sort((a, b) => b.paid_at.localeCompare(a.paid_at));
   return list.slice(0, 5);
 }
 

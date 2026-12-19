@@ -38,7 +38,7 @@ export default function PeoplePie({ debts, title, empty, icon, color }: Props) {
   const slices = [];
   for (const person of list) {
     const percent = (person.sum / total) * 100;
-    slices.push({ ...person, percent, start });
+    slices.push({ id: person.id, name: person.name, sum: person.sum, percent: percent, start: start });
     start = start + percent;
   }
 
@@ -55,20 +55,7 @@ export default function PeoplePie({ debts, title, empty, icon, color }: Props) {
         <div className="pie-body">
           <svg viewBox="0 0 100 100" fill="none" className={"pie-chart " + color}>
             {slices.map((slice, i) => (
-              <circle
-                key={slice.id}
-                cx="50"
-                cy="50"
-                r="25"
-                pathLength="100"
-                stroke="currentColor"
-                strokeDasharray={Math.max(slice.percent - gap, 0.3) + " 100"}
-                strokeDashoffset={0 - slice.start}
-                opacity={shades[i]}
-                onMouseEnter={() => setActive(slice.id)}
-                onMouseLeave={() => setActive("")}
-                className={active && active !== slice.id ? "slice off" : "slice"}
-              />
+              <circle key={slice.id} cx="50" cy="50" r="25" pathLength="100" stroke="currentColor" strokeDasharray={Math.max(slice.percent - gap, 0.3) + " 100"} strokeDashoffset={-slice.start} opacity={shades[i]} onMouseEnter={() => setActive(slice.id)} onMouseLeave={() => setActive("")} className={active && active !== slice.id ? "slice off" : "slice"} />
             ))}
           </svg>
 

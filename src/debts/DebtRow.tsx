@@ -9,25 +9,30 @@ export default function DebtRow({ debt }: { debt: Debt }) {
   const { t } = useTranslation();
   const percent = Math.round((debt.left / debt.amount) * 100);
 
-  const isOwedToMe = debt.direction === "they_owe_me";
-  const sign = isOwedToMe ? "+" : "−";
+  let sign = "−";
+  let color = "minus";
+  let status = "Я должен";
+  if (debt.direction === "they_owe_me") {
+    sign = "+";
+    color = "plus";
+    status = "Мне должны";
+  }
 
-  let status = isOwedToMe ? "Мне должны" : "Я должен";
-  let statusClass = isOwedToMe ? "status status--plus" : "status status--minus";
+  let statusColor = color;
   let dateClass = "debt-date";
   if (debt.status === "paid") {
     status = "Оплачен";
-    statusClass = "status status--paid";
+    statusColor = "paid";
   } else if (isLate(debt.due_date)) {
     status = "Просрочен";
-    statusClass = "status status--late";
+    statusColor = "late";
     dateClass = "debt-date debt-date--late";
   }
 
   return (
     <div className="row">
       <Link to={"/debts/" + debt.id} className="row-with-icon">
-        <div style={{ "--percent": percent + "%" } as CSSProperties} title={t("Осталось") + " " + showMoney(debt.left)} className={isOwedToMe ? "debt-circle debt-circle--plus" : "debt-circle debt-circle--minus"}>
+        <div style={{ "--percent": percent + "%" } as CSSProperties} title={t("Осталось") + " " + showMoney(debt.left)} className={"debt-circle debt-circle--" + color}>
           <p className="debt-percent">{percent}%</p>
         </div>
         <div className="min-w-0">
@@ -35,10 +40,10 @@ export default function DebtRow({ debt }: { debt: Debt }) {
           <p className="truncate text-sm text-slate-500">{showDate(debt.created_at)} {debt.description}</p>
         </div>
       </Link>
-      <p className={isOwedToMe ? "debt-amount debt-amount--plus" : "debt-amount debt-amount--minus"}>{sign}{showNumber(debt.amount)} <small>TJS</small></p>
+      <p className={"debt-amount debt-amount--" + color}>{sign}{showNumber(debt.amount)} <small>TJS</small></p>
       <p className={dateClass}>{showDate(debt.due_date)}</p>
       <div className="debt-actions">
-        <span className={statusClass}>{t(status)}</span>
+        <span className={"status status--" + statusColor}>{t(status)}</span>
         <DebtMenu debt={debt} />
       </div>
     </div>
